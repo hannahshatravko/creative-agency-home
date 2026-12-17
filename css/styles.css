@@ -178,11 +178,12 @@ img{display:block}
 
 /* ---------- Clients marquee ---------- */
 .logos{will-change:transform}
-.client-logo{width:184px;white-space:nowrap;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--color-alpha-white-a60);position:relative;transition:color .35s,opacity .35s}
-.client-logo__case{position:absolute;top:calc(50% + 24px);color:var(--color-ember-500);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s var(--ease-out)}
-.logos:hover .client-logo{color:var(--color-alpha-white-a20)}
-.logos .client-logo:hover{color:var(--color-white)}
-.client-logo:hover .client-logo__case{opacity:1;transform:none}
+.client-logo{flex:none;margin-right:80px;height:104px;display:flex;align-items:center;justify-content:center;position:relative}
+.client-logo__mark{display:block;opacity:.6;transition:opacity .35s,transform .35s var(--ease-out)}
+.client-logo__case{position:absolute;left:50%;top:calc(50% + var(--lh)/2 - 2px);white-space:nowrap;color:var(--color-ember-500);opacity:0;transform:translate(-50%,4px);transition:opacity .3s,transform .3s var(--ease-out)}
+.logos:hover .client-logo__mark{opacity:.2}
+.logos .client-logo:is(:hover,:focus-visible) .client-logo__mark{opacity:1;transform:translateY(-12px)}
+.client-logo:is(:hover,:focus-visible) .client-logo__case{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- Stat card (314:8946) ---------- */
 .stat{width:198.67px;height:300px;border-radius:var(--radius-card);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;position:relative;overflow:hidden}
@@ -211,8 +212,9 @@ img{display:block}
 .case-card:hover .case-card__photo{transform:scale(1.04)}
 .case-card__image .btn{position:absolute;left:50%;top:50%;z-index:4;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .35s var(--ease-out),transform .5s var(--ease-out)}
 #lexus{scroll-margin-top:100px}
-.case-card:focus-visible{outline:2px solid var(--color-ray-700);outline-offset:6px;border-radius:var(--radius-card)}
-.case-card:is(:hover,:focus-visible) .case-card__image .btn{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.case-card:focus-visible:not(:target){outline:2px solid var(--color-ray-700);outline-offset:6px;border-radius:var(--radius-card)}
+.case-card:target{outline:none}
+.case-card:is(:hover,:focus-visible:not(:target)) .case-card__image .btn{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .case-card__client{display:flex;align-items:center;gap:12px;white-space:nowrap}
 .case-card__title{align-self:stretch;color:var(--color-ink-900);transition:color .3s}
 .case-card__client{transition:color .3s}

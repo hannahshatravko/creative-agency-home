@@ -319,3 +319,10 @@
   .story-panel[hidden] { display: grid; }
   .story-panel { break-inside: avoid; margin-block: 24px; }
 }
+
+/* Site header and footer on inner pages */
+.case-hero { padding-top: 160px; }
+.case-back { margin-bottom: 40px; min-height: 44px; }
+.case-page main { position: relative; z-index: 1; }
+/* chapter nav sits under the site header */
+.case-page { --nav-top: calc(env(safe-area-inset-top, 0px) + 92px); }
