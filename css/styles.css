@@ -216,7 +216,6 @@ img{display:block}
 .case-card__client{display:flex;align-items:center;gap:12px;white-space:nowrap}
 .case-card__title{align-self:stretch;color:var(--color-ink-900);transition:color .3s}
 .case-card__client{transition:color .3s}
-.case-card:hover .case-card__title,.case-card:hover .case-card__client{color:var(--color-ray-700)}
 .case-card__tags{display:flex;align-items:center;gap:8px}
 .chip{display:inline-flex;align-items:center;padding:6px 14px;border-radius:var(--radius-pill);background:var(--color-paper-100);color:var(--color-ink-900);white-space:nowrap}
 
@@ -379,3 +378,5 @@ html.js .showreel:not(.is-ready) .play-btn{opacity:0;pointer-events:none;visibil
 .social[href]:hover{color:var(--color-ray-500);transform:translateY(-2px)}
 .social:focus-visible{outline:2px solid var(--color-white);outline-offset:3px}
 .social:not([href]){cursor:default}
+.social--light{color:var(--color-ink-900)}
+.social--light:focus-visible{outline-color:var(--color-ink-900)}

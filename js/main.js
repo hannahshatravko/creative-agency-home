@@ -271,6 +271,7 @@
       const v = input.value.trim();
       if (input.required && !v) return helper(box, 'Please fill in this field'), false;
       if (input.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return helper(box, 'Please enter a work email'), false;
+      if (input.hasAttribute('data-contact') && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && !/^\+?[\d\s()\-]{7,}$/.test(v)) return helper(box, 'Please enter an email or a phone number'), false;
       helper(box, ''); return true;
     };
     form.addEventListener('submit', e => {
