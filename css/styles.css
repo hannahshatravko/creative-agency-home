@@ -351,16 +351,19 @@ html.strip-hidden .site-header{top:24px}
 .proof-card{width:421.33px;padding:32px;border-radius:28px;background:var(--color-ink-800);box-shadow:inset 0 0 0 1px var(--color-alpha-white-a08);overflow:hidden;position:relative;display:flex;flex-direction:column;gap:40px}
 .proof-card__stripe{position:absolute;left:-200px;top:-40px;width:800px;height:80px;transform-origin:0 40px;transform:rotate(12deg);background:linear-gradient(90deg,rgba(255,93,61,0) 0%,rgba(255,103,61,.35) 50%,rgba(255,74,43,0) 100%);filter:blur(30px);pointer-events:none}
 .proof-card__tiles{display:grid;grid-template-columns:repeat(2,172px);gap:12px;position:relative}
-.proof-tile{height:112px;border-radius:16px;perspective:800px;outline:none}
-.proof-tile__inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s var(--ease-out)}
-.proof-tile__face{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.proof-tile__front{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--color-alpha-white-a08)}
-.proof-tile__back{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--color-alpha-white-a12);transform:rotateY(180deg);padding:0 16px;text-align:center;color:var(--color-white)}
-.proof-tile:is(:hover,:focus-visible) .proof-tile__inner{transform:rotateY(180deg)}
+.proof-tile{height:112px;border-radius:16px;position:relative;overflow:hidden;outline:none;--x:50%;--y:50%;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--color-alpha-white-a08)}
+.proof-tile::before{content:"";position:absolute;inset:0;background:radial-gradient(140px circle at var(--x) var(--y),rgba(255,74,43,.28),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.proof-tile__inner{position:absolute;inset:0}
+.proof-tile__face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.proof-tile__front{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.proof-tile__back{padding:0 16px;text-align:center;color:var(--color-white);opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease-out) .08s,transform .5s var(--ease-out) .08s}
 .proof-tile__back p{white-space:normal;max-width:100%;text-wrap:balance}
-.proof-tile:focus-visible .proof-tile__back{box-shadow:inset 0 0 0 2px var(--color-ray-500)}
+.proof-tile:is(:hover,:focus-visible)::before{opacity:1}
+.proof-tile:is(:hover,:focus-visible) .proof-tile__front{opacity:.08;transform:scale(1.15)}
+.proof-tile:is(:hover,:focus-visible) .proof-tile__back{opacity:1;transform:none}
+.proof-tile:focus-visible{box-shadow:inset 0 0 0 2px var(--color-ray-500)}
 .proof-tile img{height:80px;width:auto}
-@media (prefers-reduced-motion:reduce){.proof-tile__inner{transition:none}.proof-tile:is(:hover,:focus-visible) .proof-tile__inner{transform:none}.proof-tile__back{transform:none;opacity:0;transition:opacity .2s}.proof-tile:is(:hover,:focus-visible) .proof-tile__back{opacity:1}.proof-tile:is(:hover,:focus-visible) .proof-tile__front{opacity:0}}
+@media (prefers-reduced-motion:reduce){.proof-tile__front,.proof-tile__back{transform:none!important;transition-duration:.2s}}
 .proof-card__text{display:flex;flex-direction:column;gap:4px;position:relative}
 /* contact */
 .legal-note{color:var(--color-grey-600);line-height:150%}

@@ -256,6 +256,10 @@
     if (!still) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loopGuard); } }).observe(track.parentElement);
   }
 
+
+  /* Proof tiles: spotlight follows the pointer */
+  document.querySelectorAll('.proof-tile').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--x', e.clientX - r.left + 'px'); t.style.setProperty('--y', e.clientY - r.top + 'px'); }, { passive: true }));
+
   /* ---------- 9. Form: floating labels are CSS; validation and textarea growth here ---------- */
   const form = document.querySelector('.form-card');
   if (form) {
