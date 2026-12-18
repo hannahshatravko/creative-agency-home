@@ -152,8 +152,8 @@ img{display:block}
 .site-header[data-header-theme="light"] .nav-item{color:var(--color-ink-900)}
 .nav-item__chevron{font-size:14px;line-height:20px;display:inline-block;transition:transform .6s cubic-bezier(.625,.05,0,1)}
 .nav-item:hover .nav-item__chevron{transform:rotate(180deg)}
-.nav-item:hover{color:var(--color-ember-500)}
-.site-header[data-header-theme="light"] .nav-item:hover{color:var(--color-ray-700)}
+.nav-item:hover{background:var(--color-alpha-white-a12)}
+.site-header[data-header-theme="light"] .nav-item:hover{background:var(--color-paper-100)}
 .nav-item:focus-visible{outline:2px solid currentColor;outline-offset:0}
 /* letter roll (Huge): each letter carries its copy one line below and moves up one line on hover */
 .chars{display:inline-flex;overflow:hidden;position:relative;--lh:22px;line-height:var(--lh);height:var(--lh)}
