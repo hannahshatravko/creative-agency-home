@@ -178,7 +178,7 @@ img{display:block}
 
 /* ---------- Clients marquee ---------- */
 .logos{will-change:transform}
-.client-logo{flex:none;margin-right:80px;height:104px;display:flex;align-items:center;justify-content:center;position:relative}
+.client-logo{flex:none;margin-right:120px;height:104px;display:flex;align-items:center;justify-content:center;position:relative}
 .client-logo__mark{display:block;opacity:.6;transition:opacity .35s,transform .35s var(--ease-out)}
 .client-logo__case{position:absolute;left:50%;top:calc(50% + var(--lh)/2 - 2px);white-space:nowrap;color:var(--color-ember-500);opacity:0;transform:translate(-50%,4px);transition:opacity .3s,transform .3s var(--ease-out)}
 .logos:hover .client-logo__mark{opacity:.2}
