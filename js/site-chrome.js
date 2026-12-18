@@ -9,9 +9,8 @@
   const DESIGN_W = 1440;
 
   // the 1440 header and footer scale down in narrower windows, like on the homepage
-  let zoom = 1;
   function fit() {
-    zoom = Math.min(1, root.clientWidth / DESIGN_W);
+    const zoom = matchMedia('(max-width: 740px)').matches ? 1 : Math.min(1, root.clientWidth / DESIGN_W);
     [header, footer].forEach(el => { if (el) el.style.zoom = zoom === 1 ? '' : zoom; });
   }
 
@@ -32,7 +31,7 @@
   function update() {
     root.classList.toggle('strip-hidden', scrollY > 8);
     if (blur) blur.classList.toggle('is-hidden', scrollY < 8);
-    const probe = (root.classList.contains('strip-hidden') ? 84 : 124) * zoom;
+    const probe = header.getBoundingClientRect().bottom;
     let theme = 'dark';
     for (let i = zones.length - 1; i >= 0; i--) {
       const r = zones[i].getBoundingClientRect();

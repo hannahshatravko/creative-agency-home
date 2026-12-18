@@ -10,7 +10,12 @@
   <link rel="stylesheet" href="../../css/styles.css">
   <link rel="stylesheet" href="../../css/case.css">
   <script src="../../js/lexus-case.js" defer></script>
+  <script src="../../js/vendor/gsap.min.js" defer></script>
+  <script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../../js/vendor/lenis.min.js" defer></script>
+  <script src="../../js/site-motion.js" defer></script>
   <script src="../../js/site-chrome.js" defer></script>
+  <script src="../../js/case-motion.js" defer></script>
   <script src="../../js/ray-cursor.js" defer></script>
 </head>
 <body class="case-page">
@@ -40,7 +45,7 @@
 
   <main>
     <section class="case-wrap case-hero" data-theme="dark" aria-labelledby="case-title">
-      <a class="text-link text-link--dark case-back" href="../../#lexus">
+      <a class="text-link text-link--dark case-back" data-reveal="fade" href="../../#lexus">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           <path d="M15 9H3m5 5L3 9l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -48,12 +53,12 @@
       </a>
       <div class="hero-copy">
         <div>
-          <p class="case-client">Lexus Qatar</p>
-          <h1 class="t-display-h1" id="case-title">A New Chapter.<br>An Unmistakable <span class="t-accent">Presence.</span></h1>
+          <p class="case-client" data-reveal="fade">Lexus Qatar</p>
+          <h1 data-reveal="lines" class="t-display-h1" id="case-title">A New Chapter.<br>An Unmistakable <span class="t-accent">Presence.</span></h1>
         </div>
-        <p class="hero-intro">Bringing a major automotive retail launch to life through brand storytelling, digital design and campaigns built to drive demand.</p>
+        <p class="hero-intro" data-reveal="fade">Bringing a major automotive retail launch to life through brand storytelling, digital design and campaigns built to drive demand.</p>
       </div>
-      <img class="case-cover" src="../../assets/photos/case-lexus.webp" width="1938" height="812"
+      <img data-reveal="clip" class="case-cover" src="../../assets/photos/case-lexus.webp" width="1938" height="812"
            alt="A graphite Lexus coupe on the waterfront with the Doha skyline behind it." fetchpriority="high">
     </section>
 
@@ -64,111 +69,120 @@
       <a href="#results">Results</a>
     </nav>
 
-    <section class="chapter chapter--paper" data-theme="light" id="challenge" aria-labelledby="challenge-title">
-      <div class="case-wrap">
-        <div class="chapter-intro">
-          <h2 id="challenge-title">A New Start in Qatar.<br><em>Our Challenge.</em></h2>
-          <p class="chapter-lead">Long before the first guests arrived, we were shaping how a new chapter for Lexus in Qatar would look, feel and perform.</p>
-        </div>
-        <figure class="opening-scene">
-          <img src="../../assets/photos/lexus-opening.webp" width="1774" height="887" loading="lazy"
-               alt="Guests talk to a Lexus advisor while another visitor explores the interior of a showroom car.">
-          <figcaption>Opening day at the showroom <span>Concept visual</span></figcaption>
-        </figure>
-        <div class="editorial-pair">
-          <p class="scene-note">On opening day, <strong>months of preparation came to life.</strong> Guests explored the cars, met the teams and experienced the ambition behind the new network of automotive centres. For everyone involved, it was a moment to see the work become real.</p>
-          <div class="case-prose">
-            <p>Our challenge was to give a launch of this scale a clear, compelling identity within the Lexus brand. The campaigns, digital experience and journey into the showroom needed to tell one coherent story, with the same sense of precision and care at every point.</p>
-            <p>Working closely with the client, we brought the creative direction, content and customer experience together, building anticipation before the opening and creating the foundations for continued engagement after it.</p>
+    <section tabindex="-1" class="chapter chapter--paper" data-theme="light" id="challenge" aria-labelledby="challenge-title">
+      <div class="chapter-surface">
+        <div class="case-wrap">
+          <div class="chapter-intro">
+            <h2 data-reveal="lines" id="challenge-title">A New Start in Qatar.<br><em>Our Challenge.</em></h2>
+            <p class="chapter-lead" data-reveal="fade">Long before the first guests arrived, we were shaping how a new chapter for Lexus in Qatar would look, feel and perform.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter chapter--ink" data-theme="dark" id="research" aria-labelledby="research-title">
-      <div class="case-wrap">
-        <div class="chapter-intro">
-          <h2 id="research-title">Driven by Insight.<br><em>Refined with Real Users.</em></h2>
-          <p class="chapter-lead">We started with the people who would use the experience and the teams responsible for delivering it.</p>
-        </div>
-        <div class="research-story">
-          <div class="story-tabs" hidden aria-label="Research and design stages">
-            <button type="button" id="tab-research" aria-controls="story-research">Customer research</button>
-            <button type="button" id="tab-model" aria-controls="story-model">Model discovery</button>
-            <button type="button" id="tab-drive" aria-controls="story-drive">Test-drive journey</button>
-          </div>
-          <div class="story-panel" id="story-research">
-            <img src="../../assets/photos/lexus-research.webp" width="1448" height="1086" loading="lazy"
-                 alt="A customer compares two vehicles on a tablet while a researcher takes notes.">
-            <div class="story-copy">
-              <h3>Comparing vehicles</h3>
-              <p>Through interviews with users and stakeholders, we explored what customers wanted to know, how they compared vehicles and what gave them the confidence to take the next step. Those conversations helped us refine the interface, clarify the content and shape a more direct route from model discovery to a test-drive booking.</p>
-            </div>
-          </div>
-          <div class="story-panel" id="story-model">
-            <img src="../../assets/photos/case-lexus.webp" width="1938" height="812" loading="lazy"
-                 alt="The LC coupe framed against Doha’s waterfront, an example of the model photography direction.">
-            <div class="story-copy">
-              <h3>Bringing the cars into focus</h3>
-              <p>In parallel, we developed the visual direction. We curated and adapted the client’s photography and brand materials, created key visuals and translated them into a consistent language for the website and launch campaigns. Image selection, composition and messaging worked together to bring the cars into focus and give every touchpoint a recognisable Lexus presence.</p>
-            </div>
-          </div>
-          <div class="story-panel" id="story-drive">
-            <img src="../../assets/photos/lexus-drive.webp" width="1536" height="1024" loading="lazy"
-                 alt="A driver at the wheel of a Lexus looking out onto the Doha waterfront.">
-            <div class="story-copy">
-              <h3>From screen to showroom</h3>
-              <p>Research and creative development informed each other throughout. Customer insight sharpened the experience. The brand gave it character. Every refinement brought us closer to a digital journey that felt as considered as the visit to the showroom.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter chapter--paper" data-theme="light" id="campaigns" aria-labelledby="campaigns-title">
-      <div class="case-wrap">
-        <div class="chapter-intro">
-          <h2 id="campaigns-title">Brand Campaigns.<br><em>Business Results.</em></h2>
-          <p class="chapter-lead">Our launch campaigns gave the new network a recognisable presence and a clear invitation to discover the range, explore the new centres and get behind the wheel.</p>
-        </div>
-        <div class="campaign-pair">
-          <figure class="outdoor">
-            <img src="../../assets/photos/lexus-campaign.webp" width="1774" height="887" loading="lazy"
-                 alt="An illuminated Lexus billboard in Doha shows a coupe beside the invitation “Discover the range.”">
-            <figcaption>Outdoor campaign <span>Concept visual</span></figcaption>
+          <figure class="opening-scene">
+            <img data-reveal="clip" src="../../assets/photos/lexus-opening.webp" width="1774" height="887" loading="lazy"
+                 alt="Guests talk to a Lexus advisor while another visitor explores the interior of a showroom car.">
+            <figcaption>Opening day at the showroom <span>Concept visual</span></figcaption>
           </figure>
-          <figure>
-            <img src="../../assets/photos/lexus-corniche-poster.webp" width="1145" height="1374" loading="lazy"
-                 alt="Illustrated silver Lexus LC on a terracotta road following the curve of Doha Bay.">
-            <figcaption>Lexus LC on the Doha Corniche</figcaption>
-          </figure>
+          <div class="editorial-pair">
+            <p class="scene-note" data-reveal="fade">On opening day, <strong>months of preparation came to life.</strong> Guests explored the cars, met the teams and experienced the ambition behind the new network of automotive centres. For everyone involved, it was a moment to see the work become real.</p>
+            <div class="case-prose" data-reveal="fade">
+              <p>Our challenge was to give a launch of this scale a clear, compelling identity within the Lexus brand. The campaigns, digital experience and journey into the showroom needed to tell one coherent story, with the same sense of precision and care at every point.</p>
+              <p>Working closely with the client, we brought the creative direction, content and customer experience together, building anticipation before the opening and creating the foundations for continued engagement after it.</p>
+            </div>
+          </div>
         </div>
-        <p class="campaign-copy">Key visuals and messaging connected each campaign to the digital experience, allowing people to move from an initial impression to a model page, an enquiry or a test-drive booking. The opening became the starting point for an ongoing conversation with prospective customers.</p>
       </div>
     </section>
 
-    <section class="chapter chapter--ink" data-theme="dark" id="results" aria-labelledby="results-title">
-      <div class="case-wrap">
-        <div class="chapter-intro">
-          <h2 id="results-title">Results in <em>Numbers.</em></h2>
-          <p class="chapter-lead">The first 90 days, from website visits to sales at participating Lexus centres.</p>
-        </div>
-        <dl class="metrics" aria-label="Launch results for the first 90 days">
-          <div><dt>Website visitors</dt><dd>32k</dd></div>
-          <div><dt>Online test-drive bookings</dt><dd>480</dd></div>
-          <div><dt>Qualified sales enquiries</dt><dd>+34%</dd></div>
-          <div><dt>Vehicles sold</dt><dd>+12%</dd></div>
-        </dl>
-        <div class="metric-note">
-          <p>Enquiries and vehicle sales are compared with the same 90-day period a year earlier, across centres trading in both periods.</p>
-        </div>
-        <div class="case-outro">
-          <div class="closing-note">
-            <p>For our team, the most rewarding part was seeing the work take on a life beyond the campaign: a customer choosing a model, booking a visit and experiencing Lexus for themselves.</p>
-            <p>A launch we are proud to have helped shape, from the first creative decisions to the first moments behind the wheel.</p>
+    <section tabindex="-1" class="chapter chapter--ink" data-theme="dark" id="research" aria-labelledby="research-title">
+      <div class="chapter-surface">
+        <div class="case-wrap">
+          <div class="chapter-intro">
+            <h2 data-reveal="lines" id="research-title">Driven by Insight.<br><em>Refined with Real Users.</em></h2>
+            <p class="chapter-lead" data-reveal="fade">We started with the people who would use the experience and the teams responsible for delivering it.</p>
           </div>
-          <img src="../../assets/photos/lexus-drive.webp" width="1536" height="1024" loading="lazy"
-               alt="View from the driver’s seat of a Lexus on Doha’s waterfront road.">
+          <div class="research-story">
+            <div class="story-tabs" hidden aria-label="Research and design stages">
+              <button type="button" id="tab-research" aria-controls="story-research">Customer research</button>
+              <button type="button" id="tab-model" aria-controls="story-model">Model discovery</button>
+              <button type="button" id="tab-drive" aria-controls="story-drive">Test-drive journey</button>
+            </div>
+            <div class="story-panel" id="story-research">
+              <img data-reveal="clip" src="../../assets/photos/lexus-research.webp" width="1448" height="1086" loading="lazy"
+                   alt="A customer compares two vehicles on a tablet while a researcher takes notes.">
+              <div class="story-copy">
+                <h3>Comparing vehicles</h3>
+                <p>Through interviews with users and stakeholders, we explored what customers wanted to know, how they compared vehicles and what gave them the confidence to take the next step. Those conversations helped us refine the interface, clarify the content and shape a more direct route from model discovery to a test-drive booking.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-model">
+              <img data-reveal="clip" src="../../assets/photos/case-lexus.webp" width="1938" height="812" loading="lazy"
+                   alt="The LC coupe framed against Doha’s waterfront, an example of the model photography direction.">
+              <div class="story-copy">
+                <h3>Bringing the cars into focus</h3>
+                <p>In parallel, we developed the visual direction. We curated and adapted the client’s photography and brand materials, created key visuals and translated them into a consistent language for the website and launch campaigns. Image selection, composition and messaging worked together to bring the cars into focus and give every touchpoint a recognisable Lexus presence.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-drive">
+              <img data-reveal="clip" src="../../assets/photos/lexus-drive.webp" width="1536" height="1024" loading="lazy"
+                   alt="A driver at the wheel of a Lexus looking out onto the Doha waterfront.">
+              <div class="story-copy">
+                <h3>From screen to showroom</h3>
+                <p>Research and creative development informed each other throughout. Customer insight sharpened the experience. The brand gave it character. Every refinement brought us closer to a digital journey that felt as considered as the visit to the showroom.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section tabindex="-1" class="chapter chapter--paper" data-theme="light" id="campaigns" aria-labelledby="campaigns-title">
+      <div class="chapter-surface">
+        <div class="case-wrap">
+          <div class="chapter-intro">
+            <h2 data-reveal="lines" id="campaigns-title">Brand Campaigns.<br><em>Business Results.</em></h2>
+            <p class="chapter-lead" data-reveal="fade">Our launch campaigns gave the new network a recognisable presence and a clear invitation to discover the range, explore the new centres and get behind the wheel.</p>
+          </div>
+          <div class="campaign-pair">
+            <figure class="outdoor">
+              <img data-reveal="clip" src="../../assets/photos/lexus-campaign.webp" width="1774" height="887" loading="lazy"
+                   alt="An illuminated Lexus billboard in Doha shows a coupe beside the invitation “Discover the range.”">
+              <figcaption>Outdoor campaign <span>Concept visual</span></figcaption>
+            </figure>
+            <figure>
+              <img data-reveal="clip" src="../../assets/photos/lexus-corniche-poster.webp" width="1145" height="1374" loading="lazy"
+                   alt="Illustrated silver Lexus LC on a terracotta road following the curve of Doha Bay.">
+              <figcaption>Lexus LC on the Doha Corniche</figcaption>
+            </figure>
+          </div>
+          <p class="campaign-copy" data-reveal="fade">Key visuals and messaging connected each campaign to the digital experience, allowing people to move from an initial impression to a model page, an enquiry or a test-drive booking. The opening became the starting point for an ongoing conversation with prospective customers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section tabindex="-1" class="chapter chapter--ink" data-theme="dark" id="results" aria-labelledby="results-title">
+      <div class="chapter-surface">
+        <div class="case-wrap">
+          <div class="chapter-intro">
+            <h2 data-reveal="lines" id="results-title">Results in <em>Numbers.</em></h2>
+            <p class="chapter-lead" data-reveal="fade">The first 90 days, from website visits to sales at participating Lexus centres.</p>
+          </div>
+          <dl class="metrics" aria-label="Launch results for the first 90 days">
+            <div data-reveal="fade"><dt>Website visitors</dt><dd>32k</dd></div>
+            <div data-reveal="fade"><dt>Online test-drive bookings</dt><dd>480</dd></div>
+            <div data-reveal="fade"><dt>Qualified sales enquiries</dt><dd>+34%</dd></div>
+            <div data-reveal="fade"><dt>Vehicles sold</dt><dd>+12%</dd></div>
+          </dl>
+          <div class="metric-note" data-reveal="fade">
+            <p>Enquiries and vehicle sales are compared with the same 90-day period a year earlier, across centres trading in both periods.</p>
+          </div>
+          <div class="case-outro">
+            <div class="closing-note" data-reveal="fade">
+              <p>For our team, the most rewarding part was seeing the work take on a life beyond the campaign: a customer choosing a model, booking a visit and experiencing Lexus for themselves.</p>
+              <p>A launch we are proud to have helped shape, from the first creative decisions to the first moments behind the wheel.</p>
+            </div>
+            <img data-reveal="clip" src="../../assets/photos/lexus-drive.webp" width="1536" height="1024" loading="lazy"
+                 alt="View from the driver’s seat of a Lexus on Doha’s waterfront road.">
+          </div>
+          <a class="text-link case-return" href="../../#lexus">Back to work</a>
         </div>
       </div>
     </section>

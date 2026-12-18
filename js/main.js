@@ -17,6 +17,7 @@
   function fit() {
     zoom = Math.min(1, root.clientWidth / DESIGN_W);
     page.style.zoom = header.style.zoom = zoom === 1 ? '' : zoom;
+    page.style.setProperty('--case-reading-zoom', 1 / zoom);
     // the hero keeps its 960 height (the ray is never cut); in a lower window the text and buttons move up
     // so they sit 120px above the bottom of the first screen
     const hero0 = page.querySelector('section');
@@ -73,13 +74,7 @@
   }
 
   /* ---------- 2. Smooth scroll (Lenis, Sparkpark settings) ---------- */
-  let lenis = null;
-  if (motion && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
+  const lenis = motion ? AgencyMotion.startSmoothScroll()?.lenis : null;
   // anchor links go to the natural position, because sticky sections move
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
@@ -148,39 +143,13 @@
   }
 
   /* ---------- 7. Reveals (Sparkpark) ---------- */
-  document.querySelectorAll('[data-reveal="lines"]').forEach(el => {
-    el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(h => `<span class="line"><span class="line__inner">${h}</span></span>`).join('');
-  });
-  document.querySelectorAll('[data-reveal="chars"]').forEach(el => {
-    const txt = el.textContent; el.setAttribute('aria-label', txt);
-    el.innerHTML = `<span class="char-mask" aria-hidden="true">${[...txt].map(c => `<span>${c}</span>`).join('')}</span>`;
-  });
-
-  // revealed lines no longer need their own GPU layer
-  function dropWillChange() { this.targets().forEach(t => { t.style.willChange = 'auto'; }); }
-  const reveal = {
-    lines: els => gsap.to(els.flatMap(el => [...el.querySelectorAll('.line__inner')]),
-      { yPercent: 0, duration: 1.15, stagger: .075, ease: 'expo.out', onComplete: dropWillChange }),
-    chars: els => gsap.to(els.flatMap(el => [...el.querySelectorAll('.char-mask > span')]),
-      { yPercent: 0, duration: .95, stagger: .016, ease: 'expo.out' }),
-    clip: els => gsap.to(els, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', stagger: .08 }),
-    fade: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .08 }),
-    draw: els => gsap.to(els, { scaleX: 1, duration: 1.6, ease: 'expo.inOut' })
-  };
-  const START = { lines: '-10%', chars: '-10%', clip: '-10%', fade: '-6%', draw: '-10%' };   // top 90%, small ones top 94%
+  AgencyMotion.prepareText(document);
 
   function setupReveals() {
     if (!motion) return;
     const all = [...document.querySelectorAll('[data-reveal]')];
     const heroEls = [...hero.querySelectorAll('[data-reveal]')];
-    all.forEach(el => {
-      const k = el.dataset.reveal;
-      if (k === 'lines') gsap.set(el.querySelectorAll('.line__inner'), { yPercent: 115 });
-      if (k === 'chars') gsap.set(el.querySelectorAll('.char-mask > span'), { yPercent: 120 });
-      if (k === 'clip') gsap.set(el, { clipPath: 'inset(100% 0% 0% 0%)' });
-      if (k === 'fade') gsap.set(el, { opacity: 0, y: 22 });
-      if (k === 'draw') gsap.set(el, { scaleX: 0, transformOrigin: '0% 50%' });
-    });
+    AgencyMotion.setInitial(all);
     // hero on load: H1 lines, intro after 0.4s, buttons after 0.6s
     const h1 = hero.querySelector('h1'), sub = hero.querySelector('.sub'), row = hero.querySelector('.buttons');
     const btns = row.querySelectorAll('.btn');
@@ -196,22 +165,11 @@
     gsap.timeline({ delay: .15 })
       .to(sweep, { a: 175, duration: 2.6, ease: 'power2.inOut', onUpdate: setMask,                 // together with the text
         onComplete: () => { ray.style.webkitMaskImage = ray.style.maskImage = 'none'; } }, 0)
-      .to(h1.querySelectorAll('.line__inner'), { yPercent: 0, duration: 1.2, stagger: .085, ease: 'expo.out', onComplete: dropWillChange }, .1)
+      .to(h1.querySelectorAll('.line__inner'), { yPercent: 0, duration: 1.2, stagger: .085, ease: 'expo.out', onComplete: AgencyMotion.dropWillChange }, .1)
       .to(sub, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, .4)
       .to(btns, { opacity: 1, y: 0, duration: .8, stagger: .04, ease: 'expo.out' }, .6);
     // everything else once
-    const groups = {};
-    all.filter(el => !heroEls.includes(el)).forEach(el => (groups[el.dataset.reveal] = groups[el.dataset.reveal] || []).push(el));
-    Object.entries(groups).forEach(([k, els]) => {
-      const io = new IntersectionObserver(entries => {
-        const inView = entries.filter(e => e.isIntersecting).map(e => e.target);
-        if (!inView.length) return;
-        inView.forEach(el => io.unobserve(el));
-        inView.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.top - rb.top || ra.left - rb.left; });
-        reveal[k](inView);
-      }, { rootMargin: `0px 0px ${START[k]} 0px` });
-      els.forEach(el => io.observe(el));
-    });
+    AgencyMotion.observe(all.filter(el => !heroEls.includes(el)));
   }
 
   /* ---------- Soft glows without live blur ----------
