@@ -143,7 +143,7 @@ img{display:block}
 
 /* ---------- Header (Header set 192:1021), fixed, Huge-like ---------- */
 .site-header{position:fixed;top:24px;left:50%;z-index:50;width:1312px;height:60px;transform:translateX(-50%);
-  display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 28px;color:var(--color-white);transition:color .5s}
+  display:flex;justify-content:space-between;align-items:center;padding:8px 0;color:var(--color-white);transition:color .5s}
 .site-header[data-header-theme="light"]{color:var(--color-ink-900)}
 .site-header__logo{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .site-header__menu{display:flex;align-items:center;gap:4px}
@@ -212,6 +212,7 @@ img{display:block}
 .case-card:hover .case-card__photo{transform:scale(1.04)}
 .case-card__image .btn{position:absolute;left:50%;top:50%;z-index:4;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .35s var(--ease-out),transform .5s var(--ease-out)}
 #lexus{scroll-margin-top:100px}
+#clients{scroll-margin-top:140px}
 .case-card:focus-visible:not(:target){outline:2px solid var(--color-ray-700);outline-offset:6px;border-radius:var(--radius-card)}
 .case-card:target{outline:none}
 .case-card:is(:hover,:focus-visible:not(:target)) .case-card__image .btn{opacity:1;transform:translate(-50%,-50%) scale(1)}
