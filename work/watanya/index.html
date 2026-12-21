@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/styles.css">
   <link rel="stylesheet" href="../../css/case.css">
+  <script src="../../js/case-tabs.js" defer></script>
   <script src="../../js/vendor/gsap.min.js" defer></script>
   <script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../../js/vendor/lenis.min.js" defer></script>
@@ -53,7 +54,7 @@
       <div class="hero-copy">
         <div>
           <p class="case-client" data-reveal="fade">Watanya</p>
-          <h1 data-reveal="lines" class="t-display-h1" id="case-title">Insurance, <span class="t-accent">Made Digital.</span></h1>
+          <h1 data-reveal="lines" class="t-display-h1" id="case-title">Insurance, <br><span class="t-accent">Made Digital.</span></h1>
         </div>
         <p class="hero-intro" data-reveal="fade">Launching a digital insurance experience that connects a clear brand promise with a straightforward route to buying a policy.</p>
       </div>
@@ -70,15 +71,23 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="challenge-title">A Complex Service. <em>An Everyday Experience.</em></h2>
+            <h2 data-reveal="lines" id="challenge-title">A Complex Service.<br><em>An Everyday Experience.</em></h2>
             <p class="chapter-lead" data-reveal="fade">Customers need to understand the cover, its price and where to turn for help before they can feel comfortable buying insurance online.</p>
           </div>
-          <p class="case-brief" data-reveal="fade">We shaped the brand message and the customer journey around the questions people bring to that decision.</p>
-          <dl class="case-decisions" aria-label="Questions behind the brief">
-            <div data-reveal="fade"><dt>Cover</dt><dd>What will my policy cover?</dd></div>
-            <div data-reveal="fade"><dt>Price</dt><dd>What will it cost?</dd></div>
-            <div data-reveal="fade"><dt>Support</dt><dd>Who can help me decide?</dd></div>
-          </dl>
+          <figure class="opening-scene">
+            <img data-reveal="clip" src="../../assets/photos/watanya-opening.webp" width="1774" height="887" loading="lazy" decoding="async" alt="A customer checks a paper document against information on her phone at home.">
+            <figcaption>Reviewing cover on mobile <span>Concept visual</span></figcaption>
+          </figure>
+          <div class="editorial-pair">
+            <p class="scene-note" data-reveal="fade">We shaped the brand message and the customer journey around <strong>the questions people bring to that decision.</strong></p>
+            <div class="case-prose" data-reveal="fade">
+              <dl aria-label="Questions behind the brief">
+                <div><dt>Cover</dt> <dd>What will my policy cover?</dd></div>
+                <div><dt>Price</dt> <dd>What will it cost?</dd></div>
+                <div><dt>Support</dt> <dd>Who can help me decide?</dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -87,27 +96,35 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="design-title">From Quote <em>to Policy.</em></h2>
+            <h2 data-reveal="lines" id="design-title">From Quote<br><em>to Policy.</em></h2>
             <p class="chapter-lead" data-reveal="fade">A mobile-first journey connects getting a quote, comparing cover, purchasing a policy and accessing the documents. Plain language and clear form guidance explain what each step needs.</p>
           </div>
-          <div class="case-design">
-            <figure>
+          <div class="research-story">
+            <div class="story-tabs" hidden aria-labelledby="design-title">
+              <button type="button" id="tab-quote" aria-controls="story-quote">Quote</button>
+              <button type="button" id="tab-cover" aria-controls="story-cover">Cover options</button>
+              <button type="button" id="tab-documents" aria-controls="story-documents">Documents</button>
+            </div>
+            <div class="story-panel" id="story-quote">
+              <img data-reveal="clip" src="../../assets/photos/watanya-quote.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A customer enters details on her phone beside her car, keys in hand.">
+              <div class="story-copy">
+                <h3>Get a quote</h3>
+                <p>Short, clearly labelled questions explain which details are needed to prepare the quote. For someone filling out a form on a phone, knowing why a detail matters can make it easier to answer the first time.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-cover">
               <img data-reveal="clip" src="../../assets/photos/watanya-design.webp" width="1024" height="506" loading="lazy" decoding="async" alt="A customer reviewing insurance cover options on a phone.">
-              <figcaption>Reviewing cover on mobile</figcaption>
-            </figure>
-            <div class="case-decisions-list">
-              <details name="design-decisions" open>
-                <summary>Get a quote</summary>
-                <p>Short, clearly labelled questions explain which details are needed to prepare the quote.</p>
-              </details>
-              <details name="design-decisions">
-                <summary>Compare cover</summary>
-                <p>Consistent plan descriptions put cover and price together so customers can compare their options.</p>
-              </details>
-              <details name="design-decisions">
-                <summary>Purchase and access documents</summary>
-                <p>The final step confirms the policy and makes the documents easy to find again.</p>
-              </details>
+              <div class="story-copy">
+                <h3>Compare cover</h3>
+                <p>Consistent plan descriptions put cover and price together so customers can compare their options. When the same items appear in the same order, it is easier to spot what changes with the price.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-documents">
+              <img data-reveal="clip" src="../../assets/photos/watanya-documents.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A green confirmation mark and document icon on a phone next to a set of keys.">
+              <div class="story-copy">
+                <h3>Purchase and access documents</h3>
+                <p>The final step confirms the policy and makes the documents easy to find again. The customer may need that policy again months later, when the original purchase is a distant memory.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -118,13 +135,19 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="campaigns-title">Launching the Service. <em>Building Demand.</em></h2>
+            <h2 data-reveal="lines" id="campaigns-title">Launching the Service.<br><em>Building Demand.</em></h2>
             <p class="chapter-lead" data-reveal="fade">Benefit-led creative introduces the digital offer. Each campaign takes people to a page about the insurance need that brought them there.</p>
           </div>
-          <figure class="opening-scene case-creative">
-            <img data-reveal="clip" src="../../assets/photos/watanya-campaign.webp" width="1024" height="509" loading="lazy" decoding="async" alt="House and car keys in a green and ivory insurance campaign still life.">
-            <figcaption>Product-led launch creative</figcaption>
-          </figure>
+          <div class="campaign-pair">
+            <figure class="outdoor">
+              <img data-reveal="clip" src="../../assets/photos/watanya-campaign.webp" width="1024" height="509" loading="lazy" decoding="async" alt="House and car keys in a green and ivory insurance campaign still life.">
+              <figcaption>Product-led launch creative</figcaption>
+            </figure>
+            <figure>
+              <img data-reveal="clip" src="../../assets/photos/watanya-poster.webp" width="1145" height="1374" loading="lazy" decoding="async" alt="An illustrated green car parked by an ivory house with a matching green door.">
+              <figcaption>Home and motor cover <span>Concept visual</span></figcaption>
+            </figure>
+          </div>
           <p class="campaign-copy" data-reveal="fade">SEO and PPC connect specific searches to the relevant product. Funnel analytics follow the journey from first visit through quote completion to an issued policy.</p>
         </div>
       </div>
@@ -146,6 +169,13 @@
           </dl>
           <div class="metric-note" data-reveal="fade">
             <p>Completion is measured among quote starts. Policy conversion is measured among completed quotes. Cost is acquisition spend in USD per policy issued online.</p>
+          </div>
+          <div class="case-outro">
+            <div class="closing-note" data-reveal="fade">
+              <p>A quote answers the first question about price. A side-by-side comparison shows what that price buys.</p>
+              <p>After purchase, the most useful thing on the screen is a way back to the policy whenever the customer needs it.</p>
+            </div>
+            <img data-reveal="clip" src="../../assets/photos/watanya-documents.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A phone beside a set of keys displays a confirmation mark and a document icon.">
           </div>
           <a class="text-link case-return" href="../../#watanya">Back to work</a>
         </div>

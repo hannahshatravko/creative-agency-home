@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/styles.css">
   <link rel="stylesheet" href="../../css/case.css">
+  <script src="../../js/case-tabs.js" defer></script>
   <script src="../../js/vendor/gsap.min.js" defer></script>
   <script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../../js/vendor/lenis.min.js" defer></script>
@@ -53,7 +54,7 @@
       <div class="hero-copy">
         <div>
           <p class="case-client" data-reveal="fade">Roemer Capital · Proposed concept</p>
-          <h1 data-reveal="lines" class="t-display-h1" id="case-title">Making Financial <span class="t-accent">Expertise Visible.</span></h1>
+          <h1 data-reveal="lines" class="t-display-h1" id="case-title">Making Financial <br><span class="t-accent">Expertise Visible.</span></h1>
         </div>
         <p class="hero-intro" data-reveal="fade">Repositioning a specialist financial firm, rebuilding its digital presence and creating a measurable route to qualified client conversations.</p>
       </div>
@@ -70,15 +71,23 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="challenge-title">Defining a Clear <em>Market Position.</em></h2>
+            <h2 data-reveal="lines" id="challenge-title">Defining a Clear<br><em>Market Position.</em></h2>
             <p class="chapter-lead" data-reveal="fade">The proposed positioning starts with what a prospective client needs to understand about the firm’s expertise, services and value.</p>
           </div>
-          <p class="case-brief" data-reveal="fade">Clarifying the audience, core messages and brand voice would give the company a focused commercial story.</p>
-          <dl class="case-decisions" aria-label="Questions behind the brief">
-            <div data-reveal="fade"><dt>Audience</dt><dd>Who needs this expertise?</dd></div>
-            <div data-reveal="fade"><dt>Service</dt><dd>Which problem can the firm help solve?</dd></div>
-            <div data-reveal="fade"><dt>Evidence</dt><dd>What would give a client confidence?</dd></div>
-          </dl>
+          <figure class="opening-scene">
+            <img data-reveal="clip" src="../../assets/photos/roemer-capital-opening.webp" width="1774" height="887" loading="lazy" decoding="async" alt="An adviser and a client discussing a project plan at a boardroom table.">
+            <figcaption>A client brief under discussion <span>Concept visual</span></figcaption>
+          </figure>
+          <div class="editorial-pair">
+            <p class="scene-note" data-reveal="fade">Clarifying the audience, core messages and brand voice would give the company <strong>a focused commercial story.</strong></p>
+            <div class="case-prose" data-reveal="fade">
+              <dl aria-label="Questions behind the brief">
+                <div><dt>Audience</dt> <dd>Who needs this expertise?</dd></div>
+                <div><dt>Service</dt> <dd>Which problem can the firm help solve?</dd></div>
+                <div><dt>Evidence</dt> <dd>What would give a client confidence?</dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -87,27 +96,35 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="design-title">A Brand Designed <em>to Earn Confidence.</em></h2>
+            <h2 data-reveal="lines" id="design-title">A Brand Designed<br><em>to Earn Confidence.</em></h2>
             <p class="chapter-lead" data-reveal="fade">A restrained identity and an editorial website would organise the firm’s story around expertise, people and clear service narratives.</p>
           </div>
-          <div class="case-design">
-            <figure>
+          <div class="research-story">
+            <div class="story-tabs" hidden aria-labelledby="design-title">
+              <button type="button" id="tab-expertise" aria-controls="story-expertise">Proposed editorial identity</button>
+              <button type="button" id="tab-evidence" aria-controls="story-evidence">Evidence</button>
+              <button type="button" id="tab-conversation" aria-controls="story-conversation">Contact</button>
+            </div>
+            <div class="story-panel" id="story-expertise">
               <img data-reveal="clip" src="../../assets/photos/roemer-capital-design.webp" width="1024" height="506" loading="lazy" decoding="async" alt="Navy and ivory Roemer Capital identity and editorial materials.">
-              <figcaption>Proposed editorial identity</figcaption>
-            </figure>
-            <div class="case-decisions-list">
-              <details name="design-decisions" open>
-                <summary>Explore expertise</summary>
-                <p>Service narratives would explain the problem, the firm’s approach and the people involved.</p>
-              </details>
-              <details name="design-decisions">
-                <summary>Find relevant evidence</summary>
-                <p>Proof points would sit alongside the services they support, helping prospective clients assess fit.</p>
-              </details>
-              <details name="design-decisions">
-                <summary>Start a conversation</summary>
-                <p>Each service page would make the engagement process clear and lead directly to an introductory conversation.</p>
-              </details>
+              <div class="story-copy">
+                <h3>Explore expertise</h3>
+                <p>Service narratives would explain the problem, the firm’s approach and the people involved. A reader could start with a question about their business and follow it to the team best placed to discuss it.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-evidence">
+              <img data-reveal="clip" src="../../assets/photos/roemer-capital-brief.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A navy Roemer Capital report, notes and a pen on a walnut desk.">
+              <div class="story-copy">
+                <h3>Find relevant evidence</h3>
+                <p>Proof points would sit alongside the services they support, helping prospective clients assess fit. A short example could set out the client’s starting point, the work involved and the decision it helped them make.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-conversation">
+              <img data-reveal="clip" src="../../assets/photos/roemer-capital-cover.webp" width="1024" height="509" loading="lazy" decoding="async" alt="Financial advisers discussing a paper brief beside a large office window.">
+              <div class="story-copy">
+                <h3>Start a conversation</h3>
+                <p>Each service page would make the engagement process clear and lead directly to an introductory conversation. Before getting in touch, a prospective client would know who would join the first meeting and what to bring.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -118,13 +135,19 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="campaigns-title">Turning Expertise <em>into Demand.</em></h2>
+            <h2 data-reveal="lines" id="campaigns-title">Turning Expertise<br><em>into Demand.</em></h2>
             <p class="chapter-lead" data-reveal="fade">Service-focused SEO content and landing pages would answer the questions prospective clients ask before approaching a financial specialist.</p>
           </div>
-          <figure class="opening-scene case-creative">
-            <img data-reveal="clip" src="../../assets/photos/roemer-capital-campaign.webp" width="1024" height="509" loading="lazy" decoding="async" alt="A specialist adviser and a prospective client in conversation.">
-            <figcaption>From service content to an introductory conversation</figcaption>
-          </figure>
+          <div class="campaign-pair">
+            <figure class="outdoor">
+              <img data-reveal="clip" src="../../assets/photos/roemer-capital-campaign.webp" width="1024" height="509" loading="lazy" decoding="async" alt="A specialist adviser and a prospective client in conversation.">
+              <figcaption>From service content to an introductory conversation</figcaption>
+            </figure>
+            <figure>
+              <img data-reveal="clip" src="../../assets/photos/roemer-capital-poster.webp" width="1145" height="1374" loading="lazy" decoding="async" alt="A navy and ivory Roemer Capital cover with the angular facade of a limestone building.">
+              <figcaption>Proposed journal cover <span>Concept visual</span></figcaption>
+            </figure>
+          </div>
           <p class="campaign-copy" data-reveal="fade">Targeted PPC and thought-leadership creative would lead into enquiry journeys. Connecting campaign sources with CRM outcomes would show which enquiries lead to meetings and opportunities.</p>
         </div>
       </div>
@@ -146,6 +169,13 @@
           </dl>
           <div class="metric-note" data-reveal="fade">
             <p>The plan targets 20 opportunities from 64 qualified enquiries. Acquisition cost is budgeted in USD per qualified enquiry.</p>
+          </div>
+          <div class="case-outro">
+            <div class="closing-note" data-reveal="fade">
+              <p>The first meeting would give the proposed website a practical test. Could a prospective client arrive with a clear question for the right adviser?</p>
+              <p>Following each enquiry through to that conversation would help the team see which service pages to refine.</p>
+            </div>
+            <img data-reveal="clip" src="../../assets/photos/roemer-capital-brief.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A navy Roemer Capital report beside a note card and pen.">
           </div>
           <a class="text-link case-return" href="../../#roemer-capital">Back to work</a>
         </div>

@@ -43,7 +43,7 @@
       });
       return shade;
     });
-    // Opening a detail, switching a Lexus tab or reflowing text can change chapter heights.
+    // Tab changes and text reflow can change chapter heights.
     const observer = new ResizeObserver(() => ScrollTrigger.refresh());
     chapters.forEach(chapter => observer.observe(chapter.querySelector('.chapter-surface')));
     ScrollTrigger.addEventListener('refreshInit', measure);

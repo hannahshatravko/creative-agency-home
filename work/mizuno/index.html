@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Connecting brand storytelling, product merchandising and performance marketing around the way people choose sports products.">
-  <title>Mizuno. Turning Sporting Interest into Online Sales. | Andersen Creative Agency</title>
+  <title>Mizuno. Turning Sporting<br>Interest into Online Sales. | Andersen Creative Agency</title>
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/styles.css">
   <link rel="stylesheet" href="../../css/case.css">
+  <script src="../../js/case-tabs.js" defer></script>
   <script src="../../js/vendor/gsap.min.js" defer></script>
   <script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../../js/vendor/lenis.min.js" defer></script>
@@ -53,11 +54,11 @@
       <div class="hero-copy">
         <div>
           <p class="case-client" data-reveal="fade">Mizuno</p>
-          <h1 data-reveal="lines" class="t-display-h1" id="case-title">Turning Sporting Interest <span class="t-accent">into Online Sales.</span></h1>
+          <h1 data-reveal="lines" class="t-display-h1" id="case-title">Turning Sporting<br>Interest <span class="t-accent">into Online Sales.</span></h1>
         </div>
         <p class="hero-intro" data-reveal="fade">Connecting brand storytelling, product merchandising and performance marketing around the way people choose sports products.</p>
       </div>
-      <img data-reveal="clip" class="case-cover" src="../../assets/photos/mizuno-cover.webp" width="1024" height="509" fetchpriority="high" alt="A runner in blue accelerating along a terracotta running track.">
+      <img data-reveal="clip" class="case-cover case-cover--runner" src="../../assets/photos/mizuno-cover.webp" width="1024" height="509" fetchpriority="high" alt="A runner in blue accelerating along a terracotta running track.">
     </section>
     <nav class="chapter-nav" aria-label="Case sections">
       <a href="#challenge">Challenge</a>
@@ -70,15 +71,23 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="challenge-title">From Inspiration <em>to Purchase.</em></h2>
+            <h2 data-reveal="lines" id="challenge-title">From Inspiration<br><em>to Purchase.</em></h2>
             <p class="chapter-lead" data-reveal="fade">A campaign can make someone want to run. Choosing the right pair of shoes takes a different kind of information.</p>
           </div>
-          <p class="case-brief" data-reveal="fade">We looked at where shoppers struggled to translate interest in a sport into a choice about use, fit and performance. Those decisions became the starting point for the store.</p>
-          <dl class="case-decisions" aria-label="Questions behind the brief">
-            <div data-reveal="fade"><dt>Sport</dt><dd>What am I training for?</dd></div>
-            <div data-reveal="fade"><dt>Use</dt><dd>Where and how will I use it?</dd></div>
-            <div data-reveal="fade"><dt>Fit</dt><dd>Which size and model suit me?</dd></div>
-          </dl>
+          <figure class="opening-scene">
+            <img data-reveal="clip" src="../../assets/photos/mizuno-opening.webp" width="1774" height="887" loading="lazy" decoding="async" alt="A runner tries on a shoe as a specialist demonstrates how a second model fits around the heel.">
+            <figcaption>Choosing by fit and intended use <span>Concept visual</span></figcaption>
+          </figure>
+          <div class="editorial-pair">
+            <p class="scene-note" data-reveal="fade">We looked at where shoppers struggled to translate interest in a sport into a choice about use, fit and performance. <strong>Those decisions became the starting point for the store.</strong></p>
+            <div class="case-prose" data-reveal="fade">
+              <dl aria-label="Questions behind the brief">
+                <div><dt>Sport</dt> <dd>What am I training for?</dd></div>
+                <div><dt>Use</dt> <dd>Where and how will I use it?</dd></div>
+                <div><dt>Fit</dt> <dd>Which size and model suit me?</dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -87,27 +96,35 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="design-title">A Store Built Around <em>the Athlete.</em></h2>
+            <h2 data-reveal="lines" id="design-title">A Store Built Around<br><em>the Athlete.</em></h2>
             <p class="chapter-lead" data-reveal="fade">Navigation and collections start with the sport. Product pages then bring the imagery, fit guidance and relevant alternatives together at the point of decision.</p>
           </div>
-          <div class="case-design">
-            <figure>
+          <div class="research-story">
+            <div class="story-tabs" hidden aria-labelledby="design-title">
+              <button type="button" id="tab-sport" aria-controls="story-sport">Sport</button>
+              <button type="button" id="tab-fit" aria-controls="story-fit">Size and fit</button>
+              <button type="button" id="tab-alternatives" aria-controls="story-alternatives">Alternatives</button>
+            </div>
+            <div class="story-panel" id="story-sport">
+              <img data-reveal="clip" src="../../assets/photos/mizuno-collection.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Three running shoes in the Mizuno collection on a laptop screen.">
+              <div class="story-copy">
+                <h3>Shop by sport</h3>
+                <p>Collections bring products for the same sporting need together, giving shoppers a useful starting range. A runner arriving from a track campaign can go straight to the running collection and see which shoes suit the sessions they have in mind.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-fit">
               <img data-reveal="clip" src="../../assets/photos/mizuno-design.webp" width="1024" height="506" loading="lazy" decoding="async" alt="An athlete laces up a technical running shoe beside the track.">
-              <figcaption>Choosing by fit and intended use</figcaption>
-            </figure>
-            <div class="case-decisions-list">
-              <details name="design-decisions" open>
-                <summary>Shop by sport</summary>
-                <p>Collections bring products for the same sporting need together, giving shoppers a useful starting range.</p>
-              </details>
-              <details name="design-decisions">
-                <summary>Check the fit</summary>
-                <p>Size and fit guidance stays alongside the product imagery so a shopper can make a choice without leaving the page.</p>
-              </details>
-              <details name="design-decisions">
-                <summary>Compare alternatives</summary>
-                <p>Recommendations connect products by intended use and performance needs.</p>
-              </details>
+              <div class="story-copy">
+                <h3>Check the fit</h3>
+                <p>Size and fit guidance stays alongside the product imagery so a shopper can make a choice without leaving the page. A close look at the heel or the width of the toe box makes a size recommendation easier to interpret.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-alternatives">
+              <img data-reveal="clip" src="../../assets/photos/mizuno-opening.webp" width="1774" height="887" loading="lazy" decoding="async" alt="A runner comparing two shoes with a fitting specialist.">
+              <div class="story-copy">
+                <h3>Compare alternatives</h3>
+                <p>Recommendations connect products by intended use and performance needs. For someone choosing a daily trainer, the most useful comparison is often another shoe built for the same distance and surface.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -118,13 +135,19 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="campaigns-title">Every Campaign Has <em>a Destination.</em></h2>
+            <h2 data-reveal="lines" id="campaigns-title">Every Campaign Has<br><em>a Destination.</em></h2>
             <p class="chapter-lead" data-reveal="fade">A product launch, a seasonal event and an established sporting interest each call for a different shopping experience. The landing collection carries the campaign forward.</p>
           </div>
-          <figure class="opening-scene case-creative">
-            <img data-reveal="clip" src="../../assets/photos/mizuno-campaign.webp" width="1024" height="509" loading="lazy" decoding="async" alt="Blue and vermilion running campaign artwork on a city street.">
-            <figcaption>Running collection campaign</figcaption>
-          </figure>
+          <div class="campaign-pair">
+            <figure class="outdoor">
+              <img data-reveal="clip" src="../../assets/photos/mizuno-campaign.webp" width="1024" height="509" loading="lazy" decoding="async" alt="Blue and vermilion running campaign artwork on a city street.">
+              <figcaption>Running collection campaign</figcaption>
+            </figure>
+            <figure>
+              <img data-reveal="clip" src="../../assets/photos/mizuno-poster.webp" width="1145" height="1374" loading="lazy" decoding="async" alt="Illustrated running shoe above curved track markings in cobalt and vermilion.">
+              <figcaption>Track collection artwork <span>Concept visual</span></figcaption>
+            </figure>
+          </div>
           <p class="campaign-copy" data-reveal="fade">SEO, paid search and remarketing lead into those journeys. Creative, featured products and landing pages can then be tested against completed purchases.</p>
         </div>
       </div>
@@ -146,6 +169,13 @@
           </dl>
           <div class="metric-note" data-reveal="fade">
             <p>Revenue, conversion and order value are compared with the same 90 days a year earlier. ROAS is attributed revenue per unit of paid-media spend during the launch period.</p>
+          </div>
+          <div class="case-outro">
+            <div class="closing-note" data-reveal="fade">
+              <p>The campaign catches a runner in full stride. The store slows the moment down so a shopper can look at the shoe, check the fit and weigh up another pair.</p>
+              <p>Those details help a runner choose what to wear for the next session.</p>
+            </div>
+            <img data-reveal="clip" src="../../assets/photos/mizuno-track.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Close view of a runner pushing off a red track in blue shoes.">
           </div>
           <a class="text-link case-return" href="../../#mizuno">Back to work</a>
         </div>

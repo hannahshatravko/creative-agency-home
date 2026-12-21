@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/styles.css">
   <link rel="stylesheet" href="../../css/case.css">
+  <script src="../../js/case-tabs.js" defer></script>
   <script src="../../js/vendor/gsap.min.js" defer></script>
   <script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../../js/vendor/lenis.min.js" defer></script>
@@ -71,15 +72,23 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="challenge-title">A Stronger Identity <em>for Every Performance.</em></h2>
+            <h2 data-reveal="lines" id="challenge-title">A Stronger Identity<br><em>for Every Performance.</em></h2>
             <p class="chapter-lead" data-reveal="fade">An audience should recognise Royal Opera across a season and still feel what makes an individual performance distinctive.</p>
           </div>
-          <p class="case-brief" data-reveal="fade">Brand strategy and art direction give the programme a common voice while leaving space for the character of each production.</p>
-          <dl class="case-decisions" aria-label="Questions behind the brief">
-            <div data-reveal="fade"><dt>Company</dt><dd>What makes the work recognisable?</dd></div>
-            <div data-reveal="fade"><dt>Production</dt><dd>What is particular to this performance?</dd></div>
-            <div data-reveal="fade"><dt>Audience</dt><dd>What does a visitor need to book?</dd></div>
-          </dl>
+          <figure class="opening-scene">
+            <img data-reveal="clip" src="../../assets/photos/royal-opera-opening.webp" width="1774" height="887" loading="lazy" decoding="async" alt="An audience member reads a burgundy Royal Opera programme from her seat before the performance.">
+            <figcaption>The season programme in the stalls <span>Concept visual</span></figcaption>
+          </figure>
+          <div class="editorial-pair">
+            <p class="scene-note" data-reveal="fade">Brand strategy and art direction give the programme <strong>a common voice</strong> while leaving space for the character of each production.</p>
+            <div class="case-prose" data-reveal="fade">
+              <dl aria-label="Questions behind the brief">
+                <div><dt>Company</dt> <dd>What makes the work recognisable?</dd></div>
+                <div><dt>Production</dt> <dd>What is particular to this performance?</dd></div>
+                <div><dt>Audience</dt> <dd>What does a visitor need to book?</dd></div>
+              </dl>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -88,38 +97,46 @@
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="design-title">A Visual Language <em>with Range.</em></h2>
+            <h2 data-reveal="lines" id="design-title">A Visual Language<br><em>with Range.</em></h2>
             <p class="chapter-lead" data-reveal="fade">Typography, colour, image direction and layout form a flexible identity system. The same principles carry production artwork into posters, social campaigns and digital touchpoints.</p>
           </div>
-          <div class="case-design">
-            <figure>
+          <div class="research-story">
+            <div class="story-tabs" hidden aria-labelledby="design-title">
+              <button type="button" id="tab-typography" aria-controls="story-typography">Identity proofs and art direction</button>
+              <button type="button" id="tab-imagery" aria-controls="story-imagery">Imagery</button>
+              <button type="button" id="tab-formats" aria-controls="story-formats">Formats</button>
+            </div>
+            <div class="story-panel" id="story-typography">
               <img data-reveal="clip" src="../../assets/photos/royal-opera-design.webp" width="1024" height="506" loading="lazy" decoding="async" alt="A designer working with burgundy and cream opera identity proofs.">
-              <figcaption>Identity proofs and art direction</figcaption>
-            </figure>
-            <div class="case-decisions-list">
-              <details name="design-decisions" open>
-                <summary>Typography and hierarchy</summary>
-                <p>A consistent reading order keeps the production title, venue and booking information clear across formats.</p>
-              </details>
-              <details name="design-decisions">
-                <summary>Colour and imagery</summary>
-                <p>Each production can have its own visual character within a shared direction for image selection and colour.</p>
-              </details>
-              <details name="design-decisions">
-                <summary>Layout across formats</summary>
-                <p>Compositions adapt from a theatre poster to a small social placement while keeping event information legible.</p>
-              </details>
+              <div class="story-copy">
+                <h3>Typography and hierarchy</h3>
+                <p>A consistent reading order keeps the production title, venue and booking information clear across formats. On a street poster the title needs to work from across the road. On a programme, a reader can linger over the details.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-imagery">
+              <img data-reveal="clip" src="../../assets/photos/royal-opera-cover.webp" width="1024" height="509" loading="lazy" decoding="async" alt="A soloist in red on a dark stage framed by a velvet curtain.">
+              <div class="story-copy">
+                <h3>Colour and imagery</h3>
+                <p>Each production can have its own visual character within a shared direction for image selection and colour. The deep red of a costume can carry from a stage photograph into a swatch of fabric or a sweep of colour on a poster.</p>
+              </div>
+            </div>
+            <div class="story-panel" id="story-formats">
+              <img data-reveal="clip" src="../../assets/photos/royal-opera-campaign.webp" width="1024" height="509" loading="lazy" decoding="async" alt="A series of coordinated production posters outside a theatre.">
+              <div class="story-copy">
+                <h3>Layout across formats</h3>
+                <p>Compositions adapt from a theatre poster to a small social placement while keeping event information legible. A wide composition might show a whole stage. A tight crop can keep the same gesture visible on a phone.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section tabindex="-1" class="chapter chapter--paper" data-theme="light" id="process" aria-labelledby="process-title">
+    <section tabindex="-1" class="chapter chapter--ink" data-theme="dark" id="process" aria-labelledby="process-title">
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="process-title">Art Direction <em>Meets AI.</em></h2>
+            <h2 data-reveal="lines" id="process-title">Art Direction<br><em>Meets AI.</em></h2>
             <p class="chapter-lead" data-reveal="fade">A repeatable process takes approved source material through reference-guided generation to designer selection and final campaign formats.</p>
           </div>
           <ol class="case-pipeline">
@@ -133,23 +150,29 @@
       </div>
     </section>
 
-    <section tabindex="-1" class="chapter chapter--ink" data-theme="dark" id="campaigns" aria-labelledby="campaigns-title">
+    <section tabindex="-1" class="chapter chapter--paper" data-theme="light" id="campaigns" aria-labelledby="campaigns-title">
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
-            <h2 data-reveal="lines" id="campaigns-title">From Creative System <em>to Campaign.</em></h2>
+            <h2 data-reveal="lines" id="campaigns-title">From Creative System<br><em>to Campaign.</em></h2>
             <p class="chapter-lead" data-reveal="fade">Selected visual concepts become a coordinated family of assets for paid social, display, editorial content and venue promotion.</p>
           </div>
-          <figure class="opening-scene case-creative">
-            <img data-reveal="clip" src="../../assets/photos/royal-opera-campaign.webp" width="1024" height="509" loading="lazy" decoding="async" alt="A series of coordinated production posters outside a theatre.">
-            <figcaption>Programme campaign across theatre posters</figcaption>
-          </figure>
+          <div class="campaign-pair">
+            <figure class="outdoor">
+              <img data-reveal="clip" src="../../assets/photos/royal-opera-campaign.webp" width="1024" height="509" loading="lazy" decoding="async" alt="A series of coordinated production posters outside a theatre.">
+              <figcaption>Programme campaign across theatre posters</figcaption>
+            </figure>
+            <figure>
+              <img data-reveal="clip" src="../../assets/photos/royal-opera-poster.webp" width="1145" height="1374" loading="lazy" decoding="async" alt="Royal Opera poster with a singer’s profile emerging from folds of crimson silk.">
+              <figcaption>A portrait in crimson <span>Concept visual</span></figcaption>
+            </figure>
+          </div>
           <p class="campaign-copy" data-reveal="fade">Creative variations reveal which imagery and messages connect with audiences. That response informs the next round of campaign production.</p>
         </div>
       </div>
     </section>
 
-    <section tabindex="-1" class="chapter chapter--paper" data-theme="light" id="results" aria-labelledby="results-title">
+    <section tabindex="-1" class="chapter chapter--ink" data-theme="dark" id="results" aria-labelledby="results-title">
       <div class="chapter-surface">
         <div class="case-wrap">
           <div class="chapter-intro">
@@ -165,6 +188,13 @@
           </dl>
           <div class="metric-note" data-reveal="fade">
             <p>Approval time is the median per brief. Production cost per approved asset is compared with the preceding 12-week programme. Booking conversion is the share of campaign-referred booking sessions ending in a ticket purchase.</p>
+          </div>
+          <div class="case-outro">
+            <div class="closing-note" data-reveal="fade">
+              <p>A poster outside the theatre, a booking page on a phone and a programme in the stalls all introduce the same performance.</p>
+              <p>The type and colour carry the identity of the company. The image belongs to the production.</p>
+            </div>
+            <img data-reveal="clip" src="../../assets/photos/royal-opera-curtain.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Seen from backstage, a singer in a crimson gown holds flowers as the audience applauds.">
           </div>
           <a class="text-link case-return" href="../../#royal-opera">Back to work</a>
         </div>
