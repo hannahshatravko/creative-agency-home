@@ -211,7 +211,7 @@ img{display:block}
 .case-card__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
 .case-card:hover .case-card__photo{transform:scale(1.04)}
 .case-card__image .btn{position:absolute;left:50%;top:50%;z-index:4;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .35s var(--ease-out),transform .5s var(--ease-out)}
-#lexus{scroll-margin-top:100px}
+.case-card[id]{scroll-margin-top:100px}
 #clients{scroll-margin-top:140px}
 .case-card:focus-visible:not(:target){outline:2px solid var(--color-ray-700);outline-offset:6px;border-radius:var(--radius-card)}
 .case-card:target{outline:none}
