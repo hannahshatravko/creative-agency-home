@@ -1,0 +1,4 @@
+# Auto deploys are off: a push to main builds only when the latest
+# commit message contains [deploy]. Every production deploy costs credits.
+[build]
+  ignore = "git log -1 --pretty=%B | grep -qF '[deploy]' && exit 1 || exit 0"
