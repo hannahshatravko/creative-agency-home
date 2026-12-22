@@ -2,7 +2,7 @@
   --side: clamp(20px, 4.5vw, 64px);
   --block-gap: clamp(30px, 4.3vw, 64px);
   --section-pad: clamp(56px, 7.5vw, 108px);
-  --nav-top: calc(env(safe-area-inset-top, 0px) + 8px);
+  --nav-top: calc(env(safe-area-inset-top, 0px) + 92px);
   overflow-x: clip;
   color: var(--color-white);
 }
@@ -76,11 +76,31 @@
 
 .case-cover { height: auto; aspect-ratio: 1938 / 812; }
 .case-cover--runner { object-position: center 8%; }
+.case-cover.case-film {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.case-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.case-film .play-btn {
+  position: absolute;
+  right: clamp(12px, 2vw, 28px);
+  bottom: clamp(12px, 2vw, 28px);
+  width: clamp(44px, 4vw, 56px);
+  height: auto;
+  aspect-ratio: 1;
+  background-color: rgb(14 11 10 / 55%);
+}
+.case-film .play-btn:hover { background-color: rgb(14 11 10 / 80%); }
+.case-page :is(.opening-scene, .story-panel) .case-screen { aspect-ratio: 16 / 9; }
+.campaign-pair .case-screen { object-position: center top; }
+.opening-scene img.case-test { object-position: left center; }
 .case-page figure { margin: 0; }
 
 .chapter-nav {
   position: sticky;
   top: var(--nav-top);
+  transition: top var(--nav-motion);
   z-index: 5;
   display: flex;
   width: max-content;
@@ -94,6 +114,8 @@
   backdrop-filter: blur(18px) saturate(135%);
   box-shadow: inset 0 0 0 1px var(--color-alpha-white-a20), 0 2px 8px rgba(14, 11, 10, .12);
 }
+
+html.nav-hidden .chapter-nav { top: calc(env(safe-area-inset-top, 0px) + 12px); }
 
 .chapter-nav a {
   flex: none;
@@ -115,20 +137,29 @@
 }
 
 .chapter-surface {
-  padding-block: var(--section-pad) calc(var(--section-pad) + 32px);
+  padding-block: var(--section-pad) calc(var(--section-pad) + var(--chapter-overlap, 0px));
   border-radius: var(--radius-section) var(--radius-section) 0 0;
   background: var(--chapter-bg);
 }
 
-.chapter + .chapter { margin-top: -32px; }
-
-.case-stack .chapter:not(:last-child)::after {
-  content: "";
-  display: block;
-  height: 50vh;
+.chapter:not(:last-child) {
+  --chapter-overlap: 32px;
+  margin-bottom: calc(-1 * var(--chapter-overlap) - var(--stack-space, 0px));
 }
 
-.case-stack .chapter + .chapter { margin-top: calc(-50vh - 32px); }
+.case-stack .chapter:not(:last-child) {
+  --stack-space: 50vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Grain uses ::after. Keep the space for sticky scrolling after the content. */
+.case-stack .chapter:not(:last-child)::before {
+  content: "";
+  order: 1;
+  flex: 0 0 var(--stack-space);
+}
+
 .case-stack .chapter:not(:last-child) .chapter-surface {
   position: sticky;
   top: var(--chapter-stick-top);
@@ -387,26 +418,30 @@
 .case-return { margin-top: var(--block-gap); min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 .case-return:hover { color: var(--accent); }
 .case-page main { position: relative; z-index: 1; }
-/* chapter nav sits under the site header */
-.case-page { --nav-top: calc(env(safe-area-inset-top, 0px) + 92px); }
+/* The footer scales independently, so keep its margin out of the last chapter. */
+.case-page .site-footer { margin-top: 0 !important; }
 
 @media (max-width: 740px) {
-  .case-page { --nav-top: calc(env(safe-area-inset-top, 0px) + 100px); }
-  .case-page .andersen-strip { height: 44px; padding-inline: 12px; }
+  .case-page {
+    --nav-top: calc(env(safe-area-inset-top, 0px) + 100px);
+    --strip-height: 44px;
+  }
+  .case-page .andersen-strip { height: var(--strip-height); padding-inline: 12px; }
   .case-page .andersen-strip__text { text-align: center; white-space: normal; }
   .case-page .site-header {
-    top: calc(44px + env(safe-area-inset-top, 0px));
+    top: calc(var(--strip-height) + env(safe-area-inset-top, 0px));
     width: 100%;
     height: auto;
     padding: 6px var(--side) 0;
     display: grid;
     grid-template-columns: 1fr auto;
+    column-gap: 12px;
     align-items: center;
   }
   html.strip-hidden .case-page .site-header { top: env(safe-area-inset-top, 0px); }
   .case-page .site-header__logo { flex-wrap: wrap; gap: 0 4px; white-space: normal; }
   .case-page .site-header__logo span { font-size: 16px; }
-  .case-page .site-header__right { grid-column: 2; grid-row: 1; }
+  .case-page .site-header__right { grid-column: 2; grid-row: 1; width: auto; }
   .case-page .site-header__cta { min-height: 44px; gap: 5px; padding-left: 13px; }
   .case-page .site-header__cta .btn__label { font-size: 14px; }
   .case-page .site-header__cta .btn__icon { width: 30px; height: 30px; }
@@ -414,6 +449,7 @@
   .case-page .nav-item { min-height: 44px; }
   .case-page .mega-menu { width: calc(100% - 16px); flex-direction: column; max-height: 60vh; overflow-y: auto; }
   .case-page .mega-menu__col { padding: 8px 12px; }
+  .case-hero { padding-top: calc(var(--strip-height) + var(--nav-top) + 16px); }
   .case-back { margin-bottom: 0; }
   .case-page .site-footer {
     width: 100% !important;
@@ -422,9 +458,14 @@
     position: relative;
   }
   .case-page .site-footer .top, .case-page .site-footer nav { flex-wrap: wrap; gap: 24px; }
+  .case-page .site-footer .bottom { flex-wrap: wrap; gap: 12px; }
   .case-page .site-footer .top > div, .case-page .site-footer nav { max-width: 100%; }
   .case-page .site-footer .t-body-lead-light { white-space: normal !important; }
   .case-page .site-footer .footer-services { grid-template-columns: minmax(0,1fr) !important; height: auto !important; padding-top: 40px !important; gap: 24px !important; }
   .case-page .wordmark-row { padding: 48px 0 !important; }
   .case-page .t-display-wordmark { font-size: 7.6vw; }
+}
+
+@media (max-width: 360px) {
+  .case-page { --strip-height: 64px; }
 }

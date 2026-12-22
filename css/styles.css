@@ -162,8 +162,12 @@ img{display:block}
 .nav-item:hover .chars > span,.footer-link:hover .chars > span{transform:translateY(calc(var(--lh) * -1)) rotate(.001deg)}
 .footer-link .chars{--lh:24px}.footer-link.t-body-s .chars{--lh:21px}
 /* progressive blur under the header (Huge): three masked backdrop-blur layers, strongest at the top */
-.progressive-blur{position:fixed;top:0;left:0;width:100%;height:7.5em;z-index:40;pointer-events:none;isolation:isolate;contain:paint;overflow:hidden;transform:translateZ(0);transition:opacity .4s}
-.progressive-blur.is-hidden{opacity:0}
+.progressive-blur{position:fixed;top:0;left:0;width:100%;height:7.5em;z-index:40;pointer-events:none;isolation:isolate;contain:paint;overflow:hidden;transform:translateZ(0);transition:opacity .4s var(--ease-out)}
+.progressive-blur.is-hidden,html.nav-hidden .progressive-blur{opacity:0;transition-timing-function:ease}
+/* Keep the returning links legible over both photography and text. */
+.progressive-blur::after{content:"";position:absolute;inset:0;background-color:var(--color-ink-900);opacity:.58;
+  -webkit-mask-image:linear-gradient(#000 55%,transparent var(--nav-top,96%));mask-image:linear-gradient(#000 55%,transparent var(--nav-top,96%));transition:background-color .5s}
+.progressive-blur:has(+ .site-header[data-header-theme="light"])::after{background-color:var(--color-paper-50)}
 /* each layer is only as tall as its visible (unmasked) part: same look, far less area for the browser to blur */
 .progressive-blur__layer{position:absolute;top:0;left:0;right:0;height:100%}
 .progressive-blur .is--2{height:75%}.progressive-blur .is--3{height:50%}
@@ -207,18 +211,27 @@ img{display:block}
 .case-card__text{align-self:stretch;display:flex;flex-direction:column;gap:12px}
 .case-card__client{color:var(--color-ink-900)}
 .t-heading-client{font-weight:400;font-size:40px;line-height:110%;letter-spacing:-.02em}
-.case-card__image{align-self:stretch;height:460px;border-radius:var(--radius-card);overflow:hidden;position:relative;transform:translateZ(0)}
+.case-card__image{align-self:stretch;height:425px;border-radius:var(--radius-card);overflow:hidden;position:relative;transform:translateZ(0)}
 .case-card__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out)}
 .case-card:hover .case-card__photo{transform:scale(1.04)}
-.case-card__image .btn{position:absolute;left:50%;top:50%;z-index:4;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .35s var(--ease-out),transform .5s var(--ease-out)}
+.case-card__image .btn{position:absolute;right:24px;bottom:24px;z-index:4;opacity:0;transform:translateY(8px) scale(.92);transition:opacity .35s var(--ease-out),transform .5s var(--ease-out)}
 .case-card[id]{scroll-margin-top:100px}
 #clients{scroll-margin-top:140px}
 .case-card:focus-visible:not(:target){outline:2px solid var(--color-ray-700);outline-offset:6px;border-radius:var(--radius-card)}
 .case-card:target{outline:none}
-.case-card:is(:hover,:focus-visible:not(:target)) .case-card__image .btn{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.case-card:is(:hover,:focus-visible:not(:target)) .case-card__image .btn{opacity:1;transform:translateY(0) scale(1)}
 .case-card__client{display:flex;align-items:center;gap:12px;white-space:nowrap}
-.case-card__title{align-self:stretch;color:var(--color-ink-900);transition:color .3s}
+.case-card__title{align-self:stretch;color:var(--color-ink-900);text-wrap:balance;transition:color .3s}
 .case-card__client{transition:color .3s}
+/* The homepage scales as a single 1440px canvas. Keep both columns legible. */
+@media (max-width: 850px){
+  .case-card__client{font-size:28px}
+}
+@media (max-width: 600px){
+  #results>.head h2{font-size:86px}
+  .case-card__title{font-size:60px;max-width:20ch}
+  .case-card__client{font-size:40px}
+}
 .case-card__tags{display:flex;align-items:center;gap:8px}
 .chip{display:inline-flex;align-items:center;padding:6px 14px;border-radius:var(--radius-pill);background:var(--color-paper-100);color:var(--color-ink-900);white-space:nowrap}
 
@@ -319,14 +332,21 @@ html.ray-on,html.ray-on a,html.ray-on button,html.ray-on label{cursor:none}
 
 /* ---------- 16.12 updates from Figma "After 14.12 review" (331:35509) ---------- */
 /* Andersen strip above the header: scrolls away (slides up) once the hero is mostly passed */
-.andersen-strip{position:fixed;top:0;left:0;right:0;height:40px;z-index:52;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .6s cubic-bezier(.625,.05,0,1)}
+.andersen-strip{position:fixed;top:0;left:0;right:0;height:40px;z-index:52;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .6s cubic-bezier(.625,.05,0,1),visibility 0s}
 .andersen-strip__text{color:rgba(255,255,255,.64);white-space:nowrap}
 .andersen-strip__link{color:var(--color-white);font-weight:500;text-decoration:underline;text-underline-offset:2px;margin-left:4px;transition:color .25s}
 .andersen-strip__link:hover{color:var(--color-ember-500)}
 .andersen-strip__link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
-html.strip-hidden .andersen-strip{transform:translateY(-100%)}
-.site-header{top:64px;transition:color .5s,top .6s cubic-bezier(.625,.05,0,1)}
+html.strip-hidden .andersen-strip,html.nav-hidden .andersen-strip{transform:translateY(-100%);visibility:hidden;transition-delay:0s,.6s}
+/* The case links follow the same curve as the header so they never cross it. */
+.site-header,.chapter-nav{--nav-motion:.55s var(--ease-out)}
+html.nav-hidden :is(.site-header,.chapter-nav){--nav-motion:.42s cubic-bezier(.625,.05,0,1)}
+.site-header{top:64px;transition:color .5s,top .6s cubic-bezier(.625,.05,0,1),transform var(--nav-motion),opacity .4s var(--fade-ease,var(--ease-out))}
 html.strip-hidden .site-header{top:24px}
+html.nav-hidden .site-header{--fade-ease:ease;transform:translate(-50%,calc(-100% - 32px - env(safe-area-inset-top,0px)));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  html :is(.site-header,.andersen-strip,.progressive-blur,.chapter-nav){transition:none}
+}
 /* mega menu (Mega menu / What we do 192:1022): directions are titles, only services are links */
 .nav-dropdown{position:static}
 .mega-menu{position:absolute;left:50%;top:calc(100% + 12px);width:1344px;transform:translate(-50%,8px);display:flex;gap:16px;padding:16px;border-radius:32px;background:var(--color-white);box-shadow:inset 0 0 0 1px var(--color-alpha-ink-a08),0 24px 60px rgba(51,26,13,.12);color:var(--color-ink-900);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s var(--ease-out),transform .45s var(--ease-out),visibility 0s .35s}

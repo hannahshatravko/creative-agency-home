@@ -7,10 +7,12 @@
   const blur = document.querySelector('.progressive-blur');
   const footer = document.querySelector('.site-footer');
   const DESIGN_W = 1440;
+  const updateVisibility = AgencyMotion.trackHeader(header);
+  let zoom = 1;
 
   // the 1440 header and footer scale down in narrower windows, like on the homepage
   function fit() {
-    const zoom = matchMedia('(max-width: 740px)').matches ? 1 : Math.min(1, root.clientWidth / DESIGN_W);
+    zoom = matchMedia('(max-width: 740px)').matches ? 1 : Math.min(1, root.clientWidth / DESIGN_W);
     [header, footer].forEach(el => { if (el) el.style.zoom = zoom === 1 ? '' : zoom; });
   }
 
@@ -29,9 +31,11 @@
   // header colours follow the block under its bottom edge; Andersen strip slides up once the page scrolls
   const zones = [...document.querySelectorAll('[data-theme]')].filter(el => el !== header);
   function update() {
+    updateVisibility();
     root.classList.toggle('strip-hidden', scrollY > 8);
     if (blur) blur.classList.toggle('is-hidden', scrollY < 8);
-    const probe = header.getBoundingClientRect().bottom;
+    // Sample where the header will reappear, independent of its slide transform.
+    const probe = (header.offsetTop + header.offsetHeight) * zoom;
     let theme = 'dark';
     for (let i = zones.length - 1; i >= 0; i--) {
       const r = zones[i].getBoundingClientRect();

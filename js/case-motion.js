@@ -1,3 +1,58 @@
+/* Play each silent case film while visible, respecting a visitor's pause. */
+(() => {
+  const film = document.querySelector('.case-film video');
+  if (!film || !window.IntersectionObserver) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const manual = navigator.connection?.saveData || new URLSearchParams(location.search).has('static');
+  let requested = !manual && !reduced.matches;
+  let visible = false;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'play-btn';
+  button.innerHTML = `
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path class="play-btn__play" d="M4 2L18 10L4 18Z"/>
+      <path class="play-btn__pause" d="M4 2H8V18H4ZM12 2H16V18H12Z"/>
+    </svg>`;
+  function syncButton() {
+    button.setAttribute('aria-label', film.paused ? 'Play film' : 'Pause film');
+    button.setAttribute('aria-pressed', String(!film.paused));
+  }
+  function update() {
+    if (requested && visible && !document.hidden) {
+      film.play().catch(syncButton);
+    } else {
+      film.pause();
+    }
+  }
+  film.addEventListener('play', syncButton);
+  film.addEventListener('pause', syncButton);
+  film.addEventListener('error', () => {
+    requested = false;
+    button.remove();
+  });
+  button.addEventListener('click', () => {
+    requested = film.paused;
+    update();
+  });
+  syncButton();
+  film.controls = false;
+  film.after(button);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(film);
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      requested = false;
+      update();
+    }
+  });
+})();
+
 /* Keep chapter anchors in normal flow while their surfaces slide over one another. */
 (() => {
   if (!window.gsap || !window.ScrollTrigger || new URLSearchParams(location.search).has('static')) return;

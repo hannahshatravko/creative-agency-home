@@ -1,5 +1,43 @@
 /* Homepage and case studies share their type, image and scroll motion. */
 window.AgencyMotion = (() => {
+  // A downloaded copy has no web server to resolve folder links to index.html.
+  if (location.protocol === 'file:') {
+    for (const link of document.links) {
+      if (link.protocol === 'file:' && link.pathname.endsWith('/')) link.pathname += 'index.html';
+    }
+  }
+
+  // Use each page's existing frame loop, including the easing at the end of a Lenis scroll.
+  function trackHeader(header) {
+    if (new URLSearchParams(location.search).has('static')) return () => {};
+    const root = document.documentElement;
+    const position = () => Math.max(0, Math.min(scrollY, root.scrollHeight - root.clientHeight));
+    let anchor = position();
+    function show() {
+      root.classList.remove('nav-hidden');
+      anchor = position();
+    }
+    header.addEventListener('focusin', show);
+    addEventListener('pageshow', show);
+    addEventListener('resize', () => { anchor = position(); });
+
+    return () => {
+      const y = position();
+      // Measure from the last turning point so trackpad jitter doesn't toggle the header.
+      if (root.classList.contains('nav-hidden')) {
+        anchor = Math.max(anchor, y);
+        if (y <= 64 || anchor - y >= 12) show();
+      } else {
+        anchor = Math.min(anchor, y);
+        if (y < 88 || y - anchor < 32) return;
+        anchor = y;
+        if (!header.querySelector(':focus-visible, .nav-dropdown:focus-within, .nav-dropdown:hover')) {
+          root.classList.add('nav-hidden');
+        }
+      }
+    };
+  }
+
   function startSmoothScroll() {
     if (!window.Lenis) return null;
     const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
@@ -72,5 +110,5 @@ window.AgencyMotion = (() => {
     };
   }
 
-  return { startSmoothScroll, prepareText, setInitial, observe, dropWillChange };
+  return { trackHeader, startSmoothScroll, prepareText, setInitial, observe, dropWillChange };
 })();

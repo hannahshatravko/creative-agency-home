@@ -9,6 +9,7 @@
   const page = document.querySelector('.page');
   const header = document.querySelector('.site-header');
   const blur = document.querySelector('.progressive-blur');
+  const scaledElements = [page, header, blur, document.querySelector('.andersen-strip')].filter(Boolean);
   const DESIGN_W = 1440;
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +17,7 @@
   let zoom = 1;
   function fit() {
     zoom = Math.min(1, root.clientWidth / DESIGN_W);
-    page.style.zoom = header.style.zoom = zoom === 1 ? '' : zoom;
+    for (const el of scaledElements) el.style.zoom = zoom === 1 ? '' : zoom;
     // the hero keeps its 960 height (the ray is never cut); in a lower window the text and buttons move up
     // so they sit 120px above the bottom of the first screen
     const hero0 = page.querySelector('section');
@@ -94,13 +95,15 @@
     else scrollTo(0, y);
   });
 
-  /* ---------- 3. Header (Huge): fixed, never hides, transparent, progressive blur under it,
+  /* ---------- 3. Header: scroll direction, progressive blur,
      colours follow the section under its bottom edge (0.5s), CTA after the hero ---------- */
   const hero = stack[0];
   const zones = [...document.querySelectorAll('[data-theme],[data-theme-zone]')].filter(el => el !== header);
   const cta = header.querySelector('.site-header__cta');
   const heroCta = hero.querySelector('.buttons .btn');
+  const updateVisibility = AgencyMotion.trackHeader(header);
   function updateHeader() {
+    updateVisibility();
     const probe = (root.classList.contains('strip-hidden') ? 84 : 124) * zoom;                                          // bottom edge of the header
     // the header CTA appears once the hero CTA is out of sight: under the header or covered by the next block
     const b = heroCta.getBoundingClientRect();
@@ -292,43 +295,53 @@
     form.addEventListener('change', e => { if (e.target.type === 'checkbox') check(e.target); });
   }
 
-  /* ---------- 10. Showreel video: muted autoplay loop, never in the way of the first load ----------
-     - not loaded on mobile, with Save-Data, or with reduced motion (the block stays the section colour, no pause button)
-     - files are attached only when the block comes within one screen of the viewport (preload="none" before that)
-     - fades in when it can play, fades out and pauses when the block leaves the screen
-     - the pause button is the user's choice and wins over the auto play / pause */
+  /* ---------- 10. Showreel: preload on desktop, tap to load on small screens,
+     with Save-Data, or when reduced motion is preferred. ---------- */
   (() => {
     const reel = document.querySelector('[data-showreel]');
     const video = reel && reel.querySelector('[data-showreel-video]');
     const btn = reel && reel.querySelector('[data-play]');
-    if (!video) return;
+    if (!video || !btn) return;
     const webm = video.dataset.srcWebm, mp4 = video.dataset.srcMp4;
+    if (!webm && !mp4) return;
     const saveData = navigator.connection && navigator.connection.saveData;
-    const allowed = (webm || mp4) && matchMedia('(min-width: 768px)').matches && !saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!allowed) return;
-    let loaded = false, inView = false, userPaused = false;
-    const sync = () => {
-      const playing = inView && !userPaused;
-      if (playing) video.play().catch(() => {}); else video.pause();
-      video.classList.toggle('is-on', inView && video.readyState >= 3);
+    const autoplay = matchMedia('(min-width: 768px)').matches && !saveData && !still;
+    let loaded = false, inView = false, userPaused = !autoplay;
+    const updateButton = () => {
       btn.setAttribute('aria-pressed', String(!userPaused));
       btn.setAttribute('aria-label', userPaused ? 'Play the showreel' : 'Pause the showreel');
     };
+    const sync = () => {
+      video.classList.toggle('is-on', inView);
+      updateButton();
+      if (!loaded) return;
+      if (!inView || userPaused) return video.pause();
+      video.play().catch(error => {
+        if (error.name === 'AbortError') return;
+        userPaused = true;
+        updateButton();
+        reel.classList.add('is-ready');
+      });
+    };
     const load = () => {
       if (loaded) return; loaded = true;
-      if (video.dataset.poster) video.poster = video.dataset.poster;
       [[webm, 'video/webm'], [mp4, 'video/mp4']].forEach(([src, type]) => {
         if (!src) return; const s = document.createElement('source'); s.src = src; s.type = type; video.append(s);
       });
       video.preload = 'auto'; video.load();
       reel.classList.add('has-video');
     };
-    video.addEventListener('canplay', sync); video.addEventListener('playing', () => { video.classList.toggle('is-on', inView); reel.classList.add('is-ready'); });
+    video.addEventListener('canplay', sync, { once: true });
+    video.addEventListener('playing', () => reel.classList.add('is-ready'), { once: true });
     // start downloading one screen before the block, and only after the page itself has loaded
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { const go = () => load(); document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true }); near.disconnect(); } }, { rootMargin: '100% 0px' });
-    near.observe(reel);
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (loaded) sync(); }, { threshold: .25 }).observe(reel);
-    btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+    if (autoplay) near.observe(reel);
+    else {
+      updateButton();
+      reel.classList.add('is-ready');
+    }
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: .25 }).observe(reel);
+    btn.addEventListener('click', () => { userPaused = !userPaused; load(); sync(); });
   })();
 
   /* ---------- 11. Mega menu: keep aria-expanded in step with hover / focus ---------- */
