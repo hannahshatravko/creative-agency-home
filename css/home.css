@@ -113,7 +113,8 @@
 .cases-row:nth-child(even){grid-template-columns:minmax(0,533fr) minmax(0,755fr)}
 .case-card__image{height:clamp(260px,29.5vw,425px)}
 /* keep the wheel, and the Mizuno marks on the vest, sock and shoe, in view */
-#yokohama .case-card__photo{object-position:50% 70%}
+#yokohama .case-card__photo{object-position:50% 72%}
+#yokohama .case-card__image .btn{top:24px;bottom:auto}      /* clear of the Yokohama logo */
 #mizuno .case-card__photo{object-position:39% 50%}
 .cta-banner{min-height:220px;border-radius:var(--radius-card-lg);overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px 24px;padding:40px clamp(24px,4.4vw,64px);position:relative}
 .cta-banner > :not(img){position:relative}
@@ -125,6 +126,8 @@
   .case-card__text{gap:6px}
   .case-card__image{height:auto;aspect-ratio:16/11}
   .case-card__image .btn--label-only.btn--l{right:16px;bottom:16px;height:44px;padding:0 20px;font-size:16px}
+  #yokohama .case-card__image{aspect-ratio:8/7}              /* whole wheel and both logos */
+  #yokohama .case-card__image .btn{top:16px}
   .cta-banner{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:260px;padding-block:32px;border-radius:var(--radius-card)}
 }
 
