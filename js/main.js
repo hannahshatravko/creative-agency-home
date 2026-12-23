@@ -87,6 +87,16 @@
   const cta = header.querySelector('.site-header__cta');
   const heroCta = hero.querySelector('.buttons .btn');
   const updateVisibility = AgencyMotion.trackHeader(header);
+  const toTop = document.querySelector('.to-top');
+  // keyboard: the button hides at the top, so focus moves on to the logo
+  if (toTop) toTop.addEventListener('click', e => { if (e.detail === 0) header.querySelector('.site-header__logo').focus({ preventScroll: true }); });
+  function themeAt(y) {
+    for (let i = zones.length - 1; i >= 0; i--) {                     // later in DOM = on top
+      const r = zones[i].getBoundingClientRect();
+      if (r.top <= y && r.bottom >= y) return zones[i].dataset.themeZone || zones[i].dataset.theme;
+    }
+    return 'dark';
+  }
   function updateHeader() {
     updateVisibility();
     const probe = header.offsetTop + header.offsetHeight;                                          // bottom edge of the header
@@ -98,12 +108,15 @@
     if (blur) blur.classList.toggle('is-hidden', scrollY < 8);
     // Andersen strip slides up as soon as the next block starts to show at the bottom of the window
     root.classList.toggle('strip-hidden', scrollY > 8 && stack[1].getBoundingClientRect().top < innerHeight);
-    let theme = 'dark';
-    for (let i = zones.length - 1; i >= 0; i--) {                     // later in DOM = on top
-      const r = zones[i].getBoundingClientRect();
-      if (r.top <= probe && r.bottom >= probe) { theme = zones[i].dataset.themeZone || zones[i].dataset.theme; break; }
-    }
+    const theme = themeAt(probe);
     if (header.dataset.headerTheme !== theme) header.dataset.headerTheme = theme;
+    // back to top: appears with the header CTA, takes its colour from the block behind it, clears the last footer row
+    if (toTop) {
+      toTop.classList.toggle('is-visible', pastHero);
+      toTop.classList.toggle('is-raised', scrollY + innerHeight > root.scrollHeight - 90);
+      const at = toTop.getBoundingClientRect();
+      toTop.dataset.theme = themeAt(at.top + at.height / 2);
+    }
   }
 
   /* ---------- 4. Letter roll on menu and footer links (Huge) ---------- */
@@ -256,6 +269,7 @@
   if (form) {
     const helper = (box, text) => {
       let h = box.querySelector('.field__helper,.checkbox__helper');
+      box.querySelector('input,textarea').setAttribute('aria-invalid', String(!!text));
       if (!text) { if (h) h.remove(); box.classList.remove('is-error'); return; }
       if (!h) { h = document.createElement('span'); h.className = box.classList.contains('checkbox') ? 'checkbox__helper' : 'field__helper'; box.append(h); }
       h.textContent = text; box.classList.add('is-error');
@@ -265,8 +279,8 @@
       if (input.type === 'checkbox') { if (!input.required) return true; return helper(box, input.checked ? '' : 'Please accept the Privacy Policy to send the form.'), input.checked; }
       const v = input.value.trim();
       if (input.required && !v) return helper(box, 'Please fill in this field'), false;
-      if (input.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return helper(box, 'Please enter a work email'), false;
-      if (input.hasAttribute('data-contact') && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && !/^\+?[\d\s()\-]{7,}$/.test(v)) return helper(box, 'Please enter an email or a phone number'), false;
+      if (input.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return helper(box, 'Please enter a valid email'), false;
+      if (input.type === 'tel' && v && !/^\+?[\d\s()\-]{7,}$/.test(v)) return helper(box, 'Please enter a valid phone number'), false;
       helper(box, ''); return true;
     };
     form.addEventListener('submit', e => {
@@ -330,6 +344,35 @@
     }
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: .25 }).observe(reel);
     btn.addEventListener('click', () => { userPaused = !userPaused; load(); sync(); });
+
+    // Full screen on phones. The whole block goes full screen, so the pause and close buttons stay on the video.
+    // iPhone allows full screen only for the video itself: it opens in the system player with its own Done button.
+    const full = reel.querySelector('[data-fullscreen]');
+    if (!full) return;
+    const request = reel.requestFullscreen || reel.webkitRequestFullscreen;
+    const current = () => document.fullscreenElement || document.webkitFullscreenElement;
+    if (!request && !video.webkitEnterFullscreen) { full.hidden = true; return; }
+    let backTo = 0;
+    const openNative = () => { try { video.webkitEnterFullscreen(); } catch (error) { /* keeps playing in the page */ } };
+    full.addEventListener('click', () => {
+      if (current()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      backTo = scrollY;
+      userPaused = false; load(); sync();
+      if (request) Promise.resolve(request.call(reel)).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {});
+      else if (video.readyState >= 1) openNative();
+      else video.addEventListener('loadedmetadata', openNative, { once: true });
+    });
+    const onChange = () => {
+      const open = current() === reel;
+      reel.classList.toggle('is-fullscreen', open);
+      full.setAttribute('aria-label', open ? 'Close full screen' : 'Open the showreel full screen');
+      if (open) return;
+      // back to the same place on the page once the phone has turned back
+      setTimeout(() => { lenis ? lenis.scrollTo(backTo, { immediate: true, force: true }) : scrollTo(0, backTo); sync(); }, 180);
+    };
+    document.addEventListener('fullscreenchange', onChange);
+    document.addEventListener('webkitfullscreenchange', onChange);
+    video.addEventListener('webkitendfullscreen', () => setTimeout(sync, 180));
   })();
 
   /* ---------- 11. Mega menu: keep aria-expanded in step with hover / focus ---------- */
@@ -363,6 +406,7 @@
   if (lenis) lenis.on('scroll', queueHeader);
   let rt, lastW = innerWidth, lastH = innerHeight;
   addEventListener('resize', () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;      // the page keeps its layout behind the video
     // a phone's address bar sliding in and out is not a layout change
     if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 150 && matchMedia('(hover: none)').matches) return;
     lastW = innerWidth; lastH = innerHeight;

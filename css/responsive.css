@@ -95,6 +95,20 @@ html.strip-hidden .fluid{--header-top:24px}
   .fluid .mega-menu,.fluid .nav-dropdown:is(:hover,:focus-within) .mega-menu{grid-template-columns:minmax(0,1fr);gap:20px}
 }
 
+/* ---------- Back to top: a round button in the header CTA's colours ---------- */
+.to-top{position:fixed;z-index:45;right:max(var(--page-pad),env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--color-white);color:var(--color-ink-900);box-shadow:0 8px 24px var(--color-alpha-ink-a20);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .4s var(--ease-out),transform .5s var(--ease-out),visibility 0s .4s,background-color .5s,color .5s}
+.to-top.is-visible{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease-out),transform .5s var(--ease-out),visibility 0s,background-color .5s,color .5s}
+.to-top.is-visible.is-raised{transform:translateY(-64px)}
+.to-top[data-theme="light"]{background:var(--color-ink-900);color:var(--color-white)}
+.to-top:hover,.to-top[data-theme="light"]:hover{background:var(--color-ray-500);color:var(--color-white)}
+.to-top:hover .to-top__arrow{animation:to-top-through .5s var(--ease-out)}
+.to-top:focus-visible{outline:2px solid var(--color-ember-500);outline-offset:3px}
+@keyframes to-top-through{0%{transform:none}45%{transform:translateY(-32px)}46%{transform:translateY(32px)}100%{transform:none}}
+@media (max-width:767px){.to-top{width:48px;height:48px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.to-top.is-visible.is-raised{transform:translateY(-46px)}}
+
 /* ---------- Footer ---------- */
 .fluid .site-footer{display:flex;flex-direction:column;padding:clamp(64px,calc(52px + 3.05vw),96px) var(--edge) 49px;position:relative}
 .fluid .site-footer > :not(img){position:relative}
@@ -133,5 +147,7 @@ html.strip-hidden .fluid{--header-top:24px}
   .fluid .proof-tile:focus .proof-tile__back{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){
+  .to-top,.to-top.is-visible{transition:none}
+  .to-top:hover .to-top__arrow{animation:none}
   .menu-toggle__bars::before,.menu-toggle__bars::after,html.js .fluid .site-header__menu,html.js.menu-open .fluid .site-header__menu{transition:none}
 }
