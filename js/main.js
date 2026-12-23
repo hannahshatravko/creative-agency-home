@@ -9,22 +9,7 @@
   const page = document.querySelector('.page');
   const header = document.querySelector('.site-header');
   const blur = document.querySelector('.progressive-blur');
-  const scaledElements = [page, header, blur, document.querySelector('.andersen-strip')].filter(Boolean);
-  const DESIGN_W = 1440;
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
-
-  /* ---------- Fit the 1440 layout into narrower desktop windows ---------- */
-  let zoom = 1;
-  function fit() {
-    zoom = Math.min(1, root.clientWidth / DESIGN_W);
-    for (const el of scaledElements) el.style.zoom = zoom === 1 ? '' : zoom;
-    // the hero keeps its 960 height (the ray is never cut); in a lower window the text and buttons move up
-    // so they sit 120px above the bottom of the first screen
-    const hero0 = page.querySelector('section');
-    const vh = Math.max(640, Math.min(1000, innerHeight / zoom));
-    // +40px of height below the mockup's 960 so the ray's tail is not cut where the next block starts
-    if (!isStatic) { hero0.style.height = '1000px'; hero0.style.paddingBottom = Math.round(48 + 1000 - vh) + 'px'; }   // buttons 48px above the bottom of the window
-  }
 
   /* ---------- Sections and their natural positions ----------
      Sections are sticky, so getBoundingClientRect lies once they stick.
@@ -36,18 +21,18 @@
     let y = 0;
     natTop = stack.map(el => { const t = y; y += el.offsetHeight - OVERLAP; return t; });
   }
-  // natural scroll position of any element's top (page px, zoom applied)
+  // natural scroll position of any element's top
   function docTop(el) {
     const sec = el.closest('section,footer');
     const i = stack.indexOf(sec);
-    return natTop[i] * zoom + (el.getBoundingClientRect().top - sec.getBoundingClientRect().top);
+    return natTop[i] + (el.getBoundingClientRect().top - sec.getBoundingClientRect().top);
   }
 
   /* ---------- 1. Blocks slide over each other (Huge "Our work" stack) ----------
      Every section is sticky. It scrolls normally until its last content reaches the middle of the
      window (STICK_AT), then stops; the next block rolls over it and the covered one dims (scrub .5). */
   const STICK_AT = .5;
-  const stickTop = el => Math.min(0, innerHeight / zoom * STICK_AT - el.offsetHeight);
+  const stickTop = el => Math.min(0, innerHeight * STICK_AT - el.offsetHeight);
   function layoutStack() {
     if (isStatic) return;
     stack.forEach((el, i) => {
@@ -65,8 +50,8 @@
       gsap.fromTo(dim, { opacity: 0 }, {
         opacity: DIM_MAX, ease: 'none',
         scrollTrigger: {
-          start: () => (natTop[i] - stickTop(prev)) * zoom,           // block stops, the next starts covering it
-          end: () => natTop[i + 1] * zoom,                            // next block's top at the top: covered
+          start: () => natTop[i] - stickTop(prev),           // block stops, the next starts covering it
+          end: () => natTop[i + 1],                            // next block's top at the top: covered
           scrub: .5, invalidateOnRefresh: true
         }
       });
@@ -104,7 +89,7 @@
   const updateVisibility = AgencyMotion.trackHeader(header);
   function updateHeader() {
     updateVisibility();
-    const probe = (root.classList.contains('strip-hidden') ? 84 : 124) * zoom;                                          // bottom edge of the header
+    const probe = header.offsetTop + header.offsetHeight;                                          // bottom edge of the header
     // the header CTA appears once the hero CTA is out of sight: under the header or covered by the next block
     const b = heroCta.getBoundingClientRect();
     const pastHero = b.bottom < probe || stack[1].getBoundingClientRect().top < b.bottom;
@@ -144,14 +129,17 @@
       scale: 1, ease: 'none',
       scrollTrigger: {
         start: () => docTop(box) - innerHeight * .92,                                  // top 92%
-        end: () => docTop(box) + box.offsetHeight * zoom / 2 - innerHeight * .55,      // center 55%
+        end: () => docTop(box) + box.offsetHeight / 2 - innerHeight * .55,      // center 55%
         scrub: true, invalidateOnRefresh: true
       }
     });
   }
 
   /* ---------- 7. Reveals (Sparkpark) ---------- */
+  // on phones only the breaks between sentences stay, so headings wrap to the screen
+  const phone = matchMedia('(max-width: 767px)').matches;
   document.querySelectorAll('[data-reveal="lines"]').forEach(el => {
+    if (phone) el.innerHTML = el.innerHTML.replace(/(\.)?\s*<br\s*\/?>\s*/gi, (br, end) => end ? '.<br>' : ' ');
     el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(h => `<span class="line"><span class="line__inner">${h}</span></span>`).join('');
   });
   document.querySelectorAll('[data-reveal="chars"]').forEach(el => {
@@ -364,8 +352,8 @@
   }, { once: true });
 
   /* ---------- Run ---------- */
-  function refresh() { fit(); measure(); layoutStack(); updateHeader(); if (hasGsap) ScrollTrigger.refresh(); }
-  fit(); measure(); layoutStack();
+  function refresh() { measure(); layoutStack(); updateHeader(); if (hasGsap) ScrollTrigger.refresh(); }
+  measure(); layoutStack();
   setupDim(); setupReel(); setupReveals();
   updateHeader();
   // one header update per frame at most (scroll and Lenis both fire on every frame)
@@ -373,7 +361,13 @@
   const queueHeader = () => { if (headerQueued) return; headerQueued = true; requestAnimationFrame(() => { headerQueued = false; updateHeader(); }); };
   addEventListener('scroll', queueHeader, { passive: true });
   if (lenis) lenis.on('scroll', queueHeader);
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refresh, 120); });
+  let rt, lastW = innerWidth, lastH = innerHeight;
+  addEventListener('resize', () => {
+    // a phone's address bar sliding in and out is not a layout change
+    if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 150 && matchMedia('(hover: none)').matches) return;
+    lastW = innerWidth; lastH = innerHeight;
+    clearTimeout(rt); rt = setTimeout(refresh, 120);
+  });
   if (document.fonts) document.fonts.ready.then(refresh);
   addEventListener('load', refresh);
 })();
