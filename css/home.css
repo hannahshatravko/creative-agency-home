@@ -112,8 +112,9 @@
 .cases-row{display:grid;grid-template-columns:minmax(0,755fr) minmax(0,533fr);gap:24px}
 .cases-row:nth-child(even){grid-template-columns:minmax(0,533fr) minmax(0,755fr)}
 .case-card__image{height:clamp(260px,29.5vw,425px)}
-/* keep the whole tyre and the logo in view */
-#yokohama .case-card__photo{object-position:71% 50%}
+/* keep the wheel, and the Mizuno marks on the vest, sock and shoe, in view */
+#yokohama .case-card__photo{object-position:50% 70%}
+#mizuno .case-card__photo{object-position:39% 50%}
 .cta-banner{min-height:220px;border-radius:var(--radius-card-lg);overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px 24px;padding:40px clamp(24px,4.4vw,64px);position:relative}
 .cta-banner > :not(img){position:relative}
 .cta-banner-ray{position:absolute;left:50%;top:50%;width:1676px;height:623px;transform:translate(-50%,-50%) translateX(100px)}

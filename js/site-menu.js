@@ -28,12 +28,34 @@
     nav.append(copy);
   }
 
+  // phones: services are folded away until asked for (shown by CSS only where space is short)
+  const group = nav.querySelector('.nav-dropdown');
+  const services = group && group.querySelector('.mega-menu');
+  let fold = () => {};
+  if (services) {
+    services.id = services.id || 'site-menu-services';
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'services-toggle';
+    more.setAttribute('aria-controls', services.id);
+    more.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.500 7.500 10 13l5.500-5.500" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    services.before(more);
+    fold = open => {
+      group.classList.toggle('is-open', open);
+      more.setAttribute('aria-expanded', String(open));
+      more.setAttribute('aria-label', open ? 'Hide services' : 'Show services');
+    };
+    fold(false);
+    more.addEventListener('click', () => fold(!group.classList.contains('is-open')));
+  }
+
   const behind = [...document.body.children].filter(el => el !== header && el.tagName !== 'SCRIPT');
   function set(open) {
     root.classList.toggle('menu-open', open);
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     behind.forEach(el => { el.inert = open; });
+    if (!open) fold(false);
   }
   set(false);
 
