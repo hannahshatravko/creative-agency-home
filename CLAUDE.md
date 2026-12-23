@@ -10,6 +10,7 @@ Static site: plain HTML, CSS and JS. No build step. Read this before changing an
 - `css/home.css`: homepage layout only
 - `css/case.css`: case study pages only
 - `js/site-menu.js`: mobile and tablet menu for `fluid` pages
+- `css/rays.css`, `js/rays.js`: Rayform, the looping light on homepage backgrounds. The logo is a sun, light runs along its rays
 - `js/main.js`: homepage only. `site-chrome.js`: inner pages only. `site-motion.js`: all pages
 - `assets/`: fonts, logos, photos, video
 
@@ -28,6 +29,7 @@ Static site: plain HTML, CSS and JS. No build step. Read this before changing an
 - Backgrounds fill the full window width. Content stays centred, at most 1312px wide
 - No fixed page widths and no scaling the page with a script. Put layout in CSS, not in inline styles
 - Breakpoints: up to 767px mobile, 768 to 1023px tablet, 1024px and up desktop
+- Looping motion stays soft and slow, moves only transform and opacity (or a small canvas), stops off screen and with reduced motion
 - Nothing may depend on hover only. Touch targets on mobile are about 44px
 - Set `data-theme="dark"` or `"light"` on each section, because the header changes colour from it
 

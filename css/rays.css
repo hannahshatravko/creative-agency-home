@@ -1,0 +1,51 @@
+/* Rayform: looping light on the homepage. The canvas part is in js/rays.js.
+   Every block marked data-rays moves only while it is on screen (class rays-on, set by rays.js).
+
+   To play the direction cards on hover instead of all the time, replace the selector
+   .rays-on .direction-card__glow with .direction-card:hover .direction-card__glow */
+
+[data-rays] :is(.direction-card__glow,.proof-card__stripe,.ph__leak,.contact-ember,.stat__halo,.cta-banner-ray,.footer-dawn){animation-play-state:paused!important}
+.rays-on :is(.direction-card__glow,.proof-card__stripe,.ph__leak,.contact-ember,.stat__halo,.cta-banner-ray,.footer-dawn),.rays-on:is(.site-footer) .footer-dawn{animation-play-state:running!important}
+
+/* one ray splits into three */
+.ray-split{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s var(--ease-out)}
+.ray-split.is-on{opacity:1}
+.ray-light{mix-blend-mode:plus-lighter;pointer-events:none}
+.cta-banner > .ray-light{position:absolute;opacity:.5}
+.pain-rays.ray-light{opacity:.85}
+.hero-meteor-ray.ray-light{opacity:.42}
+@supports not (mix-blend-mode:plus-lighter){.ray-light{mix-blend-mode:screen}}
+/* on wide screens the rays still reach the sun */
+@media (min-width:1024px){.pain-rays{width:calc(100% - 130px)}}
+
+/* the stripe on the proof cards, without a live blur so that it can move smoothly */
+.proof-card__stripe{top:-80px;height:160px;transform-origin:0 80px;filter:none;
+  background:linear-gradient(90deg,rgba(255,93,61,0) 0%,rgba(255,103,61,.34) 50%,rgba(255,74,43,0) 100%);
+  -webkit-mask:linear-gradient(#0000 0%,rgba(0,0,0,.25) 22%,#000 50%,rgba(0,0,0,.25) 78%,#0000 100%);mask:linear-gradient(#0000 0%,rgba(0,0,0,.25) 22%,#000 50%,rgba(0,0,0,.25) 78%,#0000 100%)}
+/* a second light over the form section, moving against the first one */
+.contact-ember{position:absolute;right:-12%;bottom:-30%;width:70%;height:95%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,74,43,.5),rgba(255,74,43,0));pointer-events:none}
+
+@media (prefers-reduced-motion:no-preference){
+  html.js .direction-card__glow{transition:none;animation:glow-a 9s ease-in-out infinite alternate}
+  html.js .direction-card__glow + .direction-card__glow{animation:glow-b 7s ease-in-out infinite alternate}
+  html.js .direction-card:nth-child(2) .direction-card__glow{animation-name:glow-b;animation-delay:-3s}
+  html.js .direction-card:nth-child(2) .direction-card__glow + .direction-card__glow{animation-name:glow-a;animation-delay:-2s}
+  html.js .direction-card:nth-child(3) .direction-card__glow{animation-delay:-6s}
+  html.js .direction-card:nth-child(3) .direction-card__glow + .direction-card__glow{animation-delay:-4s}
+  html.js .proof-card__stripe{animation:stripe 8s ease-in-out infinite alternate}
+  html.js .stagger:nth-child(2) .proof-card__stripe{animation-delay:-2.7s}
+  html.js .stagger:nth-child(3) .proof-card__stripe{animation-delay:-5.4s}
+  html.js .cta-banner-ray{animation:climb 9s ease-in-out infinite alternate}
+  html.js .contact-bg .ph__leak{animation:leak 11s ease-in-out infinite alternate}
+  html.js .contact-ember{animation:ember 14s ease-in-out infinite alternate}
+  html.js .stat__halo{animation:halo 8s ease-in-out infinite alternate}
+  html.js .site-footer .footer-dawn{animation:dawn 10s ease-in-out infinite alternate}
+}
+@keyframes glow-a{from{transform:translate3d(-34px,-14px,0) scale(.92);opacity:.78}to{transform:translate3d(58px,16px,0) scale(1.14);opacity:1}}
+@keyframes glow-b{from{transform:translate3d(38px,-22px,0) scale(1.12);opacity:1}to{transform:translate3d(-52px,20px,0) scale(.88);opacity:.72}}
+@keyframes stripe{from{transform:translate3d(-130px,-6px,0) rotate(7deg);opacity:.65}to{transform:translate3d(110px,10px,0) rotate(17deg);opacity:1}}
+@keyframes climb{from{transform:translate(-50%,-50%) translate3d(50px,14px,0) rotate(-1.6deg)}to{transform:translate(-50%,-50%) translate3d(150px,-14px,0) rotate(1.6deg)}}
+@keyframes leak{from{transform:translate3d(-8%,-3%,0) scale(.96)}to{transform:translate3d(30%,4%,0) scale(1.08)}}
+@keyframes ember{from{transform:translate3d(10%,10%,0) scale(.9);opacity:.45}to{transform:translate3d(-28%,-14%,0) scale(1.12);opacity:1}}
+@keyframes halo{from{transform:translate3d(-26px,-8px,0) scale(.92)}to{transform:translate3d(18px,22px,0) scale(1.14)}}
+@keyframes dawn{from{transform:translateX(-50%) translateY(26px) scale(.97);opacity:.82}to{transform:translateX(-50%) translateY(-22px) scale(1.04);opacity:1}}
