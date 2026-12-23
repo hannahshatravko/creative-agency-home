@@ -181,12 +181,12 @@
     // a conic mask centred on the arc's centre (516.7, 291 in the SVG) sweeps open; the blur itself is never recomputed
     const ray = hero.querySelector('.hero-meteor-ray');
     const sweep = { a: -28 };                                       // fully hidden until it starts
-    const setMask = () => { const m = `conic-gradient(from 55deg at 23.04% 17.84%, #000 0deg, #000 ${sweep.a}deg, transparent ${sweep.a + 28}deg)`;
+    const setMask = () => { if (!ray) return; const m = `conic-gradient(from 55deg at 23.04% 17.84%, #000 0deg, #000 ${sweep.a}deg, transparent ${sweep.a + 28}deg)`;
       ray.style.webkitMaskImage = ray.style.maskImage = m; };
-    if (ray) setMask();
+    setMask();
     gsap.timeline({ delay: .15 })
       .to(sweep, { a: 175, duration: 2.6, ease: 'power2.inOut', onUpdate: setMask,                 // together with the text
-        onComplete: () => { ray.style.webkitMaskImage = ray.style.maskImage = 'none'; } }, 0)
+        onComplete: () => { if (ray) ray.style.webkitMaskImage = ray.style.maskImage = 'none'; } }, 0)
       .to(h1.querySelectorAll('.line__inner'), { yPercent: 0, duration: 1.2, stagger: .085, ease: 'expo.out', onComplete: dropWillChange }, .1)
       .to(sub, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, .4)
       .to(btns, { opacity: 1, y: 0, duration: .8, stagger: .04, ease: 'expo.out' }, .6);

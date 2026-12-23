@@ -1,4 +1,4 @@
-/* Homepage layout. Shared margins, type scale, header and footer are in responsive.css. */
+/* Homepage layout. The About page loads this file too, for the hero, section heads, direction cards and contact. Shared margins, type scale, header and footer are in responsive.css. */
 
 /* ---------- Section heads: empty column on the left, text on the right ---------- */
 .head{display:grid;grid-template-columns:minmax(0,421fr) minmax(0,867fr);gap:24px;position:relative}
