@@ -153,23 +153,39 @@
       canvas.width = Math.round(img.naturalWidth * scale); canvas.height = Math.round(img.naturalHeight * scale);
       img.after(canvas);
       const c = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
-      return (...args) => {
+      const draw = (...args) => {
         c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, w, h);
-        const fill = band(c, w, h, ...args); if (!fill) return;
-        c.fillStyle = fill; c.fillRect(0, 0, w, h);
+        const fills = [].concat(band(c, w, h, ...args) || []); if (!fills.length) return;
+        c.globalCompositeOperation = 'lighter'; fills.forEach(fill => { c.fillStyle = fill; c.fillRect(0, 0, w, h); });
         c.globalCompositeOperation = 'source-in'; c.drawImage(img, 0, 0, w, h);
         c.globalCompositeOperation = 'lighter'; for (let i = 1; i < power; i++) c.drawImage(canvas, 0, 0);        // very faint rays need more
       };
+      // the ray and the light on it always move together
+      draw.move = transform => { img.style.transform = canvas.style.transform = transform; };
+      draw.glow = value => { img.style.opacity = value; };
+      return draw;
     });
   }
   const wave = (p, half) => [[p - half, 0], [p - half * .35, .75], [p, 1], [p + half * .5, 0], [1, 0]];
 
-  // Hero: a wave of light from the sun in the corner down the arc, after the ray has drawn itself
+  // Hero, all the time: the ray drifts and breathes around the centre of its arc,
+  // and waves of light follow each other from the sun in the corner down to the tail.
+  // Starts from rest, while the ray is still drawing itself, so there is no jump.
   const heroRay = document.querySelector('.hero-meteor-ray');
-  if (heroRay) run(heroRay, .36, (c, w, h, p) => {
-    if (p <= 0 || p >= 1) return null;
-    return stops(c.createConicGradient(-60 * RAD, w * .2304, h * .1784), wave((-10 + p * 190) / 360, .1));
-  }).then(draw => play(heroRay.closest('section'), time => draw(part((time - 3) % 7, 0, 4.6) * (time > 3 ? 1 : 0))));
+  if (heroRay) run(heroRay, .36, (c, w, h, time) => {
+    const fills = [], EVERY = 3.6, TRAVEL = 6, t = time - 2.2;
+    for (let n = Math.max(0, Math.floor((t - TRAVEL) / EVERY)); n * EVERY < t; n++) {
+      const p = (t - n * EVERY) / TRAVEL; if (p <= 0 || p >= 1) continue;
+      const fade = Math.sin(p * Math.PI) ** .6;
+      fills.push(stops(c.createConicGradient(-60 * RAD, w * .2304, h * .1784), wave((-8 + p * 190) / 360, .085).map(([at, light]) => [at, light * fade])));
+    }
+    return fills;
+  }).then(draw => play(heroRay.closest('section'), time => {
+    const turn = Math.sin(time * Math.PI * 2 / 13), breath = (1 - Math.cos(time * Math.PI * 2 / 9)) / 2;
+    draw.move(`rotate(${(turn * 1.7).toFixed(3)}deg) scale(${(1 + breath * .028).toFixed(4)})`);
+    draw.glow((1 - breath * .2).toFixed(3));
+    draw(time);
+  }));
 
   // Pieces don't work alone: rays gather light and bring it to the sun, the sun answers
   const rays = document.querySelector('.pain-rays'), sun = document.querySelector('.one-team-glow');
@@ -186,5 +202,9 @@
   // See how your business can grow: light climbs the ray, left to right
   const climb = document.querySelector('.cta-banner-ray');
   if (climb) run(climb, 1, (c, w, h, p) => p <= 0 || p >= 1 ? null : stops(c.createLinearGradient(0, 0, w, 0), wave(-.1 + p * 1.3, .3)))
-    .then(draw => play(climb.closest('.cta-banner'), time => draw(part(time % 6, .3, 4))));
+    .then(draw => play(climb.closest('.cta-banner'), time => {
+      const drift = -Math.cos(time * Math.PI * 2 / 18);
+      draw.move(`translate(-50%,-50%) translate3d(${(100 + drift * 50).toFixed(1)}px,${(-drift * 14).toFixed(1)}px,0) rotate(${(drift * 1.6).toFixed(3)}deg)`);
+      draw(part(time % 6, .3, 4));
+    }));
 })();
