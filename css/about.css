@@ -44,12 +44,44 @@
 .award-card:is(:hover,:focus-visible) .text-link__arrow{transform:translateX(4px)}
 .award-card:focus-visible{outline:2px solid var(--color-ember-500);outline-offset:4px}
 
-/* ---------- Who you work with ---------- */
-.team-photos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:clamp(150px,17.6vw,253px);gap:24px}
-.team-photo{grid-column:span 2;border-radius:var(--radius-card);overflow:hidden}
-.team-photo--wide{grid-column:span 3}
-.team-photo--main{grid-column:span 5;grid-row:span 2}
-.team-photo img{width:100%;height:100%;object-fit:cover}
+/* ---------- Who you work with: one shared goal and the four roles behind it ---------- */
+.team-work{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:clamp(190px,17.6vw,253px);gap:24px}
+.team-tile{grid-column:span 2;border-radius:var(--radius-card);overflow:hidden;position:relative;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.team-tile--wide{grid-column:span 3}
+.team-tile--main{grid-column:span 5;grid-row:span 2}
+.team-tile--light{background:var(--color-white);color:var(--color-ink-900)}
+.team-tile--dark{background:var(--color-ink-900);color:var(--color-white)}
+.team-tile--ray{background:linear-gradient(150deg,var(--color-ray-600) 0%,#a32a12 100%);color:var(--color-white)}
+.team-tile > div,.team-bezier{flex:1 1 0;min-height:0}
+/* shared goal */
+.team-goal__grid{position:absolute;inset:0;background:linear-gradient(var(--color-alpha-white-a08) 1px,transparent 1px) 0 -1px/100% 25%,linear-gradient(90deg,var(--color-alpha-white-a08) 1px,transparent 1px) -1px 0/20% 100%}
+.team-goal__chart{position:absolute;inset:0;width:100%;height:100%}
+.team-goal__lines path{vector-effect:non-scaling-stroke}
+.team-goal__point{position:absolute;left:62%;top:48%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--color-white);box-shadow:0 0 0 6px rgba(255,74,43,.55),0 0 0 18px rgba(255,74,43,.18)}
+.team-cursor{position:absolute;display:flex;align-items:flex-start;color:var(--cursor)}
+.team-cursor > span{margin:14px 0 0 -2px;padding:5px 12px;border-radius:var(--radius-pill);background:var(--cursor);color:var(--color-ink-900);font-weight:500;white-space:nowrap}
+.team-cursor--white{--cursor:var(--color-white)}
+.team-cursor--ray{--cursor:var(--color-ray-400)}
+.team-cursor--ember{--cursor:var(--color-ember-500)}
+.team-cursor--paper{--cursor:#FFD9BD}
+.team-cursor--sand{--cursor:var(--color-grey-300)}
+/* strategists: the path to a sale, with the step that matters */
+.team-path{display:flex;align-items:center}
+.team-path span{flex:none;width:clamp(28px,3vw,44px);aspect-ratio:1;border-radius:50%;background:var(--color-paper-100)}
+.team-path span.is-key{background:var(--color-ray-500);box-shadow:0 0 0 8px rgba(255,74,43,.16)}
+.team-path i{flex:1 1 0;height:2px;background:var(--color-paper-100)}
+/* designers: a curve being drawn */
+.team-bezier{width:100%}
+/* marketers: channels compared */
+.team-bars{display:flex;align-items:flex-end;gap:8px}
+.team-bars i{flex:1 1 0;height:var(--h);border-radius:8px;background:var(--color-alpha-white-a16)}
+.team-bars i.is-key{background:var(--color-ray-500)}
+/* engineers: lines of code */
+.team-code{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.team-code p{display:flex;gap:10px}
+.team-code p:nth-child(2),.team-code p:nth-child(3){padding-left:28px}
+.team-code i{width:var(--w);height:10px;border-radius:5px;background:var(--color-paper-100)}
+.team-code i.is-key{background:var(--color-ray-500)}
 
 /* ---------- Clients ---------- */
 .client-filter{display:flex;flex-wrap:wrap;gap:8px}
@@ -121,6 +153,9 @@
 @media (max-width:1023px){
   .about-page .head--anchored .anchor-column{display:block}
   .about-page .head--anchored .section-anchor{padding-top:0}
+  .team-work{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:210px}
+  .team-tile{grid-column:span 1}
+  .team-tile--main{grid-column:1/-1}
   .award-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .award-grid > :nth-child(4){grid-column:auto}
   .award-grid > :nth-child(5){grid-column:1/-1}
@@ -139,9 +174,12 @@
   .award-grid{grid-template-columns:minmax(0,1fr);gap:16px}
   .about-page .proof-card{padding:20px}
   .award-card__badge{height:152px}
-  .team-photos{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:38vw;gap:12px}
-  .team-photo--main{grid-column:1/-1;grid-row:auto;height:62vw}
-  .team-photos{grid-template-rows:62vw}
+  .team-work{grid-auto-rows:180px;gap:12px}
+  .team-tile{padding:20px}
+  .team-cursor--ray{left:22%!important}
+  .team-cursor--sand{left:50%!important;top:10%!important}
+  .team-tile--wide{grid-column:1/-1}
+  .team-tile--main{grid-column:1/-1;grid-row:span 2}
   .client-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
   .client-cell{height:72px}
   .client-cell img{max-width:88%;max-height:40px}
