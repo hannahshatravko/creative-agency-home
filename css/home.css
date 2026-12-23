@@ -1,0 +1,179 @@
+/* Homepage layout. Shared margins, type scale, header and footer are in responsive.css. */
+
+/* ---------- Section heads: empty column on the left, text on the right ---------- */
+.head{display:grid;grid-template-columns:minmax(0,421fr) minmax(0,867fr);gap:24px;position:relative}
+.head--center{display:block;text-align:center}
+.heading{display:flex;flex-direction:column;align-items:flex-start;gap:var(--head-gap)}
+.heading .t-body-xl{max-width:533px}
+@media (max-width:1199px){.head{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}}
+@media (max-width:1023px){
+  .head{grid-template-columns:minmax(0,1fr)}
+  .anchor-column{display:none}
+}
+
+/* ---------- Hero: fills the first screen, buttons 48px above its bottom edge ---------- */
+.fluid .page > .hero{--hero-height:max(1000px,calc(100svh + var(--section-overlap)));--ray:1;
+  height:var(--hero-height);display:flex;flex-direction:column;justify-content:flex-end;position:relative;
+  padding-block:24px calc(48px + var(--hero-height) - max(640px,100svh))}
+.header-spacer{display:none}
+.hero-meteor-ray{position:absolute;right:calc(-526.25px * var(--ray));top:calc(-615px * var(--ray));width:calc(2242.25px * var(--ray));height:calc(1631px * var(--ray))}
+.hero-content{display:flex;flex-direction:column;align-items:flex-start;gap:24px;position:relative}
+.hero-content .sub{max-width:680px}
+.hero .buttons{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding-top:16px}
+@media (max-width:1023px){.fluid .page > .hero{--ray:.85}}
+@media (max-width:767px){
+  .fluid .page > .hero{--ray:.72;--hero-height:calc(max(620px,100svh) + var(--section-overlap));padding-block:180px calc(32px + var(--section-overlap));height:auto;min-height:var(--hero-height)}
+  .hero-content{align-self:stretch;gap:20px}
+}
+@media (max-width:479px){
+  .hero .buttons{align-self:stretch;flex-direction:column;align-items:stretch;gap:12px;padding-top:12px}
+  .hero .btn--primary{justify-content:space-between}
+}
+
+/* ---------- Showreel and clients ---------- */
+.fluid .page > #showreel{padding-inline:0}
+.showreel-container{display:flex;flex-direction:column;gap:clamp(32px,3.9vw,56px);padding:0 var(--edge) clamp(96px,13.9vw,200px)}
+.showreel{width:100%;aspect-ratio:16/9;border-radius:var(--radius-card);overflow:hidden;display:flex;justify-content:flex-end;align-items:flex-end;padding:clamp(12px,2.8vw,40px);position:relative}
+.clients-container{padding:0 var(--edge) clamp(32px,5.3vw,76px)}
+.clients-marquee{width:100%;height:104px;overflow:hidden;position:relative}
+.logos{position:absolute;left:0;top:0;height:104px;display:flex;align-items:flex-start}
+.edge-fade-l,.edge-fade-r{position:absolute;top:0;bottom:0;width:min(22vw,320px);pointer-events:none}
+.edge-fade-l{left:0;background:linear-gradient(90deg,#0e0b0a 0%,rgba(14,11,10,0) 100%)}
+.edge-fade-r{right:0;background:linear-gradient(90deg,rgba(14,11,10,0) 0%,#0e0b0a 100%)}
+@media (max-width:767px){
+  .showreel{border-radius:16px}
+  .showreel__video{border-radius:inherit}
+  .showreel .play-btn{width:56px;height:56px}
+  .showreel .play-btn svg{transform:scale(.62)}
+  .showreel .play-btn__play{margin-left:3px}
+  .client-logo{margin-right:72px}
+}
+
+/* full screen: phones and touch screens only */
+.showreel__fullscreen{display:none;margin-left:12px}
+.showreel__collapse{display:none}
+@media (max-width:767px),(hover:none){.showreel__fullscreen:not([hidden]){display:flex}}
+.showreel.is-fullscreen{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0;transform:none!important;
+  padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.showreel.is-fullscreen .showreel__video{object-fit:contain;border-radius:0;opacity:1}
+.showreel.is-fullscreen .showreel__fullscreen{display:flex}
+.showreel.is-fullscreen .showreel__expand{display:none}
+.showreel.is-fullscreen .showreel__collapse{display:block}
+
+/* ---------- Who we are ---------- */
+.fluid .page > #about{display:flex;flex-direction:column;gap:var(--block-gap)}
+#about .content{display:grid;grid-template-columns:minmax(0,421fr) minmax(0,867fr);gap:24px}
+#about .media{height:444px;border-radius:var(--radius-card);overflow:hidden;display:flex;align-items:flex-end;padding:24px;position:relative}
+#about .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+#about .stat{width:auto}
+#about .stagger:nth-child(2){padding-top:48px}
+#about .stagger:nth-child(3){padding-top:96px}
+#about .stagger:nth-child(4){padding-top:144px}
+@media (max-width:1199px){
+  #about .content{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #about .media{height:auto}
+  #about .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #about .stagger:nth-child(n){padding-top:0}
+  #about .stat{height:232px}
+}
+@media (max-width:767px){
+  #about .content{grid-template-columns:minmax(0,1fr);gap:12px}
+  #about .media{aspect-ratio:5/4}
+  #about .stats{gap:12px}
+  #about .stat{height:180px;padding:20px}
+}
+
+/* ---------- One team banner ---------- */
+#challenges{position:relative}
+#challenges .heading{gap:clamp(20px,2.5vw,36px)}
+#challenges .heading .t-body-xl{max-width:421px}
+.pain-rays{position:absolute;left:-78.87px;top:0;width:1309.52px;height:499.89px}
+.one-team-glow{position:absolute;right:16px;top:6px;width:528px;height:528px}
+@media (max-width:1023px){
+  .pain-rays{width:960px;height:366px}
+  .one-team-glow{right:-130px;top:-150px;width:400px;height:400px}
+}
+
+/* ---------- What we do ---------- */
+.fluid .page > #services{display:flex;flex-direction:column;gap:clamp(40px,5.6vw,80px)}
+.directions{display:flex;flex-direction:column;align-items:center;gap:clamp(32px,3.9vw,56px)}
+.journey{align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.journey .direction-card{width:auto}
+@media (max-width:1199px){.direction-card__body{padding:24px}}
+@media (min-width:1024px) and (max-width:1199px){.fluid .direction-card h3{font-size:1.5rem}}
+@media (max-width:1023px){
+  .journey{grid-template-columns:minmax(0,1fr);gap:16px}
+  .journey .direction-card{height:340px}
+}
+
+/* ---------- Results ---------- */
+.fluid .page > #results{display:flex;flex-direction:column;gap:clamp(40px,6.7vw,96px)}
+.cases{display:flex;flex-direction:column;gap:48px}
+.cases-row{display:grid;grid-template-columns:minmax(0,755fr) minmax(0,533fr);gap:24px}
+.cases-row:nth-child(even){grid-template-columns:minmax(0,533fr) minmax(0,755fr)}
+.case-card__image{height:clamp(260px,29.5vw,425px)}
+/* keep the wheel, and the Mizuno marks on the vest, sock and shoe, in view */
+#yokohama .case-card__photo{object-position:0 50%}
+#mizuno .case-card__photo{object-position:39% 50%}
+.cta-banner{min-height:220px;border-radius:var(--radius-card-lg);overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px 24px;padding:40px clamp(24px,4.4vw,64px);position:relative}
+.cta-banner > :not(img){position:relative}
+.cta-banner-ray{position:absolute;left:50%;top:50%;width:1676px;height:623px;transform:translate(-50%,-50%) translateX(100px)}
+@media (max-width:767px){
+  .cases{gap:40px}
+  .cases-row,.cases-row:nth-child(even){grid-template-columns:minmax(0,1fr);gap:40px}
+  .case-card{gap:16px}
+  .case-card__text{gap:6px}
+  .case-card__image{height:auto;aspect-ratio:16/11}
+  .case-card__image .btn--label-only.btn--l{right:16px;bottom:16px;height:44px;padding:0 20px;font-size:16px}
+  #yokohama .case-card__image{aspect-ratio:16/9}             /* the full photo, with the whole banner */
+  .cta-banner{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:260px;padding-block:32px;border-radius:var(--radius-card)}
+}
+
+/* ---------- Proof ---------- */
+.fluid .page > #proof{display:flex;flex-direction:column;gap:var(--block-gap)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.facts .stagger:nth-child(2){padding-top:48px}
+.facts .stagger:nth-child(3){padding-top:96px}
+.facts .proof-card{width:auto}
+.facts .proof-card__tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1199px){
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts .stagger:nth-child(n){padding-top:0}
+  .facts .proof-card{gap:28px}
+  .facts .proof-card__tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .proof-tile{height:136px}
+  .proof-tile__back{padding:0 10px}
+  .proof-tile__back p{font-size:14px;line-height:1.4}
+}
+@media (max-width:767px){
+  .facts{gap:16px}
+  .facts .proof-card{padding:20px}
+  .facts .proof-card__tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---------- Head of agency ---------- */
+#team .content{display:grid;grid-template-columns:minmax(0,533fr) minmax(0,644fr);column-gap:clamp(32px,9.4vw,135px)}
+.portrait{aspect-ratio:533/560;border-radius:var(--radius-card);overflow:hidden;position:relative}
+.quote-column{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(32px,6.9vw,100px)}
+.quote-column .t-accent{white-space:nowrap}
+.author{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+@media (max-width:767px){
+  #team .content{grid-template-columns:minmax(0,1fr);row-gap:32px}
+  .portrait{width:100%;max-width:533px}
+}
+
+/* ---------- Contact ---------- */
+#contact{position:relative}
+.ph.contact-bg{border-radius:0}
+.contact-bg .ph__leak{left:-18.75%;top:-822px;width:65.6%;height:2156.7px}
+.contact-shade{position:absolute;inset:0}
+#contact .content{display:flex;justify-content:center;position:relative}
+#contact .form-card{width:min(800px,100%)}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;align-items:start}
+.form-submit{width:100%;justify-content:space-between}
+@media (max-width:767px){
+  #contact .form-card{padding:28px 20px;border-radius:var(--radius-card)}
+  .form-row{grid-template-columns:minmax(0,1fr)}
+  .form-submit{white-space:normal;text-align:left}
+  .form-submit .btn__label{flex-shrink:1}
+}

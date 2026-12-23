@@ -9,9 +9,11 @@
 <meta name="description" content="Full-cycle growth. No sales lost in between. Brand, site and marketing wired together by one team, backed by Andersen engineers.">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css?v=nav">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/home.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="fluid">
   <div class="andersen-strip" data-figma="512:12721">
     <p class="t-caption-xs andersen-strip__text">Andersen Creative Agency is part of Andersen, a global software development company <a class="andersen-strip__link" href="https://andersenlab.com" target="_blank" rel="noopener">andersenlab.com</a></p>
   </div>
@@ -34,106 +36,104 @@
       <a href="#contact" class="btn btn--primary btn--s site-header__cta" tabindex="-1"><span class="btn__label t-button-s">Book a free call</span><span class="btn__icon"><svg class="btn__arrow" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </header>
+  <a href="#top" class="to-top" aria-label="Back to top"><svg class="to-top__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16.500v-13M4.500 9 10 3.500 15.500 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <main class="page" id="top">
-  <section class="01-hero grain-dark" data-theme="dark" data-figma="419:14307" style="width:1440px;height:960px;background:var(--color-ink-900);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:24px 64px 120px 64px;position:relative">
-    <img class="graphic hero-meteor-ray" src="assets/hero-meteor-ray.webp" fetchpriority="high" decoding="async" alt="" aria-hidden="true" style="position:absolute;right:-526.25px;top:-615px;width:2242.25px;height:1631px">
-    <div class="header-spacer" style="height:100px;align-self:stretch"></div>
-    <div class="hero-content" style="display:flex;flex-direction:column;align-items:flex-start;gap:24px;position:relative">
-      <h1 class="h1 t-display-h1" data-reveal="lines" style="color:var(--color-white);white-space:nowrap">Full-cycle <span class="t-accent">growth</span>.<br>No sales lost in between.</h1>
-      <p class="sub t-body-xl" data-reveal="fade" style="width:680px;color:var(--color-grey-300)">We build brands, bring in the right customers and give them reasons to come back. Conversions and revenue don’t fall between functions.</p>
-      <div class="buttons" data-reveal="fade" style="display:flex;align-items:center;gap:16px;padding:16px 0px 0px 0px">
+  <section class="hero 01-hero grain-dark" data-theme="dark" data-figma="419:14307" style="background:var(--color-ink-900)">
+    <img class="graphic hero-meteor-ray" src="assets/hero-meteor-ray.webp" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
+    <div class="header-spacer"></div>
+    <div class="hero-content">
+      <h1 class="h1 t-display-h1" data-reveal="lines" style="color:var(--color-white)">Full-cycle <span class="t-accent">growth</span>.<br>No sales lost in between.</h1>
+      <p class="sub t-body-xl" data-reveal="fade" style="color:var(--color-grey-300)">We build brands, bring in the right customers and give them reasons to come back. Conversions and revenue don’t fall between functions.</p>
+      <div class="buttons" data-reveal="fade">
         <a href="#contact" class="btn btn--primary btn--l"><span class="btn__label t-button-l">Book a call</span><span class="btn__icon"><svg class="btn__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a href="#results" class="btn btn--secondary btn--l"><span class="btn__label t-button-l">See our results</span></a>
       </div>
     </div>
   </section>
-  <section id="showreel" class="02-showreel-and-clients grain-dark" data-theme="dark" data-figma="331:35519" style="width:1440px;background:var(--color-ink-900);border-radius:40px 40px 0px 0px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:140px 0px 180px 0px">
-    <div class="showreel-container" style="align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:56px;padding:0px 64px 200px 64px">
-      <div class="head" style="align-self:stretch;display:flex;align-items:flex-start;gap:24px">
-        <div class="anchor-column" style="width:421px"></div>
-        <h2 class="t-heading-h5" data-reveal="lines" style="color:var(--color-white);white-space:nowrap">Work we are <span class="t-accent">proud</span> of</h2>
+  <section id="showreel" class="02-showreel-and-clients grain-dark" data-theme="dark" data-figma="331:35519" style="background:var(--color-ink-900)">
+    <div class="showreel-container">
+      <div class="head head--center">
+        <h2 class="t-heading-h5" data-reveal="lines" style="color:var(--color-white)">Work we are <span class="t-accent">proud</span> of</h2>
       </div>
-      <div class="showreel" data-showreel style="width:1312px;height:738px;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:40px;position:relative;background:var(--color-ink-900)">
+      <div class="showreel" data-showreel style="background:var(--color-ink-900)">
         <!-- Desktop preloads near the viewport. Manual playback loads the video on demand. -->
         <video class="showreel__video" data-showreel-video muted loop playsinline preload="none" aria-hidden="true"
           poster="assets/video/showreel-poster.jpg?v=draft-v1"
-          data-src-webm="" data-src-mp4="assets/video/showreel.mp4?v=draft-v1"></video>
+          data-src-webm="" data-src-mp4="assets/video/showreel.mp4?v=draft-v2"></video>
         <button type="button" class="play-btn" data-play aria-label="Pause the showreel" aria-pressed="true"><svg class="play-btn__play" width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M0 0L26 15L0 30Z" fill="currentColor"/></svg><svg class="play-btn__pause" width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><rect x="2" y="0" width="6" height="28" rx="1.5" fill="currentColor"/><rect x="16" y="0" width="6" height="28" rx="1.5" fill="currentColor"/></svg></button>
+        <button type="button" class="play-btn showreel__fullscreen" data-fullscreen aria-label="Open the showreel full screen"><svg class="showreel__expand" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3h7v7M10 21H3v-7M21 3l-7.500 7.500M3 21l7.500-7.500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="showreel__collapse" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
     </div>
-    <div id="clients" class="clients-container" style="align-self:stretch;display:flex;align-items:flex-start;padding:0px 64px 76px 64px">
-      <div class="head" style="flex:1 1 0;display:flex;align-items:flex-start;gap:24px">
-        <div class="anchor-column" style="width:421px"></div>
-        <h2 class="t-heading-h5" data-reveal="lines" style="color:#ffffff;white-space:nowrap">Brands that trust us with their <span class="t-accent">growth</span></h2>
+    <div id="clients" class="clients-container">
+      <div class="head head--center">
+        <h2 class="t-heading-h5" data-reveal="lines" style="color:#ffffff">Brands that trust us with their <span class="t-accent">growth</span></h2>
       </div>
     </div>
-    <div class="clients-marquee" style="width:1440px;height:104px;overflow:hidden;position:relative">
-      <div class="logos" data-marquee style="position:absolute;left:0px;top:0px;height:104px;display:flex;align-items:flex-start;gap:0">
+    <div class="clients-marquee">
+      <div class="logos" data-marquee>
         <a href="work/mizuno/?from=clients" class="client-logo" style="--lh:63px"><img class="client-logo__mark" src="assets/logos/mizuno.svg" width="114" height="63" alt="Mizuno" decoding="async"><span class="client-logo__case t-caption-xs">View case <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="work/yokohama/?from=clients" class="client-logo" style="--lh:29px"><img class="client-logo__mark" src="assets/logos/yokohama.svg" width="203" height="29" alt="Yokohama" decoding="async"><span class="client-logo__case t-caption-xs">View case <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><div class="client-logo client-logo--static" style="--lh:30px"><img class="client-logo__mark" src="assets/logos/fujifilm.svg" width="176" height="30" alt="Fujifilm" decoding="async"></div><a href="work/lexus/?from=clients" class="client-logo" style="--lh:33px"><img class="client-logo__mark" src="assets/logos/lexus.svg" width="193" height="33" alt="Lexus" decoding="async"><span class="client-logo__case t-caption-xs">View case <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="work/watanya/?from=clients" class="client-logo" style="--lh:39px"><img class="client-logo__mark" src="assets/logos/wataniya.svg" width="158" height="39" alt="Wataniya" decoding="async"><span class="client-logo__case t-caption-xs">View case <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="work/roemer-capital/?from=clients" class="client-logo" style="--lh:24px"><img class="client-logo__mark" src="assets/logos/roemer-capital.svg" width="184" height="24" alt="Roemer Capital" decoding="async"><span class="client-logo__case t-caption-xs">View concept <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="work/royal-opera/?from=clients" class="client-logo" style="--lh:22px"><img class="client-logo__mark" src="assets/logos/royal-ballet-opera.svg" width="249" height="22" alt="Royal Ballet and Opera" decoding="async"><span class="client-logo__case t-caption-xs">View concept <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="work/mizuno/?from=clients" class="client-logo" style="--lh:63px"><img class="client-logo__mark" src="assets/logos/mizuno.svg" width="114" height="63" alt="Mizuno" decoding="async"><span class="client-logo__case t-caption-xs">View case <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="work/yokohama/?from=clients" class="client-logo" style="--lh:29px"><img class="client-logo__mark" src="assets/logos/yokohama.svg" width="203" height="29" alt="Yokohama" decoding="async"><span class="client-logo__case t-caption-xs">View case <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><div class="client-logo client-logo--static" style="--lh:30px"><img class="client-logo__mark" src="assets/logos/fujifilm.svg" width="176" height="30" alt="Fujifilm" decoding="async"></div><a href="work/lexus/?from=clients" class="client-logo" style="--lh:33px"><img class="client-logo__mark" src="assets/logos/lexus.svg" width="193" height="33" alt="Lexus" decoding="async"><span class="client-logo__case t-caption-xs">View case <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="work/watanya/?from=clients" class="client-logo" style="--lh:39px"><img class="client-logo__mark" src="assets/logos/wataniya.svg" width="158" height="39" alt="Wataniya" decoding="async"><span class="client-logo__case t-caption-xs">View case <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="work/roemer-capital/?from=clients" class="client-logo" style="--lh:24px"><img class="client-logo__mark" src="assets/logos/roemer-capital.svg" width="184" height="24" alt="Roemer Capital" decoding="async"><span class="client-logo__case t-caption-xs">View concept <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a href="work/royal-opera/?from=clients" class="client-logo" style="--lh:22px"><img class="client-logo__mark" src="assets/logos/royal-ballet-opera.svg" width="249" height="22" alt="Royal Ballet and Opera" decoding="async"><span class="client-logo__case t-caption-xs">View concept <svg class="client-logo__arrow" width="11" height="11" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
-      <div class="edge-fade-l" style="position:absolute;left:0px;width:320px;top:0px;bottom:0px;pointer-events:none;background:linear-gradient(90deg, #0e0b0a 0%, rgba(14,11,10,0) 100%)"></div>
-      <div class="edge-fade-r" style="position:absolute;right:0px;width:320px;top:0px;bottom:0px;pointer-events:none;background:linear-gradient(90deg, rgba(14,11,10,0) 0%, #0e0b0a 100%)"></div>
+      <div class="edge-fade-l"></div>
+      <div class="edge-fade-r"></div>
     </div>
   </section>
-  <section id="about" class="03-who-we-are grain-light" data-theme="light" data-figma="331:35548" style="width:1440px;background:var(--color-white);border-radius:40px 40px 0px 0px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:120px;padding:140px 64px 180px 64px">
-    <div class="head" style="align-self:stretch;display:flex;align-items:flex-start;gap:24px">
-      <div class="anchor-column" style="width:421px;display:flex;flex-direction:column;align-items:flex-start;padding:14px 0px 0px 0px">
+  <section id="about" class="03-who-we-are grain-light" data-theme="light" data-figma="331:35548" style="background:var(--color-white)">
+    <div class="head">
+      <div class="anchor-column">
         
       </div>
-      <div class="heading" style="display:flex;flex-direction:column;align-items:flex-start;gap:32px">
-        <h2 class="t-heading-h2" data-reveal="lines" style="color:#0e0b0a;white-space:nowrap">A <span class="t-accent">full-cycle</span> growth partner,<br>fuelled by engineers</h2>
-        <p class="t-body-xl" data-reveal="fade" style="width:532.67px;color:var(--color-grey-600)">Brand strategists, designers and marketers all together, with engineers behind us. Not a chain of vendors: our team sees your business as a whole.</p>
+      <div class="heading">
+        <h2 class="t-heading-h2" data-reveal="lines" style="color:#0e0b0a">A <span class="t-accent">full-cycle</span> growth partner,<br>fuelled by engineers</h2>
+        <p class="t-body-xl" data-reveal="fade" style="color:var(--color-grey-600)">Brand strategists, designers and marketers all together, with engineers behind us. Not a chain of vendors: our team sees your business as a whole.</p>
       </div>
     </div>
-    <div class="content" style="display:flex;align-items:flex-start;gap:24px">
-      <div class="media" data-reveal="clip" style="width:421px;height:444px;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:24px;position:relative">
+    <div class="content">
+      <div class="media" data-reveal="clip">
         <img src="assets/photos/who-we-are.webp" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        <a href="#" class="btn btn--secondary btn--s"><span class="btn__label t-button-s">Get to know us</span></a>
       </div>
-      <div class="stats" style="display:flex;align-items:flex-start;gap:24px">
-        <div class="stagger" data-reveal="fade" style="padding-top:0px">
+      <div class="stats">
+        <div class="stagger" data-reveal="fade">
           <div class="stat stat--light"><span class="stat__dot"></span><div class="stat__content"><p class="t-heading-stat" data-count style="color:var(--color-ink-900)">19</p><p class="t-body-m" style="color:var(--color-grey-600)">years on the market</p></div></div>
         </div>
-        <div class="stagger" data-reveal="fade" style="padding-top:48px">
+        <div class="stagger" data-reveal="fade">
           <div class="stat stat--accent"><span class="stat__halo"></span><span class="stat__dot"></span><div class="stat__content"><p class="t-heading-stat" data-count style="color:var(--color-white)">600+</p><p class="t-body-m" style="color:var(--color-grey-400)">projects delivered</p></div></div>
         </div>
-        <div class="stagger" data-reveal="fade" style="padding-top:96px">
+        <div class="stagger" data-reveal="fade">
           <div class="stat stat--light"><span class="stat__dot"></span><div class="stat__content"><p class="t-heading-stat" data-count style="color:var(--color-ink-900)">230+</p><p class="t-body-m" style="color:var(--color-grey-600)">in-house experts</p></div></div>
         </div>
-        <div class="stagger" data-reveal="fade" style="padding-top:144px">
+        <div class="stagger" data-reveal="fade">
           <div class="stat stat--light"><span class="stat__dot"></span><div class="stat__content"><p class="t-heading-stat" data-count style="color:var(--color-ink-900)">26</p><p class="t-body-m" style="color:var(--color-grey-600)">industry awards</p></div></div>
         </div>
       </div>
     </div>
   </section>
-  <section id="challenges" class="04-pain-banner grain-dark" data-theme="dark" data-figma="331:35568" style="width:1440px;background:var(--color-ink-900);border-radius:40px 40px 0px 0px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:140px 64px 180px 64px;position:relative">
-    <img class="graphic pain-rays" src="assets/pain-rays.webp" loading="lazy" decoding="async" alt="" aria-hidden="true" style="position:absolute;left:-78.87px;top:0.08px;width:1309.52px;height:499.89px">
-    <img class="graphic one-team-glow" src="assets/one-team-glow.webp" loading="lazy" decoding="async" alt="" aria-hidden="true" style="position:absolute;right:16px;top:6px;width:528px;height:528px">
-    <div class="head" style="align-self:stretch;display:flex;align-items:flex-start;gap:24px;position:relative">
-      <div class="anchor-column" style="width:421px;display:flex;flex-direction:column;align-items:flex-start;padding:14px 0px 0px 0px">
+  <section id="challenges" class="04-pain-banner grain-dark" data-theme="dark" data-figma="331:35568" style="background:var(--color-ink-900)">
+    <img class="graphic pain-rays" src="assets/pain-rays.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <img class="graphic one-team-glow" src="assets/one-team-glow.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <div class="head">
+      <div class="anchor-column">
         
       </div>
-      <div class="heading" style="display:flex;flex-direction:column;align-items:flex-start;gap:36px">
-        <h2 class="t-heading-h3" data-reveal="lines" style="color:var(--color-white);white-space:nowrap">Pieces don’t work alone.<br>A <span class="t-accent">system</span> makes revenue.</h2>
-        <p class="t-body-xl" data-reveal="fade" style="width:421.33px;color:var(--color-grey-400)">Brand, site, and smart ads are wired together by one team to become a revenue engine.</p>
+      <div class="heading">
+        <h2 class="t-heading-h3" data-reveal="lines" style="color:var(--color-white)">Pieces don’t work alone.<br>A <span class="t-accent">system</span> makes revenue.</h2>
+        <p class="t-body-xl" data-reveal="fade" style="color:var(--color-grey-400)">Brand, site, and smart ads are wired together by one team to become a revenue engine.</p>
       </div>
     </div>
   </section>
-  <section id="services" class="05-what-we-do grain-dark" data-theme="dark" data-figma="419:14096" style="width:1440px;background:var(--color-ink-900);border-radius:40px 40px 0px 0px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:80px;padding:140px 64px 180px 64px;position:relative">
-    <div class="head" style="align-self:stretch;display:flex;align-items:flex-start;gap:24px">
-      <div class="anchor-column" style="width:421px"></div>
-      <div class="heading" style="display:flex;flex-direction:column;align-items:flex-start;gap:32px">
-        <h2 class="t-heading-h2" data-reveal="lines" style="color:var(--color-white);white-space:nowrap">From awareness to referral.<br>We map out the whole<br><span class="t-accent">customer journey.</span></h2>
-        <p class="t-body-xl" data-reveal="fade" style="width:533px;color:var(--color-grey-400)">Getting noticed, picked, and referred to. We target the step where you lose clients to make the sales pipeline work as it should.</p>
+  <section id="services" class="05-what-we-do grain-dark" data-theme="dark" data-figma="419:14096" style="background:var(--color-ink-900)">
+    <div class="head">
+      <div class="anchor-column"></div>
+      <div class="heading">
+        <h2 class="t-heading-h2" data-reveal="lines" style="color:var(--color-white)">From awareness to referral.<br>We map out the whole<br><span class="t-accent">customer journey.</span></h2>
+        <p class="t-body-xl" data-reveal="fade" style="color:var(--color-grey-400)">Getting noticed, picked, and referred to. We target the step where you lose clients to make the sales pipeline work as it should.</p>
       </div>
     </div>
-    <div class="directions" style="align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:56px">
-      <div class="journey" style="align-self:stretch;display:flex;align-items:flex-start;gap:24px">
+    <div class="directions">
+      <div class="journey">
         <div class="direction-card grain-dark" data-reveal="fade">
           <span class="direction-card__glow" style="left:-60.72px;top:-80px;width:303.61px;height:300px;background:rgba(255,176,138,0.55)"></span><span class="direction-card__glow" style="left:141.68px;top:-40px;width:202.4px;height:200px;background:var(--color-alpha-ember-a60)"></span>
           <div class="direction-card__body">
-            <p class="t-caption-anchor" style="color:var(--color-grey-400)">01</p>
             <h3 class="t-heading-h6" style="color:var(--color-white)">Brand strategy &amp;<br>Product design</h3>
             <p class="t-body-m-tight" style="color:var(--color-grey-300)">Show who you are and why you are the better choice.</p>
           </div>
@@ -141,7 +141,6 @@
         <div class="direction-card grain-dark" data-reveal="fade">
           <span class="direction-card__glow" style="left:161.92px;top:-120px;width:344.09px;height:260px;background:var(--color-alpha-ember-a60)"></span><span class="direction-card__glow" style="left:40.48px;top:40px;width:161.92px;height:160px;background:rgba(255,106,61,0.4)"></span>
           <div class="direction-card__body">
-            <p class="t-caption-anchor" style="color:var(--color-grey-400)">02</p>
             <h3 class="t-heading-h6" style="color:var(--color-white)">Marketing Growth &amp;<br>AI Visibility</h3>
             <p class="t-body-m-tight" style="color:var(--color-grey-300)">Get found by the right people, turn attention into requests.</p>
           </div>
@@ -149,23 +148,21 @@
         <div class="direction-card grain-dark" data-reveal="fade">
           <span class="direction-card__glow" style="left:101.2px;top:-60px;width:364.33px;height:300px;background:var(--color-alpha-ray-a55)"></span><span class="direction-card__glow" style="left:263.13px;top:20px;width:141.68px;height:140px;background:var(--color-alpha-ember-a60)"></span>
           <div class="direction-card__body">
-            <p class="t-caption-anchor" style="color:var(--color-grey-400)">03</p>
             <h3 class="t-heading-h6" style="color:var(--color-white)">Customer<br>Experience</h3>
             <p class="t-body-m-tight" style="color:var(--color-grey-300)">Turn visitors into customers who come back and recommend you.</p>
           </div>
         </div>
       </div>
-      <a href="#services" class="btn btn--secondary btn--l" data-reveal="fade"><span class="btn__label t-button-l">Choose your direction</span></a>
     </div>
   </section>
-  <section id="results" class="06-results grain-light" data-theme="light" data-figma="331:35605" style="width:1440px;background:var(--color-paper-50);border-radius:40px 40px 0px 0px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:96px;padding:140px 64px 180px 64px">
-    <div class="head" style="align-self:stretch;display:flex;align-items:flex-start;gap:24px;position:relative">
-      <div class="anchor-column" style="width:421px"></div>
-      <h2 class="t-heading-h2" data-reveal="lines" style="color:var(--color-ink-900);white-space:nowrap">The stories <br>behind the <span class="t-accent">numbers</span></h2>
+  <section id="results" class="06-results grain-light" data-theme="light" data-figma="331:35605" style="background:var(--color-paper-50)">
+    <div class="head">
+      <div class="anchor-column"></div>
+      <h2 class="t-heading-h2" data-reveal="lines" style="color:var(--color-ink-900)">The stories <br>behind the <span class="t-accent">numbers</span></h2>
     </div>
-    <div class="cases" style="display:flex;flex-direction:column;align-items:flex-start;gap:48px">
-      <div class="cases-row" style="display:flex;align-items:flex-start;gap:24px">
-        <a id="lexus" href="work/lexus/" class="case-card" style="width:755.33px">
+    <div class="cases">
+      <div class="cases-row">
+        <a id="lexus" href="work/lexus/" class="case-card">
           <div class="case-card__image" data-reveal="clip">
             <img class="case-card__photo" src="assets/photos/case-lexus.webp" alt="" loading="lazy" decoding="async">
             <span class="btn btn--primary btn--l btn--label-only"><span class="btn__label t-button-l">View case</span></span>
@@ -175,9 +172,9 @@
             <p class="case-card__client t-body-l">Lexus Qatar</p>
           </div>
         </a>
-        <a id="yokohama" href="work/yokohama/" class="case-card" style="width:532.67px">
+        <a id="yokohama" href="work/yokohama/" class="case-card">
           <div class="case-card__image" data-reveal="clip">
-            <img class="case-card__photo" src="assets/photos/yokohama-work-cover.webp" alt="" loading="lazy" decoding="async">
+            <picture><source media="(max-width: 767px)" srcset="assets/photos/yokohama-track.webp"><img class="case-card__photo" src="assets/photos/yokohama-track-card.webp" alt="" loading="lazy" decoding="async"></picture>
             <span class="btn btn--primary btn--l btn--label-only"><span class="btn__label t-button-l">View case</span></span>
           </div>
           <div class="case-card__text" data-reveal="fade">
@@ -186,10 +183,10 @@
           </div>
         </a>
       </div>
-      <div class="cases-row" style="display:flex;align-items:flex-start;gap:24px">
-        <a id="mizuno" href="work/mizuno/" class="case-card" style="width:532.67px">
+      <div class="cases-row">
+        <a id="mizuno" href="work/mizuno/" class="case-card">
           <div class="case-card__image" data-reveal="clip">
-            <img class="case-card__photo" src="assets/photos/mizuno-work-cover.webp" alt="" loading="lazy" decoding="async">
+            <img class="case-card__photo" src="assets/photos/mizuno-design.webp" alt="" loading="lazy" decoding="async">
             <span class="btn btn--primary btn--l btn--label-only"><span class="btn__label t-button-l">View case</span></span>
           </div>
           <div class="case-card__text" data-reveal="fade">
@@ -197,7 +194,7 @@
             <p class="case-card__client t-body-l">Mizuno</p>
           </div>
         </a>
-        <a id="watanya" href="work/watanya/" class="case-card" style="width:755.33px">
+        <a id="watanya" href="work/watanya/" class="case-card">
           <div class="case-card__image" data-reveal="clip">
             <img class="case-card__photo" src="assets/photos/wataniya-work-cover.webp" alt="" loading="lazy" decoding="async">
             <span class="btn btn--primary btn--l btn--label-only"><span class="btn__label t-button-l">View case</span></span>
@@ -208,8 +205,8 @@
           </div>
         </a>
       </div>
-      <div class="cases-row" style="display:flex;align-items:flex-start;gap:24px">
-        <a id="royal-opera" href="work/royal-opera/" class="case-card" style="width:755.33px">
+      <div class="cases-row">
+        <a id="royal-opera" href="work/royal-opera/" class="case-card">
           <div class="case-card__image" data-reveal="clip">
             <img class="case-card__photo" src="assets/photos/royal-opera-campaign.webp" alt="" loading="lazy" decoding="async">
             <span class="btn btn--primary btn--l btn--label-only"><span class="btn__label t-button-l">View case</span></span>
@@ -219,7 +216,7 @@
             <p class="case-card__client t-body-l">Royal Opera · Concept</p>
           </div>
         </a>
-        <a id="roemer-capital" href="work/roemer-capital/" class="case-card" style="width:532.67px">
+        <a id="roemer-capital" href="work/roemer-capital/" class="case-card">
           <div class="case-card__image" data-reveal="clip">
             <img class="case-card__photo" src="assets/photos/roemer-capital-journal.webp" alt="" loading="lazy" decoding="async">
             <span class="btn btn--primary btn--l btn--label-only"><span class="btn__label t-button-l">View case</span></span>
@@ -231,36 +228,36 @@
         </a>
       </div>
     </div>
-    <div class="cta-banner grain-dark" data-reveal="clip" data-theme-zone="dark" style="align-self:stretch;height:220px;background:var(--color-ink-900);border-radius:32px;overflow:hidden;display:flex;justify-content:space-between;align-items:center;padding:66px 64px;position:relative">
-      <img class="graphic cta-banner-ray" src="assets/cta-banner-ray.webp" loading="lazy" decoding="async" alt="" aria-hidden="true" style="position:absolute;left:-82px;top:-208px;width:1676px;height:623px">
-      <h2 class="t-heading-h5" data-reveal="lines" style="color:var(--color-white);white-space:nowrap;position:relative">See how your<br>business can <span class="t-accent">grow</span></h2>
-      <div style="position:relative"><a href="#contact" class="btn btn--primary btn--l"><span class="btn__label t-button-l">Plan your growth</span><span class="btn__icon"><svg class="btn__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+    <div class="cta-banner grain-dark" data-reveal="clip" data-theme-zone="dark" style="background:var(--color-ink-900)">
+      <img class="graphic cta-banner-ray" src="assets/cta-banner-ray.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+      <h2 class="t-heading-h5" data-reveal="lines" style="color:var(--color-white);position:relative">See how your<br>business can <span class="t-accent">grow</span></h2>
+      <div class="cta-banner__action"><a href="#contact" class="btn btn--primary btn--l"><span class="btn__label t-button-l">Plan your growth</span><span class="btn__icon"><svg class="btn__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
     </div>
   </section>
-  <section id="proof" class="07-proof grain-dark" data-theme="dark" data-figma="331:35619" style="width:1440px;background:var(--color-ink-900);border-radius:40px 40px 0px 0px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:120px;padding:140px 64px 180px 64px">
-    <div class="head" style="align-self:stretch;display:flex;align-items:flex-start;gap:24px;position:relative">
-      <div class="anchor-column" style="width:421px"></div>
-      <div class="heading" style="display:flex;flex-direction:column;align-items:flex-start;gap:32px">
-        <h2 class="t-heading-h2" data-reveal="lines" style="color:var(--color-white);white-space:nowrap">Independently<br><span class="t-accent">proven</span></h2>
-        <p class="t-body-xl" data-reveal="fade" style="width:533px;color:var(--color-grey-400)">Our expertise is confirmed by partners and recognised by the industry.</p>
+  <section id="proof" class="07-proof grain-dark" data-theme="dark" data-figma="331:35619" style="background:var(--color-ink-900)">
+    <div class="head">
+      <div class="anchor-column"></div>
+      <div class="heading">
+        <h2 class="t-heading-h2" data-reveal="lines" style="color:var(--color-white)">Independently<br><span class="t-accent">proven</span></h2>
+        <p class="t-body-xl" data-reveal="fade" style="color:var(--color-grey-400)">Our expertise is confirmed by partners and recognised by the industry.</p>
       </div>
     </div>
-    <div class="facts" style="display:flex;align-items:flex-start;gap:24px">
-      <div class="stagger" data-reveal="fade" style="padding-top:0px">
+    <div class="facts">
+      <div class="stagger" data-reveal="fade">
         <div class="proof-card">
           <span class="proof-card__stripe"></span>
           <div class="proof-card__tiles"><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="91" height="80" src="assets/badges/nng.png" alt="NN/g UX Certified" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">UX team certified by Nielsen Norman Group</p></div></div></div><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/wcag.png" alt="WCAG UI/UX" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">Interfaces audited to WCAG 2.2 AA</p></div></div></div><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/ada.png" alt="ADA Compliant" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">Sites ready for ADA compliance checks</p></div></div></div><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/iso-27001.png" alt="ISO/IEC 27001" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">Your data protected under ISO 27001</p></div></div></div></div>
           <div class="proof-card__text"><p class="t-body-xl" style="color:var(--color-white)">Certifications</p><p class="t-body-m" style="color:var(--color-grey-400)">Up to 80% of our specialists hold industry certifications.</p></div>
         </div>
       </div>
-      <div class="stagger" data-reveal="fade" style="padding-top:48px">
+      <div class="stagger" data-reveal="fade">
         <div class="proof-card">
           <span class="proof-card__stripe"></span>
           <div class="proof-card__tiles"><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/google.png" alt="Google Partner" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">Google Partner for paid search ads</p></div></div></div><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/iaap.png" alt="IAAP Organizational Member" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">IAAP member with certified accessibility experts</p></div></div></div><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/anthropic.png" alt="Anthropic" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">Claude partner for AI-powered work</p></div></div></div><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/hubspot.png" alt="HubSpot Solutions Partner" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">HubSpot Solutions Partner for CRM and automation</p></div></div></div></div>
           <div class="proof-card__text"><p class="t-body-xl" style="color:var(--color-white)">Official partners</p><p class="t-body-m" style="color:var(--color-grey-400)">Google Partner, Anthropic Select Partner.</p></div>
         </div>
       </div>
-      <div class="stagger" data-reveal="fade" style="padding-top:96px">
+      <div class="stagger" data-reveal="fade">
         <div class="proof-card">
           <span class="proof-card__stripe"></span>
           <div class="proof-card__tiles"><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/clutch.png" alt="Clutch" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">Top agency, rating 4.9</p></div></div></div><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="86" height="80" src="assets/badges/awwwards.png" alt="Awwwards Winner 2026" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">Awwwards honours for web design</p></div></div></div><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/cssda-best-ui.png" alt="CSSDA Best UI Design" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">CSS Design Awards, Best UI</p></div></div></div><div class="proof-tile" tabindex="0"><div class="proof-tile__inner"><div class="proof-tile__face proof-tile__front"><img width="80" height="80" src="assets/badges/cssda-best-ux.png" alt="CSSDA Best UX Design" loading="lazy" decoding="async"></div><div class="proof-tile__face proof-tile__back"><p class="t-body-m">CSS Design Awards, Best UX</p></div></div></div></div>
@@ -269,63 +266,66 @@
       </div>
     </div>
   </section>
-  <section id="team" class="08-heads-word grain-light" data-theme="light" data-figma="331:35633" style="width:1440px;height:880px;background:var(--color-paper-50);border-radius:40px 40px 0px 0px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:140px 64px 180px 64px">
-    <div class="content" style="align-self:stretch;height:560px;display:flex;justify-content:space-between;align-items:flex-start">
-      <div class="portrait" data-reveal="clip" style="width:533px;height:560px;border-radius:24px;overflow:hidden;position:relative">
+  <section id="team" class="08-heads-word grain-light" data-theme="light" data-figma="331:35633" style="background:var(--color-paper-50)">
+    <div class="content">
+      <div class="portrait" data-reveal="clip">
         <img src="assets/photos/head-portrait.webp" alt="Head of Andersen Creative Agency" style="width:100%;height:100%;object-fit:cover" loading="lazy" decoding="async">
       </div>
-      <div class="quote-column" style="width:644px;display:flex;flex-direction:column;align-items:flex-start;gap:100px">
-        <blockquote class="t-heading-quote" data-reveal="fade" style="margin:0;align-self:stretch;color:var(--color-ink-900)">“Your customer doesn’t see your brand, your website and your ads as separate things. They see one company. So we work as <span class="t-accent">one team</span>, not as a set of services.”</blockquote>
-        <div class="author" data-reveal="fade" style="align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+      <div class="quote-column">
+        <blockquote class="t-heading-quote" data-reveal="fade" style="color:var(--color-ink-900)">“Your customer doesn’t see your brand, your website and your ads as separate things. They see one company. So we work as <span class="t-accent">one team</span>, not as a set of services.”</blockquote>
+        <div class="author" data-reveal="fade">
           <div style="display:flex;align-items:center;gap:12px">
             <a class="social social--light" href="#" target="_blank" rel="noopener" aria-label="Igor Netakhata on LinkedIn"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><clipPath id="li-head"><rect width="32" height="32" rx="16"/></clipPath><path clip-path="url(#li-head)" fill="currentColor" fill-rule="evenodd" d="M0 0H32V32H0V0ZM8.2 13.3V24H11.6V13.3H8.2ZM8 9.9C8 11 8.8 11.8 9.9 11.8C11 11.8 11.8 11 11.8 9.9C11.8 8.8 11 8 9.9 8C8.9 8 8 8.8 8 9.9ZM20.6 24H23.8V17.4C23.8 14.1 21.8 13 19.9 13C18.2 13 17 14.1 16.7 14.8V13.3H13.5V24H16.9V18.3C16.9 16.8 17.9 16 18.9 16C19.9 16 20.6 16.5 20.6 18.2V24Z"/></svg></a>
-            <p class="t-body-xl" style="color:var(--color-ink-900);white-space:nowrap">Igor Netakhata</p>
+            <p class="t-body-xl" style="color:var(--color-ink-900)">Igor Netakhata</p>
           </div>
-          <p class="t-body-m" style="color:var(--color-grey-600);white-space:nowrap;padding-left:44px">Head of Andersen Creative Agency</p>
+          <p class="t-body-m" style="color:var(--color-grey-600);padding-left:44px">Head of Andersen Creative Agency</p>
         </div>
       </div>
     </div>
   </section>
-  <section id="contact" class="09-contact grain-light" data-theme="dark" data-figma="433:1962" style="width:1440px;background:var(--color-paper-50);border-radius:40px 40px 0px 0px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:140px 64px 180px 64px;position:relative">
-    <div class="ph grain-dark" style="width:1440px;height:2122px;inset:auto;left:0;top:0;border-radius:24px"><span class="ph__leak" style="left:-270px;top:-822px;width:945px;height:2156.7px"></span></div>
-    <div aria-hidden="true" style="position:absolute;left:0;top:0;width:1440px;height:2122px;background:linear-gradient(90deg, rgba(14,11,10,0.1) 0%, rgba(14,11,10,0.35) 50%, rgba(14,11,10,0.8) 100%)"></div>
-    <div class="content" style="align-self:stretch;display:flex;justify-content:center;align-items:flex-start;position:relative">
+  <section id="contact" class="09-contact grain-light" data-theme="dark" data-figma="433:1962" style="background:var(--color-paper-50)">
+    <div class="ph grain-dark contact-bg"><span class="ph__leak"></span></div>
+    <div class="contact-shade" aria-hidden="true" style="background:linear-gradient(90deg, rgba(14,11,10,0.1) 0%, rgba(14,11,10,0.35) 50%, rgba(14,11,10,0.8) 100%)"></div>
+    <div class="content">
       <form class="form-card grain-light" data-reveal="fade" action="#" novalidate>
-        <div class="form-head" style="align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:16px"><h2 class="t-heading-h4" data-reveal="lines" style="color:var(--color-ink-900);white-space:nowrap">Where are you now,<br>what’s <span class="t-accent">in the way</span>?</h2>
+        <div class="form-head" style="align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:16px"><h2 class="t-heading-h4" data-reveal="lines" style="color:var(--color-ink-900)">Where are you now,<br>what’s <span class="t-accent">in the way</span>?</h2>
         <p class="t-body-l" style="align-self:stretch;color:var(--color-grey-600)">A short description is enough. We’ll come to the call prepared.</p></div>
         <div class="form-inputs" style="align-self:stretch;display:flex;flex-direction:column;gap:16px"><label class="field field--input"><input class="field__control t-field-input" id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required><span class="field__label">Name *</span><span class="field__line"></span></label>
-        <label class="field field--input"><input class="field__control t-field-input" id="f-contact" name="contact" type="text" inputmode="email" placeholder=" " autocomplete="email" data-contact required><span class="field__label">Email or phone number *</span><span class="field__line"></span></label>
+        <div class="form-row">
+          <label class="field field--input"><input class="field__control t-field-input" id="f-email" name="email" type="email" inputmode="email" placeholder=" " autocomplete="email" required><span class="field__label">Email *</span><span class="field__line"></span></label>
+          <label class="field field--input"><input class="field__control t-field-input" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel"><span class="field__label">Phone number</span><span class="field__line"></span></label>
+        </div>
         <label class="field field--textarea"><textarea data-lenis-prevent class="field__control t-field-input" id="f-message" name="message" rows="1" placeholder=" "></textarea><span class="field__label">Describe your request</span><span class="field__line"></span></label></div>
         <div class="submit" style="align-self:stretch;display:flex;flex-direction:column;gap:16px;padding-top:24px">
           <p class="t-caption-xs legal-note">By submitting this request, you agree that we may process your data to contact you. Please read our <a href="#" class="checkbox__link">Privacy Policy</a>.</p>
-          <button type="submit" class="btn btn--primary-on-light btn--l" style="width:100%;justify-content:space-between"><span class="btn__label t-button-l">Build your growth plan</span><span class="btn__icon"><svg class="btn__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <button type="submit" class="btn btn--primary-on-light btn--l form-submit"><span class="btn__label t-button-l">Build your growth plan</span><span class="btn__icon"><svg class="btn__arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         </div>
       </form>
     </div>
   </section>
-  <footer class="10-footer grain-dark" data-theme="dark" data-figma="331:35669" style="width:1440px;height:1220px;background:var(--color-ink-900);border-radius:40px 40px 0px 0px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:96px 64px 49px 64px;position:relative">
-    <img class="graphic footer-dawn" src="assets/footer-dawn.webp" loading="lazy" decoding="async" alt="" aria-hidden="true" style="position:absolute;left:-710px;top:330px;width:2860px;height:1780px">
-    <div class="top" style="align-self:stretch;display:flex;justify-content:space-between;align-items:flex-start;position:relative">
-      <div style="width:340px;display:flex;flex-direction:column;align-items:flex-start;gap:18px">
-        <p class="t-body-lead-light" style="color:var(--color-white);white-space:nowrap">A creative agency backed by Andersen,<br>a global IT company.</p>
+  <footer class="10-footer site-footer grain-dark" data-theme="dark" data-figma="331:35669" style="background:var(--color-ink-900)">
+    <img class="graphic footer-dawn" src="assets/footer-dawn.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+    <div class="top">
+      <div class="footer-about">
+        <p class="t-body-lead-light" style="color:var(--color-white)">A creative agency backed by Andersen,<br>a global IT company.</p>
         <p class="t-body-m-tight" style="color:var(--color-white)">Part of <a href="https://andersenlab.com" class="u-link" target="_blank" rel="noopener">andersenlab.com</a></p>
       </div>
-      <nav style="width:434px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px" aria-label="Footer">
+      <nav class="footer-nav" aria-label="Footer">
         
-        <div class="footer-col" style="width:84px;display:flex;flex-direction:column;align-items:flex-start;gap:10px"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Company</p><a href="#services" class="footer-link t-body-m"><span class="roll" data-roll>What we do</span></a><a href="#results" class="footer-link t-body-m"><span class="roll" data-roll>Work</span></a><a href="#about" class="footer-link t-body-m"><span class="roll" data-roll>About</span></a></div>
-        <div class="footer-col" style="width:230px;display:flex;flex-direction:column;align-items:flex-start;gap:10px"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Contact</p><a href="mailto:i.netaxata@andersenlab.com" class="footer-link t-body-m"><span class="roll" data-roll>i.netaxata@andersenlab.com</span></a><div class="socials"><a class="social" href="https://www.behance.net/andersenlab_design" target="_blank" rel="noopener" aria-label="Behance"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><clipPath id="sc6512"><rect width="32" height="32" rx="16"/></clipPath><path clip-path="url(#sc6512)" fill="currentColor" fill-rule="evenodd" d="M32 32H0V0H32V32ZM8.72754 10.1816V20.3633H13.6074C14.0518 20.3642 14.4957 20.3075 14.9258 20.1934C15.3533 20.0792 15.7342 19.9032 16.0684 19.665C16.4024 19.4278 16.668 19.1216 16.8652 18.7461C17.0626 18.3704 17.1611 17.9253 17.1611 17.4121C17.1611 16.7751 17.0088 16.2304 16.7031 15.7793C16.3974 15.3281 15.9339 15.0117 15.3135 14.8311C15.7641 14.6127 16.1057 14.3326 16.3359 13.9902C16.5661 13.6478 16.6816 13.2192 16.6816 12.7061C16.6816 12.2309 16.6037 11.8322 16.4482 11.5088C16.2928 11.1854 16.0745 10.9264 15.793 10.7314C15.5112 10.5364 15.1729 10.3959 14.7773 10.3105C14.3819 10.2252 13.9448 10.1817 13.4658 10.1816H8.72754ZM21.1748 12.6074C20.6202 12.6074 20.1142 12.7077 19.6582 12.9072C19.2023 13.1067 18.8093 13.3797 18.4805 13.7266C18.1516 14.0735 17.8974 14.4845 17.7188 14.96C17.5402 15.4353 17.4512 15.9483 17.4512 16.499C17.4512 17.0688 17.5386 17.5919 17.7119 18.0674C17.8852 18.5427 18.1322 18.9506 18.4521 19.293C18.7721 19.6354 19.1626 19.8998 19.623 20.085C20.0834 20.27 20.6007 20.3633 21.1738 20.3633C22.0012 20.3632 22.706 20.1721 23.2891 19.792C23.8721 19.4118 24.3052 18.7798 24.5869 17.8955H22.8242C22.7584 18.1238 22.5796 18.3409 22.2881 18.5449C21.9967 18.7488 21.6493 18.8515 21.2451 18.8516C20.6809 18.8516 20.2477 18.7038 19.9473 18.4092C19.6468 18.1153 19.4817 17.6397 19.4541 16.9863H24.7148C24.7522 16.4156 24.7048 15.8688 24.5732 15.3457C24.4417 14.8228 24.2276 14.3571 23.9316 13.9482C23.6357 13.5395 23.2571 13.2143 22.7969 12.9717C22.3356 12.7291 21.7951 12.6075 21.1748 12.6074ZM13.3535 15.8291C13.8326 15.8291 14.2182 15.9403 14.5098 16.1641C14.8013 16.3869 14.9473 16.761 14.9473 17.2832C14.9472 17.5488 14.9021 17.7679 14.8135 17.9385C14.7238 18.1091 14.6032 18.245 14.4531 18.3447C14.303 18.4444 14.1288 18.5154 13.9316 18.5586C13.7281 18.6017 13.5194 18.6239 13.3105 18.623L10.9424 18.624V15.8291H13.3535ZM21.1172 14.1318C21.6061 14.1318 21.9709 14.2652 22.2109 14.5312C22.4499 14.7973 22.6168 15.1871 22.7119 15.6992H19.4541C19.463 15.5572 19.4944 15.3955 19.5459 15.2148C19.5974 15.0343 19.6865 14.8638 19.8135 14.7021C19.9406 14.5404 20.1098 14.4055 20.3213 14.2959C20.5319 14.1872 20.7974 14.1319 21.1172 14.1318ZM13.0137 11.9229C13.2057 11.922 13.3975 11.9394 13.5859 11.9727C13.7688 12.0059 13.9301 12.0652 14.0713 12.1504C14.2126 12.2357 14.3257 12.355 14.4102 12.5068C14.4946 12.6587 14.5371 12.8537 14.5371 13.0908C14.538 13.5185 14.4113 13.827 14.1572 14.0176C13.903 14.2072 13.5782 14.3027 13.1836 14.3027L10.9424 14.3047V11.9229H13.0137ZM19.1113 10.6982V11.8398H23.1816V10.6982H19.1113Z"/></svg></a><a class="social" href="https://dribbble.com/andersen-design" target="_blank" rel="noopener" aria-label="Dribbble"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><clipPath id="sc6283"><rect width="32" height="32" rx="16"/></clipPath><path clip-path="url(#sc6283)" fill="currentColor" fill-rule="evenodd" d="M32 32H0V0H32V32ZM16 8C11.5888 8 8 11.5888 8 16C8 20.4112 11.5888 24 16 24C20.4112 24 24 20.4112 24 16C24 11.5888 20.4112 8 16 8ZM17.2363 17.25C17.8647 18.8503 18.4027 20.497 18.7627 22.2129C17.9185 22.5878 16.9851 22.7998 16 22.7998C14.4043 22.7998 12.9426 22.2492 11.7842 21.333C13.0433 19.3912 14.9721 17.9365 17.2363 17.25ZM20.0996 16.7998C20.9991 16.7998 21.8673 16.9279 22.6953 17.1533C22.3814 18.9959 21.334 20.5829 19.8574 21.6006C19.5018 20.026 19.0043 18.5078 18.4346 17.0254C18.9841 16.9308 19.5226 16.7999 20.0996 16.7998ZM16.0713 14.6279C16.3247 15.1285 16.5804 15.6257 16.8066 16.1416C14.3818 16.9 12.2999 18.4394 10.9033 20.4951C9.84634 19.2971 9.2002 17.7277 9.2002 16C9.2002 15.8344 9.21303 15.6724 9.22461 15.5098C9.74266 15.5629 10.2662 15.5996 10.7998 15.5996C12.6572 15.5996 14.4182 15.2251 16.0713 14.6279ZM21.2012 11.6191C22.1847 12.7863 22.7814 14.2893 22.7969 15.9355C21.9331 15.7189 21.03 15.5996 20.0996 15.5996C19.3686 15.5996 18.6625 15.6948 17.9707 15.8301C17.7297 15.2717 17.4649 14.7287 17.1934 14.1875C18.6571 13.5256 20.0166 12.6709 21.2012 11.6191ZM13.1143 9.84668C13.9992 11.0168 14.7795 12.2658 15.498 13.5547C14.0199 14.0682 12.4548 14.4004 10.7998 14.4004C10.3329 14.4004 9.87274 14.3688 9.41602 14.3242C9.91917 12.3341 11.2926 10.7004 13.1143 9.84668ZM16 9.2002C17.6569 9.2002 19.1714 9.79095 20.3496 10.7715C19.2487 11.7407 17.9895 12.5297 16.6318 13.1348C15.9245 11.8484 15.1569 10.6006 14.2949 9.42383C14.8405 9.28327 15.4098 9.2002 16 9.2002Z"/></svg></a></div></div>
+        <div class="footer-col"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Company</p><a href="#services" class="footer-link t-body-m"><span class="roll" data-roll>What we do</span></a><a href="#results" class="footer-link t-body-m"><span class="roll" data-roll>Work</span></a><a href="#about" class="footer-link t-body-m"><span class="roll" data-roll>About</span></a></div>
+        <div class="footer-col"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Contact</p><a href="mailto:i.netaxata@andersenlab.com" class="footer-link t-body-m"><span class="roll" data-roll>i.netaxata@andersenlab.com</span></a><div class="socials"><a class="social" href="https://www.behance.net/andersenlab_design" target="_blank" rel="noopener" aria-label="Behance"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><clipPath id="sc6512"><rect width="32" height="32" rx="16"/></clipPath><path clip-path="url(#sc6512)" fill="currentColor" fill-rule="evenodd" d="M32 32H0V0H32V32ZM8.72754 10.1816V20.3633H13.6074C14.0518 20.3642 14.4957 20.3075 14.9258 20.1934C15.3533 20.0792 15.7342 19.9032 16.0684 19.665C16.4024 19.4278 16.668 19.1216 16.8652 18.7461C17.0626 18.3704 17.1611 17.9253 17.1611 17.4121C17.1611 16.7751 17.0088 16.2304 16.7031 15.7793C16.3974 15.3281 15.9339 15.0117 15.3135 14.8311C15.7641 14.6127 16.1057 14.3326 16.3359 13.9902C16.5661 13.6478 16.6816 13.2192 16.6816 12.7061C16.6816 12.2309 16.6037 11.8322 16.4482 11.5088C16.2928 11.1854 16.0745 10.9264 15.793 10.7314C15.5112 10.5364 15.1729 10.3959 14.7773 10.3105C14.3819 10.2252 13.9448 10.1817 13.4658 10.1816H8.72754ZM21.1748 12.6074C20.6202 12.6074 20.1142 12.7077 19.6582 12.9072C19.2023 13.1067 18.8093 13.3797 18.4805 13.7266C18.1516 14.0735 17.8974 14.4845 17.7188 14.96C17.5402 15.4353 17.4512 15.9483 17.4512 16.499C17.4512 17.0688 17.5386 17.5919 17.7119 18.0674C17.8852 18.5427 18.1322 18.9506 18.4521 19.293C18.7721 19.6354 19.1626 19.8998 19.623 20.085C20.0834 20.27 20.6007 20.3633 21.1738 20.3633C22.0012 20.3632 22.706 20.1721 23.2891 19.792C23.8721 19.4118 24.3052 18.7798 24.5869 17.8955H22.8242C22.7584 18.1238 22.5796 18.3409 22.2881 18.5449C21.9967 18.7488 21.6493 18.8515 21.2451 18.8516C20.6809 18.8516 20.2477 18.7038 19.9473 18.4092C19.6468 18.1153 19.4817 17.6397 19.4541 16.9863H24.7148C24.7522 16.4156 24.7048 15.8688 24.5732 15.3457C24.4417 14.8228 24.2276 14.3571 23.9316 13.9482C23.6357 13.5395 23.2571 13.2143 22.7969 12.9717C22.3356 12.7291 21.7951 12.6075 21.1748 12.6074ZM13.3535 15.8291C13.8326 15.8291 14.2182 15.9403 14.5098 16.1641C14.8013 16.3869 14.9473 16.761 14.9473 17.2832C14.9472 17.5488 14.9021 17.7679 14.8135 17.9385C14.7238 18.1091 14.6032 18.245 14.4531 18.3447C14.303 18.4444 14.1288 18.5154 13.9316 18.5586C13.7281 18.6017 13.5194 18.6239 13.3105 18.623L10.9424 18.624V15.8291H13.3535ZM21.1172 14.1318C21.6061 14.1318 21.9709 14.2652 22.2109 14.5312C22.4499 14.7973 22.6168 15.1871 22.7119 15.6992H19.4541C19.463 15.5572 19.4944 15.3955 19.5459 15.2148C19.5974 15.0343 19.6865 14.8638 19.8135 14.7021C19.9406 14.5404 20.1098 14.4055 20.3213 14.2959C20.5319 14.1872 20.7974 14.1319 21.1172 14.1318ZM13.0137 11.9229C13.2057 11.922 13.3975 11.9394 13.5859 11.9727C13.7688 12.0059 13.9301 12.0652 14.0713 12.1504C14.2126 12.2357 14.3257 12.355 14.4102 12.5068C14.4946 12.6587 14.5371 12.8537 14.5371 13.0908C14.538 13.5185 14.4113 13.827 14.1572 14.0176C13.903 14.2072 13.5782 14.3027 13.1836 14.3027L10.9424 14.3047V11.9229H13.0137ZM19.1113 10.6982V11.8398H23.1816V10.6982H19.1113Z"/></svg></a><a class="social" href="https://dribbble.com/andersen-design" target="_blank" rel="noopener" aria-label="Dribbble"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><clipPath id="sc6283"><rect width="32" height="32" rx="16"/></clipPath><path clip-path="url(#sc6283)" fill="currentColor" fill-rule="evenodd" d="M32 32H0V0H32V32ZM16 8C11.5888 8 8 11.5888 8 16C8 20.4112 11.5888 24 16 24C20.4112 24 24 20.4112 24 16C24 11.5888 20.4112 8 16 8ZM17.2363 17.25C17.8647 18.8503 18.4027 20.497 18.7627 22.2129C17.9185 22.5878 16.9851 22.7998 16 22.7998C14.4043 22.7998 12.9426 22.2492 11.7842 21.333C13.0433 19.3912 14.9721 17.9365 17.2363 17.25ZM20.0996 16.7998C20.9991 16.7998 21.8673 16.9279 22.6953 17.1533C22.3814 18.9959 21.334 20.5829 19.8574 21.6006C19.5018 20.026 19.0043 18.5078 18.4346 17.0254C18.9841 16.9308 19.5226 16.7999 20.0996 16.7998ZM16.0713 14.6279C16.3247 15.1285 16.5804 15.6257 16.8066 16.1416C14.3818 16.9 12.2999 18.4394 10.9033 20.4951C9.84634 19.2971 9.2002 17.7277 9.2002 16C9.2002 15.8344 9.21303 15.6724 9.22461 15.5098C9.74266 15.5629 10.2662 15.5996 10.7998 15.5996C12.6572 15.5996 14.4182 15.2251 16.0713 14.6279ZM21.2012 11.6191C22.1847 12.7863 22.7814 14.2893 22.7969 15.9355C21.9331 15.7189 21.03 15.5996 20.0996 15.5996C19.3686 15.5996 18.6625 15.6948 17.9707 15.8301C17.7297 15.2717 17.4649 14.7287 17.1934 14.1875C18.6571 13.5256 20.0166 12.6709 21.2012 11.6191ZM13.1143 9.84668C13.9992 11.0168 14.7795 12.2658 15.498 13.5547C14.0199 14.0682 12.4548 14.4004 10.7998 14.4004C10.3329 14.4004 9.87274 14.3688 9.41602 14.3242C9.91917 12.3341 11.2926 10.7004 13.1143 9.84668ZM16 9.2002C17.6569 9.2002 19.1714 9.79095 20.3496 10.7715C19.2487 11.7407 17.9895 12.5297 16.6318 13.1348C15.9245 11.8484 15.1569 10.6006 14.2949 9.42383C14.8405 9.28327 15.4098 9.2002 16 9.2002Z"/></svg></a></div></div>
       </nav>
     </div>
-    <nav class="footer-services" aria-label="Services" style="align-self:stretch;height:460px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start;padding-top:96px;position:relative">
-      <div class="footer-col" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Brand &amp; Product Design</p><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>Brand Strategy</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>UI/UX Design</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>UI/UX Audit</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>Accessibility Compliance</span></a><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Product &amp; SaaS Design</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Website &amp; Landing Page Design</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Mobile App Design</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Webflow Development</p></div>
-      <div class="footer-col" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Marketing Growth &amp; AI Visibility</p><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>SEO</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>AI Visibility (GEO &amp; AEO)</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>Performance Marketing</span></a><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Go-to-Market &amp; Marketing Strategy</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Marketing &amp; AI Audit</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Agentic Commerce Readiness</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Social Media Marketing</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Email Marketing</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Competitor &amp; Market Research</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Digital Analytics &amp; Measurement</p></div>
-      <div class="footer-col" style="display:flex;flex-direction:column;align-items:flex-start;gap:10px"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Customer Experience</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">CX Strategy &amp; Journey Design</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Usability Testing &amp; Research</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Conversion Rate Optimization (CRO)</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Marketing Automation</p></div>
+    <nav class="footer-services" aria-label="Services">
+      <div class="footer-col"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Brand &amp; Product Design</p><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>Brand Strategy</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>UI/UX Design</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>UI/UX Audit</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>Accessibility Compliance</span></a><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Product &amp; SaaS Design</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Website &amp; Landing Page Design</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Mobile App Design</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Webflow Development</p></div>
+      <div class="footer-col"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Marketing Growth &amp; AI Visibility</p><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>SEO</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>AI Visibility (GEO &amp; AEO)</span></a><a href="#" class="footer-link t-body-m"><span class="roll" data-roll>Performance Marketing</span></a><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Go-to-Market &amp; Marketing Strategy</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Marketing &amp; AI Audit</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Agentic Commerce Readiness</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Social Media Marketing</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Email Marketing</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Competitor &amp; Market Research</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Digital Analytics &amp; Measurement</p></div>
+      <div class="footer-col"><p class="t-body-s" style="color:var(--color-grey-400);padding-bottom:3px">Customer Experience</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">CX Strategy &amp; Journey Design</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Usability Testing &amp; Research</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Conversion Rate Optimization (CRO)</p><p class="footer-service t-body-m" style="color:var(--color-grey-400)">Marketing Automation</p></div>
     </nav>
-    <div class="wordmark-row" style="align-self:stretch;display:flex;justify-content:center;padding:184px 0 126px;position:relative">
-      <p class="t-display-wordmark" data-reveal="chars" style="color:var(--color-white);white-space:nowrap">Andersen Creative Agency</p>
+    <div class="wordmark-row">
+      <p class="t-display-wordmark" data-reveal="chars" style="color:var(--color-white)">Andersen Creative Agency</p>
     </div>
-    <div class="bottom" style="align-self:stretch;display:flex;justify-content:space-between;align-items:flex-start;position:relative">
-      <p class="t-body-s" style="color:var(--color-grey-400)">© 2026 Andersen Creative Agency</p>
+    <div class="bottom">
+      <p class="t-body-s" style="color:var(--color-white)">© 2026 Andersen Creative Agency</p>
       <a href="#" class="footer-link t-body-s"><span class="roll" data-roll>Privacy Policy</span></a>
     </div>
   </footer>
@@ -334,7 +334,8 @@
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/site-motion.js"></script>
-<script src="js/main.js?v=nav"></script>
+<script src="js/site-menu.js"></script>
+<script src="js/main.js?v=fluid"></script>
 <script src="js/ray-cursor.js"></script>
 </body>
 </html>

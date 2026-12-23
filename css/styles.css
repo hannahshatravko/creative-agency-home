@@ -223,15 +223,6 @@ img{display:block}
 .case-card__client{display:flex;align-items:center;gap:12px;white-space:nowrap}
 .case-card__title{align-self:stretch;color:var(--color-ink-900);text-wrap:balance;transition:color .3s}
 .case-card__client{transition:color .3s}
-/* The homepage scales as a single 1440px canvas. Keep both columns legible. */
-@media (max-width: 850px){
-  .case-card__client{font-size:28px}
-}
-@media (max-width: 600px){
-  #results>.head h2{font-size:86px}
-  .case-card__title{font-size:60px;max-width:20ch}
-  .case-card__client{font-size:40px}
-}
 .case-card__tags{display:flex;align-items:center;gap:8px}
 .chip{display:inline-flex;align-items:center;padding:6px 14px;border-radius:var(--radius-pill);background:var(--color-paper-100);color:var(--color-ink-900);white-space:nowrap}
 
