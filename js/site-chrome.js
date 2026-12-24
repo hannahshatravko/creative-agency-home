@@ -10,11 +10,16 @@
   const updateVisibility = AgencyMotion.trackHeader(header);
   let zoom = 1;
 
-  // the 1440 header and footer scale down in narrower windows, like on the homepage
+  // Only the case header still uses the 1440px layout.
   function fit() {
     zoom = matchMedia('(max-width: 740px)').matches ? 1 : Math.min(1, root.clientWidth / DESIGN_W);
-    [header, footer].forEach(el => { if (el) el.style.zoom = zoom === 1 ? '' : zoom; });
+    header.style.zoom = zoom === 1 ? '' : zoom;
   }
+
+  // Match the homepage: placeholder links should not jump to the top.
+  footer?.addEventListener('click', event => {
+    if (event.target.closest('a[href="#"]')) event.preventDefault();
+  });
 
   // letter roll on menu and footer links
   document.querySelectorAll('[data-roll]').forEach(el => {
