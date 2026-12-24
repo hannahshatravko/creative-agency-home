@@ -100,22 +100,7 @@
 .quote-card blockquote{color:var(--color-white);line-height:150%}
 .quote-card figcaption{margin-top:auto;display:flex;flex-direction:column;gap:2px;color:var(--color-white)}
 
-/* ---------- Part of Andersen ---------- */
-.andersen-poster{position:relative;overflow:hidden;min-height:clamp(420px,38vw,560px);border-radius:var(--radius-card-lg);background:var(--color-ink-900);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:32px 24px;padding:clamp(28px,4.4vw,64px)}
-.andersen-poster > :not(img){position:relative}
-.andersen-poster__ray{position:absolute;left:50%;top:0;width:1676px;height:623px;transform:translate(-30%,-20%) rotate(-8deg);pointer-events:none}
-.andersen-poster h2{align-self:start;grid-column:1/-1}
-.andersen-poster__text{grid-column:2;display:flex;flex-direction:column;gap:20px}
-.andersen-poster .u-link:hover{color:var(--color-ember-500)}
-.company-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
-.company-facts .facts-wide{grid-column:span 2}
-.company-facts .facts-wide--3{grid-column:span 3}
-.company-facts .stat{width:auto;height:clamp(180px,19vw,260px)}
-.company-facts .facts-wide .stat__halo{left:auto;right:-20px;top:-130px;width:320px;height:320px}
-
 @media (max-width:1199px){
-  .company-facts .t-heading-stat{font-size:calc(.25rem + 3.7vw)}
 }
 @media (max-width:1023px){
   .team-work{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:210px}
@@ -129,10 +114,6 @@
   .quote-card blockquote{max-width:640px}
 }
 @media (max-width:767px){
-  .company-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .company-facts .stat{padding:20px}
-  .company-facts .t-heading-stat{font-size:clamp(1.75rem,.4rem + 7.4vw,2.75rem)}
-  .company-facts .facts-wide .stat__halo{width:220px;height:220px;right:-40px;top:-110px}
   .award-grid{grid-template-columns:minmax(0,1fr);gap:16px}
   .about-page .proof-card{padding:20px}
   .award-card__badge{height:152px}
@@ -146,25 +127,17 @@
 }
 @media (max-width:1023px){
   .about-statement{grid-template-columns:minmax(0,1fr)}
-  .andersen-poster{grid-template-columns:minmax(0,1fr)}
-  .andersen-poster__text{grid-column:1}
   .principles__beam{left:6px;right:auto;top:0;bottom:0;width:2px;height:auto}
   .principles__fill{width:auto;right:0;height:calc(var(--p) * 100%);bottom:auto;background:linear-gradient(180deg,rgba(255,74,43,0),var(--color-ray-500) 40%,var(--color-ember-500))}
   .principles__list{grid-template-columns:minmax(0,1fr);gap:40px}
   .principle{padding:0 0 0 48px;max-width:560px}
   .client-grid{grid-template-columns:repeat(3,minmax(0,1fr));--logo-scale:.66;gap:12px}
-  .company-facts .facts-wide--3{grid-column:span 2}
-  .company-facts > li:nth-child(4){grid-column:span 2}
 }
 @media (max-width:767px){
-  .andersen-poster{min-height:0;border-radius:var(--radius-card)}
   .quote-card__logo{height:88px}
   .quote-card__logo img{height:calc(var(--bh) * .72)}
-  .andersen-poster__ray{transform:translate(-50%,-30%) rotate(-8deg)}
   .client-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;--logo-scale:.62}
   .client-card{height:104px}
   .client-grid > :nth-child(n+9){display:none}
-  .company-facts > li:nth-child(n){grid-column:span 1}
-  .company-facts > li.facts-wide,.company-facts > li:nth-child(4){grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.client-card img,.principle,.about-statement__text .w{transition:none}}
