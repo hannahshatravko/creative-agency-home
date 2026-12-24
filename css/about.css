@@ -1,0 +1,186 @@
+/* About page. Shared blocks (hero, section heads, direction cards, contact) come from home.css;
+   margins, type scale, header and footer from responsive.css. Only what is new on this page is here. */
+
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.about-page > section:not(.hero,#contact){display:flex;flex-direction:column;gap:clamp(40px,5.6vw,80px)}
+.about-page .heading .t-body-xl{max-width:640px}
+.about-page .text-link__arrow{flex:none}
+@media (min-width:1024px){
+  .site-header .nav-item[aria-current="page"]{background:var(--color-alpha-white-a12)}
+  .site-header[data-header-theme="light"] .nav-item[aria-current="page"]{background:var(--color-paper-100)}
+}
+@media (max-width:1023px){html .fluid .site-header .nav-item[aria-current="page"]{color:var(--color-ember-500)}}
+
+/* ---------- Hero: separate beams meet in one point ---------- */
+.hero-beams{position:absolute;right:calc(var(--edge) - 150px);top:-70px;width:900px;aspect-ratio:842/888;pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 42%,transparent 98%);mask-image:radial-gradient(closest-side,#000 42%,transparent 98%)}
+.hero-beams__image{width:100%;height:100%;mix-blend-mode:screen}
+@media (max-width:1023px){.hero-beams{right:-140px;top:-40px;width:760px}}
+@media (max-width:767px){.hero-beams{right:-130px;top:-20px;width:520px}}
+
+/* ---------- Company facts ---------- */
+.company-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.company-facts .facts-wide{grid-column:span 2}
+.company-facts .stat{width:auto;height:clamp(180px,19vw,260px)}
+.company-facts .facts-wide .stat__halo{left:auto;right:-20px;top:-130px;width:320px;height:320px}
+
+/* ---------- Awards ---------- */
+.award-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.award-grid > :nth-child(4){grid-column:2}
+.about-page .proof-card{width:auto;height:100%}
+.award-card{gap:28px;transition:box-shadow .4s var(--ease-out)}
+.award-card__badge{height:176px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;--x:50%;--y:50%;background:var(--color-alpha-white-a08)}
+.award-card__badge::before{content:"";position:absolute;inset:0;background:radial-gradient(200px circle at var(--x) var(--y),rgba(255,74,43,.28),transparent 70%);opacity:0;transition:opacity .4s}
+.award-card__badge img{position:relative;transition:transform .8s var(--ease-out)}
+.award-card__text{display:flex;flex-direction:column;gap:12px;position:relative}
+.award-card .text-link{margin-top:auto;align-self:flex-start;position:relative}
+.award-card:is(:hover,:focus-visible) .award-card__badge::before{opacity:1}
+.award-card:is(:hover,:focus-visible) .award-card__badge img{transform:scale(1.05)}
+.award-card:is(:hover,:focus-visible) .text-link{color:var(--color-ember-500)}
+.award-card:is(:hover,:focus-visible) .text-link__arrow{transform:translateX(4px)}
+.award-card:focus-visible{outline:2px solid var(--color-ember-500);outline-offset:4px}
+
+/* ---------- Who you work with: one shared goal and the four roles behind it ---------- */
+.team-work{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:clamp(190px,17.6vw,253px);gap:24px}
+.team-tile{grid-column:span 2;border-radius:var(--radius-card);overflow:hidden;position:relative;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.team-tile--wide{grid-column:span 3}
+.team-tile--main{grid-column:span 5;grid-row:span 2}
+.team-tile--light{background:var(--color-white);color:var(--color-ink-900)}
+.team-tile--dark{background:var(--color-ink-900);color:var(--color-white)}
+.team-tile--ray{background:linear-gradient(150deg,var(--color-ray-600) 0%,#a32a12 100%);color:var(--color-white)}
+.team-tile > div,.team-bezier{flex:1 1 0;min-height:0}
+/* shared goal */
+.team-goal__grid{position:absolute;inset:0;background:linear-gradient(var(--color-alpha-white-a08) 1px,transparent 1px) 0 -1px/100% 25%,linear-gradient(90deg,var(--color-alpha-white-a08) 1px,transparent 1px) -1px 0/20% 100%}
+.team-goal__chart{position:absolute;inset:0;width:100%;height:100%}
+.team-goal__lines path{vector-effect:non-scaling-stroke}
+.team-goal__point{position:absolute;left:62%;top:48%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--color-white);box-shadow:0 0 0 6px rgba(255,74,43,.55),0 0 0 18px rgba(255,74,43,.18)}
+.team-cursor{position:absolute;display:flex;align-items:flex-start;color:var(--cursor)}
+.team-cursor > span{margin:14px 0 0 -2px;padding:5px 12px;border-radius:var(--radius-pill);background:var(--cursor);color:var(--color-ink-900);font-weight:500;white-space:nowrap}
+.team-cursor--white{--cursor:var(--color-white)}
+.team-cursor--ray{--cursor:var(--color-ray-400)}
+.team-cursor--ember{--cursor:var(--color-ember-500)}
+.team-cursor--paper{--cursor:#FFD9BD}
+.team-cursor--sand{--cursor:var(--color-grey-300)}
+/* strategists: the path to a sale, with the step that matters */
+.team-path{display:flex;align-items:center}
+.team-path span{flex:none;width:clamp(28px,3vw,44px);aspect-ratio:1;border-radius:50%;background:var(--color-paper-100)}
+.team-path span.is-key{background:var(--color-ray-500);box-shadow:0 0 0 8px rgba(255,74,43,.16)}
+.team-path i{flex:1 1 0;height:2px;background:var(--color-paper-100)}
+/* designers: a curve being drawn */
+.team-bezier{width:100%}
+/* marketers: channels compared */
+.team-bars{display:flex;align-items:flex-end;gap:8px}
+.team-bars i{flex:1 1 0;height:var(--h);border-radius:8px;background:var(--color-alpha-white-a16)}
+.team-bars i.is-key{background:var(--color-ray-500)}
+/* engineers: lines of code */
+.team-code{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.team-code p{display:flex;gap:10px}
+.team-code p:nth-child(2),.team-code p:nth-child(3){padding-left:28px}
+.team-code i{width:var(--w);height:10px;border-radius:5px;background:var(--color-paper-100)}
+.team-code i.is-key{background:var(--color-ray-500)}
+
+/* ---------- Clients ---------- */
+.client-filter{display:flex;flex-wrap:wrap;gap:8px}
+.client-filter .chip{min-height:44px;padding:8px 20px;border:0;cursor:pointer;transition:background-color .5s,color .5s}
+.client-filter .chip:hover{background:var(--color-paper-50);color:var(--color-ray-700)}
+.client-filter .chip[aria-pressed="true"]{background:var(--color-ink-900);color:var(--color-white)}
+.client-filter .chip:focus-visible{outline:2px solid var(--color-ray-700);outline-offset:3px}
+.client-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.client-cell{height:104px;display:flex;align-items:center;justify-content:center;transition:opacity .5s var(--ease-out),transform .6s var(--ease-out)}
+.client-cell img{max-width:78%;height:auto;max-height:62px;opacity:.72;transition:opacity .35s}
+.client-cell:hover img{opacity:1}
+.client-grid.is-filtered .client-cell img{opacity:1}
+.client-grid.is-filtered .client-cell.is-off{opacity:.12;transform:scale(.94)}
+
+/* ---------- Testimonials ---------- */
+#testimonials .heading{position:relative;align-self:stretch}
+#testimonials .heading__link{position:absolute;right:0;bottom:0;padding-block:8px;margin-bottom:-4px}
+#testimonials .heading .t-body-xl{max-width:421px}
+.quote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.quote-card{margin:0;gap:32px}
+.quote-card > :not(.proof-card__stripe){position:relative}
+.quote-card__logo{height:40px;align-self:flex-start;object-fit:scale-down;object-position:left center}
+.quote-card__logo[src*="origami"]{width:126px}
+.quote-card blockquote{color:var(--color-white);line-height:150%}
+.quote-card figcaption{margin-top:auto;display:flex;flex-direction:column;gap:2px;color:var(--color-white)}
+
+/* ---------- Why choose us ---------- */
+.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+.benefits .stagger:nth-child(2){padding-top:48px}
+.benefits .stagger:nth-child(3){padding-top:96px}
+.benefits .stagger:nth-child(4){padding-top:144px}
+.benefit-card{min-height:340px;padding:24px;border-radius:var(--radius-card);background:var(--color-white);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.benefit-card__text{display:flex;flex-direction:column;gap:12px}
+
+/* ---------- Contact ---------- */
+#contact .contact-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.contact-intro{display:flex;flex-direction:column;gap:var(--head-gap);max-width:560px}
+.contact-points{display:flex;flex-direction:column;gap:12px;color:var(--color-white)}
+.contact-points li{display:flex;align-items:center;gap:12px}
+.contact-points li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--color-white)}
+.form-grid{align-self:stretch;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.form-grid__full{grid-column:1/-1}
+.field--select{margin-top:12px}
+.form-submit-row{align-self:stretch;display:flex;flex-direction:column;gap:16px;padding-top:24px}
+.form-grid .field__control{width:100%}
+/* the example shows once the label has moved up */
+.form-grid .field__control::placeholder{color:var(--color-grey-600);opacity:0;transition:opacity .3s}
+.form-grid .field__control:focus::placeholder{opacity:.75}
+.field--select select{appearance:none;cursor:pointer;line-height:24px;padding-right:28px}
+.field--select .field__label{top:0;font-size:13px;line-height:15px}
+.field--select select:has(option[value=""]:checked){color:var(--color-grey-600)}
+.field__chevron{position:absolute;right:2px;top:35px;pointer-events:none;color:var(--color-ink-900)}
+
+/* ---------- Offices in the footer ---------- */
+.footer-offices{display:flex;flex-direction:column;gap:13px;padding-top:72px}
+.footer-offices__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.nowrap{white-space:nowrap}
+.footer-offices address{max-width:240px;font-style:normal;color:var(--color-grey-400)}
+
+@media (max-width:1199px){
+  .company-facts .t-heading-stat{font-size:calc(.25rem + 3.7vw)}
+  .benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .benefits .stagger:nth-child(n){padding-top:0}
+  .benefits > li,.benefit-card{height:100%}
+  .benefit-card{min-height:260px}
+  #testimonials .heading__link{position:relative;margin:0}
+}
+@media (max-width:1023px){
+  .team-work{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:210px}
+  .team-tile{grid-column:span 1}
+  .team-tile--main{grid-column:1/-1}
+  .award-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .award-grid > :nth-child(4){grid-column:auto}
+  .award-grid > :nth-child(5){grid-column:1/-1}
+  .about-page .proof-card{padding:24px}
+  .quote-grid{grid-template-columns:minmax(0,1fr)}
+  .quote-card blockquote{max-width:640px}
+  #contact .contact-split{grid-template-columns:minmax(0,1fr);gap:48px}
+  #contact .form-card{width:100%}
+  .footer-offices__list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .company-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .company-facts .stat{padding:20px}
+  .company-facts .t-heading-stat{font-size:clamp(1.75rem,.4rem + 7.4vw,2.75rem)}
+  .company-facts .facts-wide .stat__halo{width:220px;height:220px;right:-40px;top:-110px}
+  .award-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .about-page .proof-card{padding:20px}
+  .award-card__badge{height:152px}
+  .team-work{grid-auto-rows:180px;gap:12px}
+  .team-tile{padding:20px}
+  .team-cursor--ray{left:22%!important}
+  .team-cursor--sand{left:50%!important;top:10%!important}
+  .team-tile--wide{grid-column:1/-1}
+  .team-tile--main{grid-column:1/-1;grid-row:span 2}
+  .client-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
+  .client-cell{height:72px}
+  .client-cell img{max-width:88%;max-height:40px}
+  .quote-grid{gap:16px}
+  .benefits{grid-template-columns:minmax(0,1fr);gap:12px}
+  .benefit-card{min-height:0;padding:20px;gap:32px}
+  .form-grid{grid-template-columns:minmax(0,1fr)}
+  .footer-offices{padding-top:48px}
+}
+@media (max-width:479px){.footer-offices__list{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.client-cell,.award-card__badge img{transition:none}}
