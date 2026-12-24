@@ -44,6 +44,23 @@
     play(steps[0].parentElement, () => gsap.to(steps, { scale: 1, duration: 1, delay: .7, stagger: .08, ease: 'expo.out' }));
   }
 
+  /* About us: the statement lights up word by word as it scrolls through the window. */
+  const statement = document.querySelector('[data-words]');
+  if (statement) {
+    statement.innerHTML = statement.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+    const words = [...statement.querySelectorAll('.w')];
+    let busy = false;
+    const paint = () => {
+      busy = false;
+      const r = statement.getBoundingClientRect(), vh = innerHeight;
+      const p = still ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+      const lit = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('is-on', i < lit));
+    };
+    addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  }
+
   /* How we work: the ray runs through the principles with the scroll and lights each one it reaches.
      Plain scroll position, so it also works inside the sticky stack. */
   const principles = document.querySelector('[data-principles]');
@@ -67,11 +84,6 @@
     addEventListener('scroll', request, { passive: true });
     addEventListener('resize', request);
     update();
-    principles.addEventListener('pointermove', e => {
-      const r = principles.getBoundingClientRect();
-      principles.style.setProperty('--mx', e.clientX - r.left + 'px');
-      principles.style.setProperty('--my', e.clientY - r.top + 'px');
-    }, { passive: true });
   }
 
   /* Brands we work with: every couple of seconds one random logo fades out and a logo
@@ -86,7 +98,7 @@
       if (!cells.length || !spare.length) return;
       const cell = cells[Math.floor(Math.random() * cells.length)];
       const old = cell.querySelector('img');
-      const next = spare.splice(Math.floor(Math.random() * spare.length), 1)[0];
+      const next = spare.shift(); // queue, so every logo gets its turn
       last = cell;
       old.classList.add('is-out');
       setTimeout(() => {
