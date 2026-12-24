@@ -7,11 +7,12 @@ Static site: plain HTML, CSS and JS. No build step. Read this before changing an
 - `work/<case>/index.html`: six case study pages, all with the same layout
 - `css/styles.css`: design tokens, text styles, buttons, cards, header, footer
 - `css/responsive.css`: shared responsive layer (margins, type scale, section spacing, header, mobile menu, footer). Works on pages with `<body class="fluid">`
-- `css/home.css`: homepage layout only
+- `about/index.html`: About page, with `css/about.css` and `js/about.js` for what is new on it
+- `css/home.css`: homepage layout. Also loaded by pages that reuse its blocks, such as About
 - `css/case.css`: case study pages only
 - `js/site-menu.js`: mobile and tablet menu for `fluid` pages
 - `css/rays.css`, `js/rays.js`: Rayform, the looping light on homepage backgrounds. The logo is a sun, light runs along its rays
-- `js/main.js`: homepage only. `site-chrome.js`: inner pages only. `site-motion.js`: all pages
+- `js/main.js`: homepage and About. `site-chrome.js`: inner pages only. `site-motion.js`: all pages
 - `assets/`: fonts, logos, photos, video
 
 ## Git
