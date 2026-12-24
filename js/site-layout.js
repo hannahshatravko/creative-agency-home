@@ -12,12 +12,6 @@
   ];
 
   const email = 'contact@andersenlab.com';
-  const offices = [
-    { city: "Munich", address: "3 Rosa-Bavarese St., Munich, 80639, Germany", phone: "+49 22 198 253 169" },
-    { city: "Krakow", address: "18 B3 Pokoju Ave., Kraków, <span class=\"nowrap\">31-564</span>, Poland", phone: "+48 22 390 64 08" },
-    { city: "Warsaw", address: "1 Rondo Daszyńskiego, 23rd&nbsp;floor, Warsaw, <span class=\"nowrap\">00-843</span>, Poland", phone: "+48 22 390 64 08" },
-    { city: "London", address: "1 St Katharine's Way, 6th&nbsp;floor, London E1W 1YL, UK", phone: "+44 207 048 6755" },
-  ];
 
   function link(label, href, classes) {
     const current = href === '#top' ? ' aria-current="page"' : '';
@@ -79,17 +73,6 @@
           </div>
         </div>
       </nav>
-    </div>
-    <div class="footer-offices">
-      <h2 class="t-body-s">Our offices</h2>
-      <ul class="footer-offices__list">
-        ${offices.map(({ city, address, phone }) => `
-          <li class="footer-col">
-            <h3 class="t-body-m">${city}</h3>
-            <address class="t-body-m">${address}</address>
-            ${footerLink(phone, 'tel:' + phone.replace(/\s/g, ''))}
-          </li>`).join('')}
-      </ul>
     </div>
     <div class="wordmark-row">
       <p class="t-display-wordmark" data-reveal="chars">Andersen Creative Agency</p>

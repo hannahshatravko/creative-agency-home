@@ -1,4 +1,4 @@
-/* About page: hero beams, the team block and the client filter. Everything else runs from main.js. */
+/* About page: hero beams, the team block, the principles ray and the client logo swap. Everything else runs from main.js. */
 (() => {
   const still = /[?&]static/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -44,32 +44,62 @@
     play(steps[0].parentElement, () => gsap.to(steps, { scale: 1, duration: 1, delay: .7, stagger: .08, ease: 'expo.out' }));
   }
 
-  /* Award cards: spotlight follows the pointer, as on the homepage badges */
-  document.querySelectorAll('.award-card').forEach(card => {
-    const badge = card.querySelector('.award-card__badge');
-    card.addEventListener('pointermove', e => {
-      const r = badge.getBoundingClientRect();
-      badge.style.setProperty('--x', e.clientX - r.left + 'px');
-      badge.style.setProperty('--y', e.clientY - r.top + 'px');
+  /* How we work: the ray runs through the principles with the scroll and lights each one it reaches.
+     Plain scroll position, so it also works inside the sticky stack. */
+  const principles = document.querySelector('[data-principles]');
+  if (principles) {
+    const items = [...principles.querySelectorAll('.principle')];
+    const vertical = matchMedia('(max-width: 1023px)');
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = principles.getBoundingClientRect(), vh = innerHeight;
+      // starts when the block enters the lower part of the window, ends before it reaches the top third
+      const span = vertical.matches ? r.height + vh * .2 : vh * .55;
+      const p = still ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / span));
+      principles.style.setProperty('--p', p.toFixed(4));
+      items.forEach((item, i) => {
+        const at = vertical.matches ? (item.offsetTop + 8) / principles.offsetHeight : i / items.length + .02;
+        item.classList.toggle('is-on', p >= at);
+      });
+    };
+    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', request, { passive: true });
+    addEventListener('resize', request);
+    update();
+    principles.addEventListener('pointermove', e => {
+      const r = principles.getBoundingClientRect();
+      principles.style.setProperty('--mx', e.clientX - r.left + 'px');
+      principles.style.setProperty('--my', e.clientY - r.top + 'px');
     }, { passive: true });
-  });
+  }
 
-  /* Clients: logos keep their place, the ones outside the chosen group fade back */
-  const grid = document.querySelector('.client-grid');
-  const status = document.querySelector('[data-filter-status]');
-  const buttons = [...document.querySelectorAll('[data-filter]')];
-  const cells = [...document.querySelectorAll('.client-cell')];
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const group = button.dataset.filter;
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    grid.classList.toggle('is-filtered', group !== 'all');
-    let shown = 0;
-    cells.forEach(cell => {
-      const on = group === 'all' || cell.dataset.size === group;
-      cell.classList.toggle('is-off', !on);
-      cell.toggleAttribute('aria-hidden', false);
-      if (on) shown++; else cell.setAttribute('aria-hidden', 'true');
-    });
-    status.textContent = `${button.textContent}: ${shown} shown`;
-  }));
+  /* Brands we work with: every couple of seconds one random logo fades out and a logo
+     that is not on screen takes its place. Stops off screen, in a hidden tab and with reduced motion. */
+  const grid = document.querySelector('[data-client-grid]');
+  const pool = document.querySelector('[data-client-pool]');
+  if (grid && pool && !still) {
+    const spare = [...pool.content.querySelectorAll('img')];
+    let timer = null, last = null, visible = false;
+    const swap = () => {
+      const cells = [...grid.children].filter(c => c.offsetParent && c !== last);
+      if (!cells.length || !spare.length) return;
+      const cell = cells[Math.floor(Math.random() * cells.length)];
+      const old = cell.querySelector('img');
+      const next = spare.splice(Math.floor(Math.random() * spare.length), 1)[0];
+      last = cell;
+      old.classList.add('is-out');
+      setTimeout(() => {
+        next.classList.add('is-out');
+        next.loading = 'eager';
+        cell.replaceChild(next, old);
+        spare.push(old);
+        old.classList.remove('is-out');
+        requestAnimationFrame(() => requestAnimationFrame(() => next.classList.remove('is-out')));
+      }, 600);
+    };
+    const run = () => { clearInterval(timer); timer = visible && !document.hidden ? setInterval(swap, 2200) : null; };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(grid);
+    document.addEventListener('visibilitychange', run);
+  }
 })();

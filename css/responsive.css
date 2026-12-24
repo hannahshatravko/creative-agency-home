@@ -147,7 +147,7 @@ html.strip-hidden .fluid{--header-top:24px}
 /* ---------- Footer ---------- */
 .fluid .site-footer{display:flex;flex-direction:column;padding:clamp(64px,calc(52px + 3.05vw),96px) var(--edge) 49px;position:relative;
   background:var(--color-ink-900);color:var(--color-white);overflow:hidden;border-radius:var(--section-radius) var(--section-radius) 0 0}
-.fluid .footer-col > p,.fluid .footer-offices > h2{color:var(--color-grey-400)}
+.fluid .footer-col > p{color:var(--color-grey-400)}
 .fluid .footer-col > p{padding-bottom:3px}
 .fluid .site-footer > :not(img){position:relative}
 .fluid .footer-dawn{position:absolute;left:50%;bottom:-890px;width:2860px;height:1780px;transform:translateX(-50%)}
@@ -155,16 +155,11 @@ html.strip-hidden .fluid{--header-top:24px}
 .fluid .footer-about{max-width:340px;display:flex;flex-direction:column;gap:18px}
 .fluid .footer-nav{display:flex;gap:64px 116px}
 .fluid .footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.fluid .footer-offices{display:flex;flex-direction:column;gap:13px;padding-top:72px}
-.fluid .footer-offices__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
-.fluid .footer-offices .nowrap{white-space:nowrap}
-.fluid .footer-offices address{max-width:240px;font-style:normal;color:var(--color-grey-400)}
 .fluid .wordmark-row{display:flex;justify-content:center;padding:clamp(88px,12.8vw,184px) 0 clamp(64px,8.75vw,126px)}
 .fluid .t-display-wordmark{font-size:min(8.6vw,124px);white-space:nowrap}
 .fluid .site-footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 @media (max-width:1023px){
   .fluid .footer-nav{gap:32px}
-  .fluid .footer-offices__list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fluid .footer-dawn{bottom:-1060px}
 }
 
@@ -172,7 +167,6 @@ html.strip-hidden .fluid{--header-top:24px}
   .fluid .site-footer{padding-bottom:32px}
   .fluid .site-footer .top{flex-direction:column}
   .fluid .footer-nav{flex-wrap:wrap;gap:32px 48px}
-  .fluid .footer-offices{padding-top:48px}
   .fluid .wordmark-row{padding-block:56px 68px}
   /* finger-sized links */
   .fluid .footer-col{gap:0}
@@ -181,7 +175,6 @@ html.strip-hidden .fluid{--header-top:24px}
   .fluid .socials{gap:12px;margin:6px 0 0 -6px}
   .fluid .site-footer .social{padding:6px;width:44px;height:44px}
 }
-@media (max-width:479px){.fluid .footer-offices__list{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Touch screens: show what otherwise appears only on hover ---------- */
 @media (hover:none){
