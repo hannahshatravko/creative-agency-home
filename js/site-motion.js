@@ -1,12 +1,5 @@
 /* Homepage and case studies share their type, image and scroll motion. */
 window.AgencyMotion = (() => {
-  // A downloaded copy has no web server to resolve folder links to index.html.
-  if (location.protocol === 'file:') {
-    for (const link of document.links) {
-      if (link.protocol === 'file:' && link.pathname.endsWith('/')) link.pathname += 'index.html';
-    }
-  }
-
   // Use each page's existing frame loop, including the easing at the end of a Lenis scroll.
   function trackHeader(header) {
     if (new URLSearchParams(location.search).has('static')) return () => {};
@@ -23,6 +16,8 @@ window.AgencyMotion = (() => {
 
     return () => {
       const y = position();
+      // Scrolling behind the mobile menu should not hide its toggle on arrival.
+      if (root.classList.contains('menu-open')) { anchor = y; return; }
       // Measure from the last turning point so trackpad jitter doesn't toggle the header.
       if (root.classList.contains('nav-hidden')) {
         anchor = Math.max(anchor, y);
@@ -38,9 +33,11 @@ window.AgencyMotion = (() => {
     };
   }
 
+  let activeLenis;
   function startSmoothScroll() {
     if (!window.Lenis) return null;
     const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    activeLenis = lenis;
     const tick = seconds => lenis.raf(seconds * 1000);
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(tick);
@@ -49,13 +46,23 @@ window.AgencyMotion = (() => {
       lenis,
       destroy() {
         gsap.ticker.remove(tick);
+        activeLenis = null;
         lenis.destroy();
       }
     };
   }
 
-  function prepareText(scope) {
+  function scrollToAnchor(link, y) {
+    if (activeLenis) {
+      activeLenis.scrollTo(y, { duration: link.hash === '#top' ? 1.6 : 1.2 });
+    } else {
+      window.scrollTo(0, y);
+    }
+  }
+
+  function prepareText(scope, { reflow = false } = {}) {
     scope.querySelectorAll('[data-reveal="lines"]').forEach(el => {
+      if (reflow) el.innerHTML = el.innerHTML.replace(/(\.)?\s*<br\s*\/?>\s*/gi, (br, end) => end ? '.<br>' : ' ');
       el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(h => `<span class="line"><span class="line__inner">${h}</span></span>`).join('');
     });
     scope.querySelectorAll('[data-reveal="chars"]').forEach(el => {
@@ -110,5 +117,5 @@ window.AgencyMotion = (() => {
     };
   }
 
-  return { trackHeader, startSmoothScroll, prepareText, setInitial, observe, dropWillChange };
+  return { trackHeader, startSmoothScroll, scrollToAnchor, prepareText, setInitial, observe, dropWillChange };
 })();

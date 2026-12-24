@@ -10,8 +10,9 @@ Static site: plain HTML, CSS and JS. No build step. Read this before changing an
 - `about/index.html`: About page, with `css/about.css` and `js/about.js` for what is new on it
 - `css/home.css`: homepage layout. Also loaded by pages that reuse its blocks, such as About
 - `css/case.css`: case study pages only
-- `js/site-menu.js`: mobile and tablet menu for `fluid` pages
-- `js/main.js`: homepage and About. `site-chrome.js`: inner pages only. `site-motion.js`: all pages
+- `js/site-layout.js` supplies the Andersen strip, header, Back to top, footer, office details and navigation links on every page
+- `js/site-menu.js` handles the menu, `js/site-chrome.js` manages header and Back to top behaviour, and `js/site-motion.js` provides shared scrolling and reveals
+- `js/main.js` handles the homepage and About stack. `js/case-motion.js` handles case chapters and films
 - `assets/`: fonts, logos, photos, video
 
 ## Git
@@ -34,9 +35,9 @@ Static site: plain HTML, CSS and JS. No build step. Read this before changing an
 
 ## New pages
 - Load `css/fonts.css`, `css/styles.css` and `css/responsive.css`, and set `<body class="fluid">`. Don't write a separate style set inside the page
-- Copy the header and footer from the homepage, and add `js/site-menu.js`. Fix the relative paths
-- `js/site-chrome.js` still scales the header and footer on case pages. Don't use it on `fluid` pages until that is removed
-- The header and footer are copied into every page, so a change to them must be made in all pages
+- Give the single main element `id="top"`. Use `class="page"` for the homepage-style section stack or `class="fluid case-page"` on the body and a plain main for a case
+- Load the same deferred scripts in the same order as the closest existing page, using relative paths. Load `js/site-layout.js` first, before the motion and menu scripts
+- Edit shared markup and contact details once in `js/site-layout.js`. Keep page-specific content in the HTML. Check Back to top, mobile menu, What we do, Work and About on all page types
 
 ## Before pushing
 - Open the changed pages in a browser at 1920, 1440, 1024, 768 and 390px wide

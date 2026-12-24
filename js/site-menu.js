@@ -6,6 +6,7 @@
   const nav = header && header.querySelector('.site-header__menu');
   const right = header && header.querySelector('.site-header__right');
   if (!nav || !right) return;
+  root.classList.add('js');
   nav.id = nav.id || 'site-menu';
   nav.setAttribute('data-lenis-prevent', '');
 
@@ -27,6 +28,15 @@
     copy.removeAttribute('tabindex');
     nav.append(copy);
   }
+
+  /* ---------- Mega menu: keep aria-expanded in step with hover / focus ---------- */
+  document.querySelectorAll('.nav-dropdown').forEach(dd => {
+    const trigger = dd.querySelector('.nav-item');
+    const set = v => trigger.setAttribute('aria-expanded', String(v));
+    dd.addEventListener('mouseenter', () => set(true)); dd.addEventListener('mouseleave', () => set(false));
+    dd.addEventListener('focusin', () => set(true)); dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) set(false); });
+    dd.addEventListener('keydown', e => { if (e.key === 'Escape') { trigger.focus(); dd.querySelector('.mega-menu').style.visibility = 'hidden'; setTimeout(() => dd.querySelector('.mega-menu').style.visibility = '', 400); } });
+  });
 
   // phones: services are folded away until asked for (shown by CSS only where space is short)
   const group = nav.querySelector('.nav-dropdown');
@@ -60,12 +70,15 @@
   set(false);
 
   button.addEventListener('click', () => set(!root.classList.contains('menu-open')));
-  // runs before the page's own anchor scrolling
-  nav.addEventListener('click', e => {
-    const a = e.target.closest('a');
-    if (a && a.getAttribute('href') !== '#') set(false);
+  // Unlock the page before the document handles the link and starts scrolling.
+  header.addEventListener('click', e => {
+    if (!root.classList.contains('menu-open')) return;
+    const href = e.target.closest('a[href]')?.getAttribute('href');
+    if (href && href !== '#') set(false);
   });
-  header.querySelector('.site-header__logo').addEventListener('click', () => set(false));
+  addEventListener('hashchange', () => {
+    if (root.classList.contains('menu-open')) set(false);
+  });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); button.focus(); }
   });
