@@ -20,7 +20,7 @@
 }
 
 /* rem in every step, so text still grows when a visitor raises the browser font size */
-.fluid .t-display-h1{font-size:clamp(2.5rem,1.2rem + 5.333vw,6rem)}
+:where(.fluid) .t-display-h1{font-size:clamp(2.5rem,1.2rem + 5.333vw,6rem)}
 .fluid .t-heading-h2{font-size:clamp(2.25rem,1.6rem + 2.667vw,4rem)}
 .fluid .t-heading-stat{font-size:clamp(2.75rem,2.286rem + 1.905vw,4rem)}
 .fluid .t-heading-h3{font-size:clamp(2rem,1.443rem + 2.286vw,3.5rem)}
@@ -41,6 +41,11 @@
 .fluid .site-header{top:var(--header-top);width:min(var(--content-width),calc(100% - 2 * var(--page-pad)))}
 html.strip-hidden .fluid{--header-top:24px}
 .fluid .mega-menu{width:min(1344px,calc(100vw - 32px))}
+@media (min-width:1024px){
+  .site-header .nav-item[aria-current="page"]{background:var(--color-alpha-white-a12)}
+  .site-header[data-header-theme="light"] .nav-item[aria-current="page"]{background:var(--color-paper-100)}
+}
+@media (max-width:1023px){html .fluid .site-header .nav-item[aria-current="page"]{color:var(--color-ember-500)}}
 .menu-toggle{display:none}
 
 @media (max-width:1023px){
@@ -55,17 +60,20 @@ html.strip-hidden .fluid{--header-top:24px}
 
   /* the header spans the window, so the menu inside it can cover the whole screen */
   .fluid .site-header{left:0;width:100%;padding-inline:var(--page-pad);transform:none;gap:12px}
+  html.strip-hidden .fluid .site-header{top:var(--header-top)}
+  /* End the blur before the heading of the section reached from the menu. */
+  .fluid .progressive-blur{height:var(--section-y)}
   html.nav-hidden .fluid .site-header{transform:translateY(calc(-100% - 32px))}
   .fluid .site-header__right{width:auto;align-items:center;gap:12px}
 
   html.js .fluid .site-header__menu{position:absolute;z-index:-1;left:0;top:calc(var(--header-top) * -1);width:100%;height:100vh;height:100dvh;
     border-top:calc(var(--header-top) + 64px) solid var(--color-ink-900);padding:16px var(--page-pad) 40px;display:flex;flex-direction:column;align-items:stretch;gap:0;
     overflow-y:auto;overscroll-behavior:contain;background:var(--color-ink-900);color:var(--color-white);
-    opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s .3s}
-  html.js.menu-open .fluid .site-header__menu{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out),visibility 0s}
+    opacity:0;visibility:hidden}
+  html.js.menu-open .fluid .site-header__menu{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
   html.menu-open body{overflow:hidden}
   html.menu-open .fluid .site-header{color:var(--color-white)}
-  html.menu-open .andersen-strip{visibility:hidden}
+  html.menu-open :is(.andersen-strip,.to-top){visibility:hidden}
 
   .fluid .nav-item,.fluid .site-header[data-header-theme="light"] .nav-item{min-height:56px;padding:0;border-radius:4px;background:none;color:var(--color-white);font-weight:300;font-size:2rem;letter-spacing:-.01em}
   .fluid .nav-item .chars{--lh:1.3em}
@@ -93,6 +101,9 @@ html.strip-hidden .fluid{--header-top:24px}
   .fluid .andersen-strip__text{text-align:center;white-space:normal;text-wrap:balance}
   .fluid .site-header__cta{display:none}
   .fluid .mega-menu,.fluid .nav-dropdown:is(:hover,:focus-within) .mega-menu{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media (max-width:360px){
+  .fluid{--strip-height:64px;--header-top:68px}
 }
 
 /* Phones: the whole menu fits one screen. Services open under "What we do" with their own button,
@@ -128,24 +139,32 @@ html.strip-hidden .fluid{--header-top:24px}
 .to-top[data-theme="light"]{background:var(--color-ink-900);color:var(--color-white)}
 .to-top:hover,.to-top[data-theme="light"]:hover{background:var(--color-ray-500);color:var(--color-white)}
 .to-top:hover .to-top__arrow{animation:to-top-through .5s var(--ease-out)}
+@media print{.to-top,.site-header,.andersen-strip,.progressive-blur{display:none}}
 .to-top:focus-visible{outline:2px solid var(--color-ember-500);outline-offset:3px}
 @keyframes to-top-through{0%{transform:none}45%{transform:translateY(-32px)}46%{transform:translateY(32px)}100%{transform:none}}
 @media (max-width:767px){.to-top{width:48px;height:48px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.to-top.is-visible.is-raised{transform:translateY(-46px)}}
 
 /* ---------- Footer ---------- */
-.fluid .site-footer{display:flex;flex-direction:column;padding:clamp(64px,calc(52px + 3.05vw),96px) var(--edge) 49px;position:relative}
+.fluid .site-footer{display:flex;flex-direction:column;padding:clamp(64px,calc(52px + 3.05vw),96px) var(--edge) 49px;position:relative;
+  background:var(--color-ink-900);color:var(--color-white);overflow:hidden;border-radius:var(--section-radius) var(--section-radius) 0 0}
+.fluid .footer-col > p,.fluid .footer-offices > h2{color:var(--color-grey-400)}
+.fluid .footer-col > p{padding-bottom:3px}
 .fluid .site-footer > :not(img){position:relative}
 .fluid .footer-dawn{position:absolute;left:50%;bottom:-890px;width:2860px;height:1780px;transform:translateX(-50%)}
 .fluid .site-footer .top{display:flex;justify-content:space-between;align-items:flex-start;gap:48px 24px}
 .fluid .footer-about{max-width:340px;display:flex;flex-direction:column;gap:18px}
 .fluid .footer-nav{display:flex;gap:64px 116px}
 .fluid .footer-col{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.fluid .footer-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:24px;padding-top:96px}
+.fluid .footer-offices{display:flex;flex-direction:column;gap:13px;padding-top:72px}
+.fluid .footer-offices__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.fluid .footer-offices .nowrap{white-space:nowrap}
+.fluid .footer-offices address{max-width:240px;font-style:normal;color:var(--color-grey-400)}
 .fluid .wordmark-row{display:flex;justify-content:center;padding:clamp(88px,12.8vw,184px) 0 clamp(64px,8.75vw,126px)}
 .fluid .t-display-wordmark{font-size:min(8.6vw,124px);white-space:nowrap}
 .fluid .site-footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 @media (max-width:1023px){
   .fluid .footer-nav{gap:32px}
+  .fluid .footer-offices__list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fluid .footer-dawn{bottom:-1060px}
 }
 
@@ -153,16 +172,16 @@ html.strip-hidden .fluid{--header-top:24px}
   .fluid .site-footer{padding-bottom:32px}
   .fluid .site-footer .top{flex-direction:column}
   .fluid .footer-nav{flex-wrap:wrap;gap:32px 48px}
-  /* compact footer: the list of services stays on tablet and desktop */
-  .fluid .footer-services{display:none}
+  .fluid .footer-offices{padding-top:48px}
   .fluid .wordmark-row{padding-block:56px 68px}
   /* finger-sized links */
   .fluid .footer-col{gap:0}
-  .fluid .footer-col > :is(.footer-link,.footer-service){padding-block:8px}
+  .fluid .footer-col > .footer-link{padding-block:8px}
   .fluid .site-footer .bottom .footer-link{padding-block:8px;margin-block:-8px}
   .fluid .socials{gap:12px;margin:6px 0 0 -6px}
   .fluid .site-footer .social{padding:6px;width:44px;height:44px}
 }
+@media (max-width:479px){.fluid .footer-offices__list{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Touch screens: show what otherwise appears only on hover ---------- */
 @media (hover:none){

@@ -1,14 +1,11 @@
-/* Andersen Creative Agency homepage: behaviour and motion.
+/* Andersen Creative Agency homepage and About: behaviour and motion.
    GSAP + ScrollTrigger + Lenis, following the motion spec built from sparkpark.digital and hugeinc.com. */
 (() => {
-  const root = document.documentElement;
   const isStatic = /[?&]static/.test(location.search);              // ?static: no motion, no stacking (pixel checks)
   const still = isStatic || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
   const motion = !still && hasGsap;
   const page = document.querySelector('.page');
-  const header = document.querySelector('.site-header');
-  const blur = document.querySelector('.progressive-blur');
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
   /* ---------- Sections and their natural positions ----------
@@ -28,7 +25,7 @@
     return natTop[i] + (el.getBoundingClientRect().top - sec.getBoundingClientRect().top);
   }
 
-  /* ---------- 1. Blocks slide over each other (Huge "Our work" stack) ----------
+  /* ---------- Blocks slide over each other (Huge "Our work" stack) ----------
      Every section is sticky. It scrolls normally until its last content reaches the middle of the
      window (STICK_AT), then stops; the next block rolls over it and the covered one dims (scrub .5). */
   const STICK_AT = .5;
@@ -58,82 +55,21 @@
     });
   }
 
-  /* ---------- 2. Smooth scroll (Lenis, Sparkpark settings) ---------- */
-  let lenis = null;
-  if (motion && window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
-  // anchor links go to the natural position, because sticky sections move
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = a.getAttribute('href').slice(1);
-    if (!id) { e.preventDefault(); return; }                         // placeholder links
-    const t = id === 'top' ? null : document.getElementById(id);
-    if (id !== 'top' && !t) return;
-    e.preventDefault();
-    const y = t ? docTop(t) : 0;
-    if (lenis) lenis.scrollTo(y, { duration: id === 'top' ? 1.6 : 1.2 });
-    else scrollTo(0, y);
-  });
-
-  /* ---------- 3. Header: scroll direction, progressive blur,
-     colours follow the section under its bottom edge (0.5s), CTA after the hero ---------- */
   const hero = stack[0];
-  const zones = [...document.querySelectorAll('[data-theme],[data-theme-zone]')].filter(el => el !== header);
-  const cta = header.querySelector('.site-header__cta');
-  const heroCta = hero.querySelector('.buttons .btn');
-  const updateVisibility = AgencyMotion.trackHeader(header);
-  const toTop = document.querySelector('.to-top');
-  // keyboard: the button hides at the top, so focus moves on to the logo
-  if (toTop) toTop.addEventListener('click', e => { if (e.detail === 0) header.querySelector('.site-header__logo').focus({ preventScroll: true }); });
-  function themeAt(y) {
-    for (let i = zones.length - 1; i >= 0; i--) {                     // later in DOM = on top
-      const r = zones[i].getBoundingClientRect();
-      if (r.top <= y && r.bottom >= y) return zones[i].dataset.themeZone || zones[i].dataset.theme;
-    }
-    return 'dark';
-  }
-  function updateHeader() {
-    updateVisibility();
-    const probe = header.offsetTop + header.offsetHeight;                                          // bottom edge of the header
-    // the header CTA appears once the hero CTA is out of sight: under the header or covered by the next block
-    const b = heroCta.getBoundingClientRect();
-    const pastHero = b.bottom < probe || stack[1].getBoundingClientRect().top < b.bottom;
-    header.classList.toggle('has-cta', pastHero);
-    cta.tabIndex = pastHero ? 0 : -1;
-    if (blur) blur.classList.toggle('is-hidden', scrollY < 8);
-    // Andersen strip slides up as soon as the next block starts to show at the bottom of the window
-    root.classList.toggle('strip-hidden', scrollY > 8 && stack[1].getBoundingClientRect().top < innerHeight);
-    const theme = themeAt(probe);
-    if (header.dataset.headerTheme !== theme) header.dataset.headerTheme = theme;
-    // back to top: appears with the header CTA, takes its colour from the block behind it, clears the last footer row
-    if (toTop) {
-      toTop.classList.toggle('is-visible', pastHero);
-      toTop.classList.toggle('is-raised', scrollY + innerHeight > root.scrollHeight - 90);
-      const at = toTop.getBoundingClientRect();
-      toTop.dataset.theme = themeAt(at.top + at.height / 2);
-    }
-  }
+  const lenis = motion ? AgencyMotion.startSmoothScroll()?.lenis : null;
 
-  /* ---------- 4. Letter roll on menu and footer links (Huge) ---------- */
-  document.querySelectorAll('[data-roll]').forEach(el => {
-    const a = el.closest('a'), txt = el.textContent;
-    a.setAttribute('aria-label', a.textContent.trim());
-    el.classList.add('chars');
-    el.innerHTML = [...txt].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
+  // Anchor links go to the natural position, because sticky sections move.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target || !page.contains(target) || !target.closest('section,footer')) return;
+    event.preventDefault();
+    AgencyMotion.scrollToAnchor(link, docTop(target));
   });
 
-  /* ---------- 5. Button hover (Huge): a circle grows from the centre ---------- */
-  document.querySelectorAll('.btn').forEach(b => {
-    if (b.classList.contains('btn--text')) return;
-    b.insertAdjacentHTML('afterbegin', '<span class="btn__circle-wrap" aria-hidden="true"><span class="btn__circle"></span></span>');
-  });
-
-  /* ---------- 6. Showreel grows to full size (Sparkpark): scrub, scale 4/6 to 1 from the centre ---------- */
+  /* ---------- Showreel grows to full size (Sparkpark): scrub, scale 4/6 to 1 from the centre ---------- */
   function setupReel() {
     const reel = document.querySelector('[data-showreel]');
     if (!reel || !motion) return;
@@ -148,43 +84,14 @@
     });
   }
 
-  /* ---------- 7. Reveals (Sparkpark) ---------- */
+  /* ---------- Reveals (Sparkpark) ---------- */
   // on phones only the breaks between sentences stay, so headings wrap to the screen
-  const phone = matchMedia('(max-width: 767px)').matches;
-  document.querySelectorAll('[data-reveal="lines"]').forEach(el => {
-    if (phone) el.innerHTML = el.innerHTML.replace(/(\.)?\s*<br\s*\/?>\s*/gi, (br, end) => end ? '.<br>' : ' ');
-    el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(h => `<span class="line"><span class="line__inner">${h}</span></span>`).join('');
-  });
-  document.querySelectorAll('[data-reveal="chars"]').forEach(el => {
-    const txt = el.textContent; el.setAttribute('aria-label', txt);
-    el.innerHTML = `<span class="char-mask" aria-hidden="true">${[...txt].map(c => `<span>${c}</span>`).join('')}</span>`;
-  });
-
-  // revealed lines no longer need their own GPU layer
-  function dropWillChange() { this.targets().forEach(t => { t.style.willChange = 'auto'; }); }
-  const reveal = {
-    lines: els => gsap.to(els.flatMap(el => [...el.querySelectorAll('.line__inner')]),
-      { yPercent: 0, duration: 1.15, stagger: .075, ease: 'expo.out', onComplete: dropWillChange }),
-    chars: els => gsap.to(els.flatMap(el => [...el.querySelectorAll('.char-mask > span')]),
-      { yPercent: 0, duration: .95, stagger: .016, ease: 'expo.out' }),
-    clip: els => gsap.to(els, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut', stagger: .08 }),
-    fade: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .08 }),
-    draw: els => gsap.to(els, { scaleX: 1, duration: 1.6, ease: 'expo.inOut' })
-  };
-  const START = { lines: '-10%', chars: '-10%', clip: '-10%', fade: '-6%', draw: '-10%' };   // top 90%, small ones top 94%
+  AgencyMotion.prepareText(document, { reflow: matchMedia('(max-width: 767px)').matches });
 
   function setupReveals() {
     if (!motion) return;
     const all = [...document.querySelectorAll('[data-reveal]')];
-    const heroEls = [...hero.querySelectorAll('[data-reveal]')];
-    all.forEach(el => {
-      const k = el.dataset.reveal;
-      if (k === 'lines') gsap.set(el.querySelectorAll('.line__inner'), { yPercent: 115 });
-      if (k === 'chars') gsap.set(el.querySelectorAll('.char-mask > span'), { yPercent: 120 });
-      if (k === 'clip') gsap.set(el, { clipPath: 'inset(100% 0% 0% 0%)' });
-      if (k === 'fade') gsap.set(el, { opacity: 0, y: 22 });
-      if (k === 'draw') gsap.set(el, { scaleX: 0, transformOrigin: '0% 50%' });
-    });
+    AgencyMotion.setInitial(all);
     // hero on load: H1 lines, intro after 0.4s, buttons after 0.6s
     const h1 = hero.querySelector('h1'), sub = hero.querySelector('.sub'), row = hero.querySelector('.buttons');
     const btns = row.querySelectorAll('.btn');
@@ -200,22 +107,11 @@
     gsap.timeline({ delay: .15 })
       .to(sweep, { a: 175, duration: 2.6, ease: 'power2.inOut', onUpdate: setMask,                 // together with the text
         onComplete: () => { if (ray) ray.style.webkitMaskImage = ray.style.maskImage = 'none'; } }, 0)
-      .to(h1.querySelectorAll('.line__inner'), { yPercent: 0, duration: 1.2, stagger: .085, ease: 'expo.out', onComplete: dropWillChange }, .1)
+      .to(h1.querySelectorAll('.line__inner'), { yPercent: 0, duration: 1.2, stagger: .085, ease: 'expo.out', onComplete: AgencyMotion.dropWillChange }, .1)
       .to(sub, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, .4)
       .to(btns, { opacity: 1, y: 0, duration: .8, stagger: .04, ease: 'expo.out' }, .6);
     // everything else once
-    const groups = {};
-    all.filter(el => !heroEls.includes(el)).forEach(el => (groups[el.dataset.reveal] = groups[el.dataset.reveal] || []).push(el));
-    Object.entries(groups).forEach(([k, els]) => {
-      const io = new IntersectionObserver(entries => {
-        const inView = entries.filter(e => e.isIntersecting).map(e => e.target);
-        if (!inView.length) return;
-        inView.forEach(el => io.unobserve(el));
-        inView.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.top - rb.top || ra.left - rb.left; });
-        reveal[k](inView);
-      }, { rootMargin: `0px 0px ${START[k]} 0px` });
-      els.forEach(el => io.observe(el));
-    });
+    AgencyMotion.observe(all.filter(el => !hero.contains(el)));
   }
 
   /* ---------- Soft glows without live blur ----------
@@ -240,7 +136,7 @@
   }
   softenGlows();
 
-  /* ---------- 8. Clients marquee (slows down and stops on hover, sleeps off screen) ---------- */
+  /* ---------- Clients marquee (slows down and stops on hover, sleeps off screen) ---------- */
   const track = document.querySelector('[data-marquee]');
   if (track) {
     [...track.children].forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; track.append(c); });
@@ -264,7 +160,7 @@
   /* Proof tiles: spotlight follows the pointer */
   document.querySelectorAll('.proof-tile').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--x', e.clientX - r.left + 'px'); t.style.setProperty('--y', e.clientY - r.top + 'px'); }, { passive: true }));
 
-  /* ---------- 9. Form: floating labels are CSS; validation and textarea growth here ---------- */
+  /* ---------- Form: floating labels are CSS; validation and textarea growth here ---------- */
   const form = document.querySelector('.form-card');
   if (form) {
     const helper = (box, text) => {
@@ -297,7 +193,7 @@
     form.addEventListener('change', e => { if (e.target.type === 'checkbox') check(e.target); });
   }
 
-  /* ---------- 10. Showreel: preload on desktop, tap to load on small screens,
+  /* ---------- Showreel: preload on desktop, tap to load on small screens,
      with Save-Data, or when reduced motion is preferred. ---------- */
   (() => {
     const reel = document.querySelector('[data-showreel]');
@@ -375,15 +271,6 @@
     video.addEventListener('webkitendfullscreen', () => setTimeout(sync, 180));
   })();
 
-  /* ---------- 11. Mega menu: keep aria-expanded in step with hover / focus ---------- */
-  document.querySelectorAll('.nav-dropdown').forEach(dd => {
-    const trigger = dd.querySelector('.nav-item');
-    const set = v => trigger.setAttribute('aria-expanded', String(v));
-    dd.addEventListener('mouseenter', () => set(true)); dd.addEventListener('mouseleave', () => set(false));
-    dd.addEventListener('focusin', () => set(true)); dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) set(false); });
-    dd.addEventListener('keydown', e => { if (e.key === 'Escape') { trigger.focus(); dd.querySelector('.mega-menu').style.visibility = 'hidden'; setTimeout(() => dd.querySelector('.mega-menu').style.visibility = '', 400); } });
-  });
-
   /* ---------- Warm up images below the fold ----------
      Case photos, portraits and badges are lazy, so they would load and decode right when they scroll in
      (a visible hitch). Once the page has loaded and the browser is idle, fetch and decode them one by one. */
@@ -395,15 +282,9 @@
   }, { once: true });
 
   /* ---------- Run ---------- */
-  function refresh() { measure(); layoutStack(); updateHeader(); if (hasGsap) ScrollTrigger.refresh(); }
+  function refresh() { measure(); layoutStack(); if (hasGsap) ScrollTrigger.refresh(); }
   measure(); layoutStack();
   setupDim(); setupReel(); setupReveals();
-  updateHeader();
-  // one header update per frame at most (scroll and Lenis both fire on every frame)
-  let headerQueued = false;
-  const queueHeader = () => { if (headerQueued) return; headerQueued = true; requestAnimationFrame(() => { headerQueued = false; updateHeader(); }); };
-  addEventListener('scroll', queueHeader, { passive: true });
-  if (lenis) lenis.on('scroll', queueHeader);
   let rt, lastW = innerWidth, lastH = innerHeight;
   addEventListener('resize', () => {
     if (document.fullscreenElement || document.webkitFullscreenElement) return;      // the page keeps its layout behind the video

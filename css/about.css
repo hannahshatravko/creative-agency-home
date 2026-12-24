@@ -5,11 +5,6 @@
 .about-page > section:not(.hero,#contact){display:flex;flex-direction:column;gap:clamp(40px,5.6vw,80px)}
 .about-page .heading .t-body-xl{max-width:640px}
 .about-page .text-link__arrow{flex:none}
-@media (min-width:1024px){
-  .site-header .nav-item[aria-current="page"]{background:var(--color-alpha-white-a12)}
-  .site-header[data-header-theme="light"] .nav-item[aria-current="page"]{background:var(--color-paper-100)}
-}
-@media (max-width:1023px){html .fluid .site-header .nav-item[aria-current="page"]{color:var(--color-ember-500)}}
 
 /* ---------- Hero: separate beams meet in one point ---------- */
 .hero-beams{position:absolute;right:calc(var(--edge) - 150px);top:-70px;width:900px;aspect-ratio:842/888;pointer-events:none;
@@ -131,12 +126,6 @@
 .field--select select:has(option[value=""]:checked){color:var(--color-grey-600)}
 .field__chevron{position:absolute;right:2px;top:35px;pointer-events:none;color:var(--color-ink-900)}
 
-/* ---------- Offices in the footer ---------- */
-.footer-offices{display:flex;flex-direction:column;gap:13px;padding-top:72px}
-.footer-offices__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
-.nowrap{white-space:nowrap}
-.footer-offices address{max-width:240px;font-style:normal;color:var(--color-grey-400)}
-
 @media (max-width:1199px){
   .company-facts .t-heading-stat{font-size:calc(.25rem + 3.7vw)}
   .benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -157,7 +146,6 @@
   .quote-card blockquote{max-width:640px}
   #contact .contact-split{grid-template-columns:minmax(0,1fr);gap:48px}
   #contact .form-card{width:100%}
-  .footer-offices__list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:767px){
   .company-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -180,7 +168,5 @@
   .benefits{grid-template-columns:minmax(0,1fr);gap:12px}
   .benefit-card{min-height:0;padding:20px;gap:32px}
   .form-grid{grid-template-columns:minmax(0,1fr)}
-  .footer-offices{padding-top:48px}
 }
-@media (max-width:479px){.footer-offices__list{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.client-cell,.award-card__badge img{transition:none}}

@@ -1,3 +1,9 @@
+// Cases opened from the clients strip return there instead of the Work grid.
+if (new URLSearchParams(location.search).get('from') === 'clients') {
+  const back = document.querySelector('.case-back');
+  if (back) back.hash = 'clients';
+}
+
 /* Play each silent case film while visible, respecting a visitor's pause. */
 (() => {
   const film = document.querySelector('.case-film video');
