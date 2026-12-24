@@ -2,6 +2,7 @@
 
 /* ---------- Section heads: empty column on the left, text on the right ---------- */
 .head{display:grid;grid-template-columns:minmax(0,421fr) minmax(0,867fr);gap:24px;position:relative}
+.head--center{display:block;text-align:center}
 .heading{display:flex;flex-direction:column;align-items:flex-start;gap:var(--head-gap)}
 .heading .t-body-xl{max-width:533px}
 @media (max-width:1199px){.head{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}}
@@ -47,6 +48,17 @@
   .showreel .play-btn__play{margin-left:3px}
   .client-logo{margin-right:72px}
 }
+
+/* full screen: phones and touch screens only */
+.showreel__fullscreen{display:none;margin-left:12px}
+.showreel__collapse{display:none}
+@media (max-width:767px),(hover:none){.showreel__fullscreen:not([hidden]){display:flex}}
+.showreel.is-fullscreen{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0;transform:none!important;
+  padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.showreel.is-fullscreen .showreel__video{object-fit:contain;border-radius:0;opacity:1}
+.showreel.is-fullscreen .showreel__fullscreen{display:flex}
+.showreel.is-fullscreen .showreel__expand{display:none}
+.showreel.is-fullscreen .showreel__collapse{display:block}
 
 /* ---------- Who we are ---------- */
 .fluid .page > #about{display:flex;flex-direction:column;gap:var(--block-gap)}
@@ -100,6 +112,9 @@
 .cases-row{display:grid;grid-template-columns:minmax(0,755fr) minmax(0,533fr);gap:24px}
 .cases-row:nth-child(even){grid-template-columns:minmax(0,533fr) minmax(0,755fr)}
 .case-card__image{height:clamp(260px,29.5vw,425px)}
+/* keep the wheel, and the Mizuno marks on the vest, sock and shoe, in view */
+#yokohama .case-card__photo{object-position:0 50%}
+#mizuno .case-card__photo{object-position:39% 50%}
 .cta-banner{min-height:220px;border-radius:var(--radius-card-lg);overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px 24px;padding:40px clamp(24px,4.4vw,64px);position:relative}
 .cta-banner > :not(img){position:relative}
 .cta-banner-ray{position:absolute;left:50%;top:50%;width:1676px;height:623px;transform:translate(-50%,-50%) translateX(100px)}
@@ -110,6 +125,7 @@
   .case-card__text{gap:6px}
   .case-card__image{height:auto;aspect-ratio:16/11}
   .case-card__image .btn--label-only.btn--l{right:16px;bottom:16px;height:44px;padding:0 20px;font-size:16px}
+  #yokohama .case-card__image{aspect-ratio:16/9}             /* the full photo, with the whole banner */
   .cta-banner{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:260px;padding-block:32px;border-radius:var(--radius-card)}
 }
 
@@ -153,9 +169,11 @@
 .contact-shade{position:absolute;inset:0}
 #contact .content{display:flex;justify-content:center;position:relative}
 #contact .form-card{width:min(800px,100%)}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;align-items:start}
 .form-submit{width:100%;justify-content:space-between}
 @media (max-width:767px){
   #contact .form-card{padding:28px 20px;border-radius:var(--radius-card)}
+  .form-row{grid-template-columns:minmax(0,1fr)}
   .form-submit{white-space:normal;text-align:left}
   .form-submit .btn__label{flex-shrink:1}
 }

@@ -36,6 +36,7 @@
       <a href="#contact" class="btn btn--primary btn--s site-header__cta" tabindex="-1"><span class="btn__label t-button-s">Book a free call</span><span class="btn__icon"><svg class="btn__arrow" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </header>
+  <a href="#top" class="to-top" aria-label="Back to top"><svg class="to-top__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16.500v-13M4.500 9 10 3.500 15.500 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <main class="page" id="top">
   <section class="hero 01-hero grain-dark" data-theme="dark" data-figma="419:14307" style="background:var(--color-ink-900)">
@@ -52,21 +53,20 @@
   </section>
   <section id="showreel" class="02-showreel-and-clients grain-dark" data-theme="dark" data-figma="331:35519" style="background:var(--color-ink-900)">
     <div class="showreel-container">
-      <div class="head">
-        <div class="anchor-column"></div>
+      <div class="head head--center">
         <h2 class="t-heading-h5" data-reveal="lines" style="color:var(--color-white)">Work we are <span class="t-accent">proud</span> of</h2>
       </div>
       <div class="showreel" data-showreel style="background:var(--color-ink-900)">
         <!-- Desktop preloads near the viewport. Manual playback loads the video on demand. -->
         <video class="showreel__video" data-showreel-video muted loop playsinline preload="none" aria-hidden="true"
           poster="assets/video/showreel-poster.jpg?v=draft-v1"
-          data-src-webm="" data-src-mp4="assets/video/showreel.mp4?v=draft-v1"></video>
+          data-src-webm="" data-src-mp4="assets/video/showreel.mp4?v=draft-v2"></video>
         <button type="button" class="play-btn" data-play aria-label="Pause the showreel" aria-pressed="true"><svg class="play-btn__play" width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M0 0L26 15L0 30Z" fill="currentColor"/></svg><svg class="play-btn__pause" width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><rect x="2" y="0" width="6" height="28" rx="1.5" fill="currentColor"/><rect x="16" y="0" width="6" height="28" rx="1.5" fill="currentColor"/></svg></button>
+        <button type="button" class="play-btn showreel__fullscreen" data-fullscreen aria-label="Open the showreel full screen"><svg class="showreel__expand" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3h7v7M10 21H3v-7M21 3l-7.500 7.500M3 21l7.500-7.500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="showreel__collapse" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
     </div>
     <div id="clients" class="clients-container">
-      <div class="head">
-        <div class="anchor-column"></div>
+      <div class="head head--center">
         <h2 class="t-heading-h5" data-reveal="lines" style="color:#ffffff">Brands that trust us with their <span class="t-accent">growth</span></h2>
       </div>
     </div>
@@ -91,7 +91,6 @@
     <div class="content">
       <div class="media" data-reveal="clip">
         <img src="assets/photos/who-we-are.webp" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-        <a href="about/" class="btn btn--secondary btn--s"><span class="btn__label t-button-s">Get to know us</span></a>
       </div>
       <div class="stats">
         <div class="stagger" data-reveal="fade">
@@ -135,7 +134,6 @@
         <div class="direction-card grain-dark" data-reveal="fade">
           <span class="direction-card__glow" style="left:-60.72px;top:-80px;width:303.61px;height:300px;background:rgba(255,176,138,0.55)"></span><span class="direction-card__glow" style="left:141.68px;top:-40px;width:202.4px;height:200px;background:var(--color-alpha-ember-a60)"></span>
           <div class="direction-card__body">
-            <p class="t-caption-anchor" style="color:var(--color-grey-400)">01</p>
             <h3 class="t-heading-h6" style="color:var(--color-white)">Brand strategy &amp;<br>Product design</h3>
             <p class="t-body-m-tight" style="color:var(--color-grey-300)">Show who you are and why you are the better choice.</p>
           </div>
@@ -143,7 +141,6 @@
         <div class="direction-card grain-dark" data-reveal="fade">
           <span class="direction-card__glow" style="left:161.92px;top:-120px;width:344.09px;height:260px;background:var(--color-alpha-ember-a60)"></span><span class="direction-card__glow" style="left:40.48px;top:40px;width:161.92px;height:160px;background:rgba(255,106,61,0.4)"></span>
           <div class="direction-card__body">
-            <p class="t-caption-anchor" style="color:var(--color-grey-400)">02</p>
             <h3 class="t-heading-h6" style="color:var(--color-white)">Marketing Growth &amp;<br>AI Visibility</h3>
             <p class="t-body-m-tight" style="color:var(--color-grey-300)">Get found by the right people, turn attention into requests.</p>
           </div>
@@ -151,13 +148,11 @@
         <div class="direction-card grain-dark" data-reveal="fade">
           <span class="direction-card__glow" style="left:101.2px;top:-60px;width:364.33px;height:300px;background:var(--color-alpha-ray-a55)"></span><span class="direction-card__glow" style="left:263.13px;top:20px;width:141.68px;height:140px;background:var(--color-alpha-ember-a60)"></span>
           <div class="direction-card__body">
-            <p class="t-caption-anchor" style="color:var(--color-grey-400)">03</p>
             <h3 class="t-heading-h6" style="color:var(--color-white)">Customer<br>Experience</h3>
             <p class="t-body-m-tight" style="color:var(--color-grey-300)">Turn visitors into customers who come back and recommend you.</p>
           </div>
         </div>
       </div>
-      <a href="#services" class="btn btn--secondary btn--l" data-reveal="fade"><span class="btn__label t-button-l">Choose your direction</span></a>
     </div>
   </section>
   <section id="results" class="06-results grain-light" data-theme="light" data-figma="331:35605" style="background:var(--color-paper-50)">
@@ -179,11 +174,11 @@
         </a>
         <a id="yokohama" href="work/yokohama/" class="case-card">
           <div class="case-card__image" data-reveal="clip">
-            <img class="case-card__photo" src="assets/photos/yokohama-work-cover.webp" alt="" loading="lazy" decoding="async">
+            <picture><source media="(max-width: 767px)" srcset="assets/photos/yokohama-track.webp"><img class="case-card__photo" src="assets/photos/yokohama-track-card.webp" alt="" loading="lazy" decoding="async"></picture>
             <span class="btn btn--primary btn--l btn--label-only"><span class="btn__label t-button-l">View case</span></span>
           </div>
           <div class="case-card__text" data-reveal="fade">
-            <h3 class="case-card__title t-heading-client">Selling tyres through search</h3>
+            <h3 class="case-card__title t-heading-client">Moving up in Google Search</h3>
             <p class="case-card__client t-body-l">Yokohama</p>
           </div>
         </a>
@@ -191,7 +186,7 @@
       <div class="cases-row">
         <a id="mizuno" href="work/mizuno/" class="case-card">
           <div class="case-card__image" data-reveal="clip">
-            <img class="case-card__photo" src="assets/photos/mizuno-work-cover.webp" alt="" loading="lazy" decoding="async">
+            <img class="case-card__photo" src="assets/photos/mizuno-design.webp" alt="" loading="lazy" decoding="async">
             <span class="btn btn--primary btn--l btn--label-only"><span class="btn__label t-button-l">View case</span></span>
           </div>
           <div class="case-card__text" data-reveal="fade">
@@ -296,7 +291,10 @@
         <div class="form-head" style="align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:16px"><h2 class="t-heading-h4" data-reveal="lines" style="color:var(--color-ink-900)">Where are you now,<br>what’s <span class="t-accent">in the way</span>?</h2>
         <p class="t-body-l" style="align-self:stretch;color:var(--color-grey-600)">A short description is enough. We’ll come to the call prepared.</p></div>
         <div class="form-inputs" style="align-self:stretch;display:flex;flex-direction:column;gap:16px"><label class="field field--input"><input class="field__control t-field-input" id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required><span class="field__label">Name *</span><span class="field__line"></span></label>
-        <label class="field field--input"><input class="field__control t-field-input" id="f-contact" name="contact" type="text" inputmode="email" placeholder=" " autocomplete="email" data-contact required><span class="field__label">Email or phone number *</span><span class="field__line"></span></label>
+        <div class="form-row">
+          <label class="field field--input"><input class="field__control t-field-input" id="f-email" name="email" type="email" inputmode="email" placeholder=" " autocomplete="email" required><span class="field__label">Email *</span><span class="field__line"></span></label>
+          <label class="field field--input"><input class="field__control t-field-input" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel"><span class="field__label">Phone number</span><span class="field__line"></span></label>
+        </div>
         <label class="field field--textarea"><textarea data-lenis-prevent class="field__control t-field-input" id="f-message" name="message" rows="1" placeholder=" "></textarea><span class="field__label">Describe your request</span><span class="field__line"></span></label></div>
         <div class="submit" style="align-self:stretch;display:flex;flex-direction:column;gap:16px;padding-top:24px">
           <p class="t-caption-xs legal-note">By submitting this request, you agree that we may process your data to contact you. Please read our <a href="#" class="checkbox__link">Privacy Policy</a>.</p>
