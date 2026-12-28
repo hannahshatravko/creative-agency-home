@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css?v=nav">
 <link rel="stylesheet" href="css/responsive.css?v=ed34ad3b">
-<link rel="stylesheet" href="css/home.css?v=7fdbc820">
+<link rel="stylesheet" href="css/home.css?v=c4e23e1e">
 <script src="js/site-layout.js?v=c214f03b" defer></script>
 <script src="js/site-menu.js?v=c35f7040" defer></script>
 <script src="js/site-motion.js?v=1c6374b6" defer></script>
@@ -19,12 +19,13 @@
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/main.js?v=79bd78e8" defer></script>
+<script src="js/side-rays.js?v=334c1582" defer></script>
 <script src="js/ray-cursor.js" defer></script>
 </head>
 <body class="fluid">
 <main class="page" id="top">
   <section class="hero 01-hero grain-dark" data-theme="dark" data-figma="419:14307" style="background:var(--color-ink-900)">
-    <img class="graphic hero-meteor-ray" src="assets/hero-meteor-ray.webp" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
+    <div class="hero-rays" data-side-rays aria-hidden="true"></div>
     <div class="header-spacer"></div>
     <div class="hero-content">
       <h1 class="h1 t-display-h1" data-reveal="lines" style="color:var(--color-white)">Full-cycle <span class="t-accent">growth</span>.<br>No sales lost in between.</h1>
@@ -44,7 +45,7 @@
         <!-- Desktop preloads near the viewport. Manual playback loads the video on demand. -->
         <video class="showreel__video" data-showreel-video muted loop playsinline preload="none" aria-hidden="true"
           poster="assets/video/showreel-poster.jpg?v=draft-v1"
-          data-src-webm="" data-src-mp4="assets/video/showreel.mp4?v=draft-v2"></video>
+          data-src-webm="" data-src-mp4="assets/video/showreel.mp4?v=draft-v3"></video>
         <button type="button" class="play-btn" data-play aria-label="Pause the showreel" aria-pressed="true"><svg class="play-btn__play" width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M0 0L26 15L0 30Z" fill="currentColor"/></svg><svg class="play-btn__pause" width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><rect x="2" y="0" width="6" height="28" rx="1.5" fill="currentColor"/><rect x="16" y="0" width="6" height="28" rx="1.5" fill="currentColor"/></svg></button>
         <button type="button" class="play-btn showreel__fullscreen" data-fullscreen aria-label="Open the showreel full screen"><svg class="showreel__expand" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3h7v7M10 21H3v-7M21 3l-7.500 7.500M3 21l7.500-7.500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="showreel__collapse" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
@@ -158,7 +159,7 @@
         </a>
         <a id="yokohama" href="work/yokohama/" class="case-card">
           <div class="case-card__image" data-reveal="clip">
-            <picture><source media="(max-width: 767px)" srcset="assets/photos/yokohama-track.webp"><img class="case-card__photo" src="assets/photos/yokohama-track-card.webp" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source media="(max-width: 767px)" srcset="assets/photos/yokohama-sunset.webp"><img class="case-card__photo" src="assets/photos/yokohama-sunset-card.webp" alt="" loading="lazy" decoding="async"></picture>
             <span class="btn btn--primary btn--l btn--label-only"><span class="btn__label t-button-l">View case</span></span>
           </div>
           <div class="case-card__text" data-reveal="fade">
