@@ -16,13 +16,16 @@
     const hi = { in: prism.querySelector('[data-hi="in"]'), out: prism.querySelector('[data-hi="out"]') };
     const cv = prism.querySelector('.prism__canvas'), ctx = cv.getContext('2d');
     const off = document.createElement('canvas'), octx = off.getContext('2d');   // full-size scratch for the reveal
+    const acc = document.createElement('canvas'), actx = acc.getContext('2d');      // both reveals together, half size,
+    acc.className = 'prism__canvas'; cv.before(acc);                              // stretched by the browser, not by us
     const spot = document.createElement('canvas'), sctx = spot.getContext('2d'); // small scratch for a light window
     // Figma units: the frame is 421x444, the stage starts at (-600,-560) and is 1300x1260
     const X0 = -600, Y0 = -560, SW = 1300, J = [195, 232], R = 1600, WW = 150, WH = 34;
     const along = (e, len) => { const dx = e[0] - J[0], dy = e[1] - J[1], l = Math.hypot(dx, dy); return [J[0] + dx / l * len, J[1] + dy / l * len]; };
     const paths = { in: [along([-55, 367], 420), J], up: [J, along([332, -50], 560)], diag: [J, along([475, 78], 560)], right: [J, along([478, 256], 560)] };
     const origin = { in: [-60, 368], out: J };
-    const state = { in: 0, out: 0, revealing: true };
+    const state = { in: 0, out: 0, fade: 1, revealing: true };
+    const RS = .5;                                                // the soft reveal is drawn at half size, it is blurred anyway
     const wins = { in: { t: 0, o: 0 }, up: { t: 0, o: 0 }, diag: { t: 0, o: 0 }, right: { t: 0, o: 0 } };
     let dpr = 1, u = 1, sx = 0, sy = 0, sw = 0, sh = 0, cw = 0, ch = 0;   // stage box in canvas px
     const P = ([x, y]) => [sx + (x - X0) * u, sy + (y - Y0) * u];
@@ -31,21 +34,33 @@
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 1.5);
       const hr = hero.getBoundingClientRect(), pr = prism.getBoundingClientRect(), st = stage.getBoundingClientRect();
-      Object.assign(cv.style, { left: hr.left - pr.left + 'px', top: hr.top - pr.top + 'px', width: hr.width + 'px', height: hr.height + 'px' });
-      cw = cv.width = off.width = Math.round(hr.width * dpr); ch = cv.height = off.height = Math.round(hr.height * dpr);
+      [cv, acc].forEach(c => Object.assign(c.style, { left: hr.left - pr.left + 'px', top: hr.top - pr.top + 'px', width: hr.width + 'px', height: hr.height + 'px' }));
+      cw = cv.width = Math.round(hr.width * dpr); ch = cv.height = Math.round(hr.height * dpr);
+      acc.width = off.width = Math.round(hr.width * RS); acc.height = off.height = Math.round(hr.height * RS);
       u = st.width / SW * dpr; sx = (st.left - hr.left) * dpr; sy = (st.top - hr.top) * dpr; sw = st.width * dpr; sh = st.height * dpr;
       spot.width = Math.ceil(WW * u); spot.height = Math.ceil(WH * u);
       draw();
     };
+    // the layers are copied once at the reveal's own scale, so each frame is a plain 1:1 copy
+    const small = {};
+    const smallOf = k => {
+      const w = Math.round(sw * RS / dpr), h = Math.round(sh * RS / dpr);
+      let c = small[k];
+      if (c && c.width === w && c.height === h) return c;
+      c = small[k] = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(layer[k], 0, 0, w, h); return c;
+    };
     const reveal = k => {
       const r = state[k] * R * u; if (r < 2 || !ready(layer[k])) return;
       const [ox, oy] = P(origin[k]);
-      octx.globalCompositeOperation = 'source-over'; octx.clearRect(0, 0, cw, ch);
-      octx.drawImage(layer[k], sx, sy, sw, sh);
+      const q = RS / dpr;
+      octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalCompositeOperation = 'source-over'; octx.clearRect(0, 0, off.width, off.height);
+      octx.drawImage(smallOf(k), Math.round(sx * q), Math.round(sy * q));
+      octx.setTransform(q, 0, 0, q, 0, 0);
       octx.globalCompositeOperation = 'destination-in';
       const g = octx.createRadialGradient(ox, oy, 0, ox, oy, r); g.addColorStop(0, '#000'); g.addColorStop(.55, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
       octx.fillStyle = g; octx.fillRect(0, 0, cw, ch);
-      ctx.drawImage(off, 0, 0);
+      actx.drawImage(off, 0, 0);
     };
     const light = key => {
       const w = wins[key], img = hi[key === 'in' ? 'in' : 'out']; if (w.o <= .01 || !ready(img)) return;
@@ -53,7 +68,10 @@
       const [cx, cy] = P([x1 + (x2 - x1) * w.t, y1 + (y2 - y1) * w.t]), W = spot.width, Hh = spot.height;
       sctx.globalCompositeOperation = 'source-over'; sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, W, Hh);
       sctx.translate(W / 2, Hh / 2); sctx.rotate(-a); sctx.translate(-cx, -cy);
-      sctx.drawImage(img, sx, sy, sw, sh);
+      // copy only the part of the picture around the window
+      const rad = Math.hypot(W, Hh) / 2 + 2, fx = img.naturalWidth / sw, fy = img.naturalHeight / sh;
+      const l = Math.max(0, cx - rad - sx), t = Math.max(0, cy - rad - sy), r = Math.min(sw, cx + rad - sx), btm = Math.min(sh, cy + rad - sy);
+      if (r > l && btm > t) sctx.drawImage(img, l * fx, t * fy, (r - l) * fx, (btm - t) * fy, sx + l, sy + t, r - l, btm - t);
       sctx.setTransform(W / 2, 0, 0, Hh / 2, W / 2, Hh / 2); sctx.globalCompositeOperation = 'destination-in';
       const g = sctx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, '#000'); g.addColorStop(.45, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       sctx.fillStyle = g; sctx.fillRect(-1, -1, 2, 2);
@@ -61,7 +79,10 @@
     };
     function draw() {
       ctx.clearRect(0, 0, cw, ch);
-      if (state.revealing) { reveal('in'); reveal('out'); }
+      if (state.revealing) {
+        actx.clearRect(0, 0, acc.width, acc.height); reveal('in'); reveal('out');
+        acc.style.opacity = state.fade;
+      }
       Object.keys(wins).forEach(light);
     }
     size();
@@ -82,11 +103,13 @@
       .to(state, { out: 1.4, duration: 2.8, ease: 'sine.out' }, .95)
       .to(state, { in: 1.45, duration: 1, ease: 'none' }, 1.8)
       // the reveal is done: hand over to the plain images and keep the canvas for the light only
-      .add(() => { gsap.set([layer.in, layer.out], { opacity: 1 }); state.revealing = false; draw(); }, 3.75);
+      .to([layer.in, layer.out], { opacity: 1, duration: .6, ease: 'none' }, 3.3)
+      .to(state, { fade: 0, duration: .6, ease: 'none' }, 3.3)
+      .add(() => { state.revealing = false; acc.remove(); draw(); }, 3.9);
     const loop = gsap.timeline({ repeat: -1, repeatDelay: .3, paused: true })
       .add(run(['in'], 1.5, 'sine.in'))
       .add(run(['up', 'diag', 'right'], 2.1, 'sine.out'), '-=0.25');
-    intro.add(() => loop.play(), 4.4);
+    intro.add(() => loop.play(), 2.4);                            // the light starts up the ray as soon as it is there
     // sleep while the hero is out of sight
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { intro.resume(); if (intro.progress() === 1) loop.resume(); }

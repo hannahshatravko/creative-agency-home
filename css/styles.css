@@ -162,8 +162,10 @@ img{display:block}
 .nav-item:hover .chars > span,.footer-link:hover .chars > span{transform:translateY(calc(var(--lh) * -1)) rotate(.001deg)}
 .footer-link .chars{--lh:24px}.footer-link.t-body-s .chars{--lh:21px}
 /* progressive blur under the header (Huge): three masked backdrop-blur layers, strongest at the top */
-.progressive-blur{position:fixed;top:0;left:0;width:100%;height:7.5em;z-index:40;pointer-events:none;isolation:isolate;contain:paint;overflow:hidden;transform:translateZ(0);transition:opacity .4s var(--ease-out)}
-.progressive-blur.is-hidden,html.nav-hidden .progressive-blur{opacity:0;transition-timing-function:ease}
+.progressive-blur{position:fixed;top:0;left:0;width:100%;height:7.5em;z-index:40;pointer-events:none;isolation:isolate;contain:paint;overflow:hidden;transform:translateZ(0);transition:none}
+/* the blur shows at once with the header (a fade made it look late); it goes only after the header has slid away */
+.progressive-blur.is-hidden{opacity:0;transition:opacity .25s ease}
+html.nav-hidden .progressive-blur{opacity:0;transition:opacity 0s .42s}
 /* no tint layer over the blur: a solid ink or paper wash turned the header band grey and muddy over colour and light cards */
 /* each layer is only as tall as its visible (unmasked) part: same look, far less area for the browser to blur */
 .progressive-blur__layer{position:absolute;top:0;left:0;right:0;height:100%}
