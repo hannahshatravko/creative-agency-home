@@ -108,7 +108,7 @@ img{display:block}
 /* Primary on light: ink + ray circle */
 .btn--primary-on-light{background:var(--color-ink-900);color:var(--color-white)}
 .btn--primary-on-light .btn__icon{background:var(--color-ray-500);color:var(--color-white)}
-.btn--primary-on-light:hover .btn__icon{background:var(--color-ray-400)}
+.btn--primary-on-light:is(:hover,:active) .btn__icon{background:var(--color-white);color:var(--color-ray-700)}
 /* Secondary (Button 190:8313, Type=Secondary): outline pill for dark and image surfaces, label only */
 .btn--secondary{background:transparent;color:var(--color-white);box-shadow:inset 0 0 0 1px var(--color-alpha-white-a35);transition:color .3s var(--ease-out),box-shadow .3s var(--ease-out)}
 .btn--secondary.btn--l{height:56px;padding:0 28px}.btn--secondary.btn--s{height:44px;padding:0 20px}
@@ -275,10 +275,17 @@ img{display:block}
 .btn__circle::before{content:"";display:block;padding-top:100%}
 .btn:hover .btn__circle{transform:translate(-50%,-50%) scale(1) rotate(.001deg)}
 .btn--primary{--btn-circle-bg:var(--color-paper-50)}
-.btn--primary-on-light{--btn-circle-bg:var(--color-ink-700)}
+/* dark button on a light background: red grows out of the arrow and fills the button (ray-700 keeps white text readable) */
+.btn--primary-on-light{--btn-circle-bg:var(--color-ray-700);--arrow-centre:28px}
+.btn--primary-on-light.btn--s{--arrow-centre:22px}
+.btn--primary-on-light .btn__circle{left:auto;right:var(--arrow-centre);width:204%;transform:translate(50%,-50%) scale(0) rotate(.001deg)}
+.btn--primary-on-light:is(:hover,:active) .btn__circle{transform:translate(50%,-50%) scale(1) rotate(.001deg)}
+/* once filled, the button itself turns red too, so no dark line shows along its edge */
+.btn--primary-on-light:is(:hover,:active){background:var(--color-ray-700);transition-delay:.55s}
+.btn--primary-on-light:focus-visible{outline-color:var(--color-ray-700)}
 .btn--secondary{--btn-circle-bg:var(--color-white)}
 .btn--secondary:active .btn__circle{transform:translate(-50%,-50%) scale(1)}
-@media (prefers-reduced-motion:reduce){.btn--secondary .btn__circle{transition:none}}
+@media (prefers-reduced-motion:reduce){:is(.btn--secondary,.btn--primary-on-light) .btn__circle{transition:none}}
 .btn--dark{--btn-circle-bg:var(--color-ink-700)}
 .btn--glass{--btn-circle-bg:rgba(255,255,255,.09)}
 .btn--text .btn__circle-wrap{display:none}
