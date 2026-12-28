@@ -8,57 +8,81 @@
   const prism = document.querySelector('[data-prism]');
   if (prism && window.gsap && !still) {
     prism.classList.add('is-animated');
-    const stage = prism.querySelector('.prism__stage');
+    // Everything that moves is drawn into one canvas the size of the hero: no huge masked layers,
+    // so the browser never has to repaint or re-rasterise big images while the light runs.
+    const stage = prism.querySelector('.prism__stage'), hero = prism.closest('section') || prism.parentElement;
     const atmo = prism.querySelector('.prism__atmo'), junction = prism.querySelector('.prism__junction');
+    const layer = { in: prism.querySelector('[data-layer="in"]'), out: prism.querySelector('[data-layer="out"]') };
+    const hi = { in: prism.querySelector('[data-hi="in"]'), out: prism.querySelector('[data-hi="out"]') };
+    const cv = prism.querySelector('.prism__canvas'), ctx = cv.getContext('2d');
+    const off = document.createElement('canvas'), octx = off.getContext('2d');   // full-size scratch for the reveal
+    const spot = document.createElement('canvas'), sctx = spot.getContext('2d'); // small scratch for a light window
     // Figma units: the frame is 421x444, the stage starts at (-600,-560) and is 1300x1260
-    const X0 = -600, Y0 = -560, SW = 1300, J = [195, 232];
-    let u = 1;                                                    // stage px per unit
-    const px = ([x, y]) => [(x - X0) * u, (y - Y0) * u];
+    const X0 = -600, Y0 = -560, SW = 1300, J = [195, 232], R = 1600, WW = 150, WH = 34;
     const along = (e, len) => { const dx = e[0] - J[0], dy = e[1] - J[1], l = Math.hypot(dx, dy); return [J[0] + dx / l * len, J[1] + dy / l * len]; };
     const paths = { in: [along([-55, 367], 420), J], up: [J, along([332, -50], 560)], diag: [J, along([475, 78], 560)], right: [J, along([478, 256], 560)] };
-
-    // a window that shows part of a stage-sized image: the box moves, the image inside moves back,
-    // so the picture stays put and only the visible part travels
-    const windowOf = el => ({ el, img: el.firstElementChild, w: 0, h: 0 });
-    const place = (win, [cx, cy], angle = 0, scale = 1) => {
-      const x = cx - win.w / 2, y = cy - win.h / 2;
-      win.el.style.transform = `translate(${x}px,${y}px) rotate(${angle}rad) scale(${scale})`;
-      win.img.style.transformOrigin = `${win.w / 2}px ${win.h / 2}px`;
-      win.img.style.transform = `scale(${1 / scale}) rotate(${-angle}rad) translate(${-x}px,${-y}px)`;
-    };
-    const reveals = { in: windowOf(prism.querySelector('[data-reveal="in"]')), out: windowOf(prism.querySelector('[data-reveal="out"]')) };
-    const wins = {}; prism.querySelectorAll('[data-win]').forEach(el => { wins[el.dataset.win] = windowOf(el); });
     const origin = { in: [-60, 368], out: J };
-    const show = { in: .001, out: .001 };
-    const R = 1600;                                               // reveal radius in units, covers the whole stage
-    const paintReveal = () => ['in', 'out'].forEach(k => { reveals[k].el.style.opacity = show[k] < .012 ? 0 : 1; place(reveals[k], px(origin[k]), 0, Math.max(.001, show[k])); });
-    const sizeAll = () => {
-      u = stage.offsetWidth / SW;
-      stage.style.setProperty('--sw', stage.offsetWidth + 'px'); stage.style.setProperty('--sh', stage.offsetHeight + 'px');
-      Object.values(reveals).forEach(r => { r.w = r.h = 2 * R * u; r.el.style.width = r.el.style.height = r.w + 'px'; });
-      Object.values(wins).forEach(w => { w.w = 150 * u; w.h = 34 * u; w.el.style.width = w.w + 'px'; w.el.style.height = w.h + 'px'; });
-      paintReveal();
-    };
-    sizeAll();
-    addEventListener('resize', sizeAll);
+    const state = { in: 0, out: 0, revealing: true };
+    const wins = { in: { t: 0, o: 0 }, up: { t: 0, o: 0 }, diag: { t: 0, o: 0 }, right: { t: 0, o: 0 } };
+    let dpr = 1, u = 1, sx = 0, sy = 0, sw = 0, sh = 0, cw = 0, ch = 0;   // stage box in canvas px
+    const P = ([x, y]) => [sx + (x - X0) * u, sy + (y - Y0) * u];
+    const ready = img => img.complete && img.naturalWidth > 0;
 
-    const move = (key, t) => {
-      const [[x1, y1], [x2, y2]] = paths[key];
-      place(wins[key], px([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]), Math.atan2(y2 - y1, x2 - x1));
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const hr = hero.getBoundingClientRect(), pr = prism.getBoundingClientRect(), st = stage.getBoundingClientRect();
+      Object.assign(cv.style, { left: hr.left - pr.left + 'px', top: hr.top - pr.top + 'px', width: hr.width + 'px', height: hr.height + 'px' });
+      cw = cv.width = off.width = Math.round(hr.width * dpr); ch = cv.height = off.height = Math.round(hr.height * dpr);
+      u = st.width / SW * dpr; sx = (st.left - hr.left) * dpr; sy = (st.top - hr.top) * dpr; sw = st.width * dpr; sh = st.height * dpr;
+      spot.width = Math.ceil(WW * u); spot.height = Math.ceil(WH * u);
+      draw();
     };
+    const reveal = k => {
+      const r = state[k] * R * u; if (r < 2 || !ready(layer[k])) return;
+      const [ox, oy] = P(origin[k]);
+      octx.globalCompositeOperation = 'source-over'; octx.clearRect(0, 0, cw, ch);
+      octx.drawImage(layer[k], sx, sy, sw, sh);
+      octx.globalCompositeOperation = 'destination-in';
+      const g = octx.createRadialGradient(ox, oy, 0, ox, oy, r); g.addColorStop(0, '#000'); g.addColorStop(.55, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      octx.fillStyle = g; octx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(off, 0, 0);
+    };
+    const light = key => {
+      const w = wins[key], img = hi[key === 'in' ? 'in' : 'out']; if (w.o <= .01 || !ready(img)) return;
+      const [[x1, y1], [x2, y2]] = paths[key], a = Math.atan2(y2 - y1, x2 - x1);
+      const [cx, cy] = P([x1 + (x2 - x1) * w.t, y1 + (y2 - y1) * w.t]), W = spot.width, Hh = spot.height;
+      sctx.globalCompositeOperation = 'source-over'; sctx.setTransform(1, 0, 0, 1, 0, 0); sctx.clearRect(0, 0, W, Hh);
+      sctx.translate(W / 2, Hh / 2); sctx.rotate(-a); sctx.translate(-cx, -cy);
+      sctx.drawImage(img, sx, sy, sw, sh);
+      sctx.setTransform(W / 2, 0, 0, Hh / 2, W / 2, Hh / 2); sctx.globalCompositeOperation = 'destination-in';
+      const g = sctx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, '#000'); g.addColorStop(.45, 'rgba(0,0,0,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      sctx.fillStyle = g; sctx.fillRect(-1, -1, 2, 2);
+      ctx.save(); ctx.globalAlpha = w.o; ctx.translate(cx, cy); ctx.rotate(a); ctx.drawImage(spot, -W / 2, -Hh / 2); ctx.restore();
+    };
+    function draw() {
+      ctx.clearRect(0, 0, cw, ch);
+      if (state.revealing) { reveal('in'); reveal('out'); }
+      Object.keys(wins).forEach(light);
+    }
+    size();
+    addEventListener('resize', size);
+    [layer.in, layer.out, hi.in, hi.out].forEach(img => img.addEventListener('load', draw));
+
     const run = (keys, dur, ease) => {
-      const o = { t: 0 };
-      return gsap.timeline()
-        .to(keys.map(k => wins[k].el), { opacity: 1, duration: .35, ease: 'sine.out' }, 0)
-        .to(o, { t: 1.1, duration: dur, ease, onUpdate: () => keys.forEach(k => move(k, o.t)) }, 0)
-        .to(keys.map(k => wins[k].el), { opacity: 0, duration: .45, ease: 'sine.in' }, dur - .45);
+      const ws = keys.map(k => wins[k]);
+      return gsap.timeline({ onUpdate: draw })
+        .fromTo(ws, { t: 0 }, { t: 1.1, duration: dur, ease }, 0)
+        .fromTo(ws, { o: 0 }, { o: 1, duration: .35, ease: 'sine.out' }, 0)
+        .to(ws, { o: 0, duration: .45, ease: 'sine.in' }, dur - .45);
     };
-    const intro = gsap.timeline({ delay: .2 })
+    const intro = gsap.timeline({ delay: .2, onUpdate: draw })
       .to(atmo, { opacity: 1, duration: 2.6, ease: 'sine.inOut' }, 0)
-      .to(show, { in: 620 / R, duration: 1.8, ease: 'sine.inOut', onUpdate: paintReveal }, 0)
+      .to(state, { in: 620 / R, duration: 1.8, ease: 'sine.inOut' }, 0)
       .fromTo(junction, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: 1, ease: 'sine.out' }, .9)
-      .to(show, { out: 1, duration: 2.8, ease: 'sine.out', onUpdate: paintReveal }, .95)
-      .to(show, { in: 1, duration: 1, ease: 'none', onUpdate: paintReveal }, 1.8);
+      .to(state, { out: 1.4, duration: 2.8, ease: 'sine.out' }, .95)
+      .to(state, { in: 1.45, duration: 1, ease: 'none' }, 1.8)
+      // the reveal is done: hand over to the plain images and keep the canvas for the light only
+      .add(() => { gsap.set([layer.in, layer.out], { opacity: 1 }); state.revealing = false; draw(); }, 3.75);
     const loop = gsap.timeline({ repeat: -1, repeatDelay: .3, paused: true })
       .add(run(['in'], 1.5, 'sine.in'))
       .add(run(['up', 'diag', 'right'], 2.1, 'sine.out'), '-=0.25');

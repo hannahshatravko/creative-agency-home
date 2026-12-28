@@ -14,14 +14,10 @@
 .hero-beams{aspect-ratio:421/444}
 .prism__stage{position:absolute;left:-142.52%;top:-126.13%;width:308.79%;height:283.78%}
 .prism__img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
-.prism__reveal{position:absolute;inset:0}
-.prism__win{display:none;position:absolute}
 .prism__junction{position:absolute;inset:0;width:100%;height:100%;transform-origin:46.32% 52.25%}
-.prism.is-animated .prism__atmo,.prism.is-animated .prism__junction{opacity:0}
-.prism.is-animated .prism__reveal,.prism.is-animated .prism__win{display:block;inset:auto;left:0;top:0;overflow:hidden;transform-origin:50% 50%;will-change:transform}
-.prism.is-animated .prism__reveal{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
-.prism.is-animated .prism__win{opacity:0;-webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 45%,transparent);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 45%,transparent)}
-.prism.is-animated .prism__reveal > .prism__img,.prism.is-animated .prism__win > .prism__img{width:var(--sw);height:var(--sh);will-change:transform}
+.prism__hi{display:none}
+.prism__canvas{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.prism.is-animated .prism__atmo,.prism.is-animated .prism__junction,.prism.is-animated .prism__layer{opacity:0}
 @media (max-width:1023px){.hero-beams{right:-140px;top:-40px;width:760px}}
 @media (max-width:767px){.hero-beams{right:-130px;top:-20px;width:520px}}
 
