@@ -25,12 +25,7 @@
   <div class="andersen-strip" data-figma="512:12721">
     <p class="t-caption-xs andersen-strip__text">Andersen Creative Agency is part of Andersen, a global software development company <a class="andersen-strip__link" href="https://andersenlab.com" target="_blank" rel="noopener">andersenlab.com</a></p>
   </div>
-  <div class="progressive-blur is-hidden" aria-hidden="true">
-    <div class="progressive-blur__layer is--1"></div>
-    <div class="progressive-blur__layer is--2"></div>
-    <div class="progressive-blur__layer is--3"></div>
-  </div>
-  <header class="site-header" data-header-theme="dark" data-figma="192:1021">
+  <header class="site-header" data-figma="192:1021">
     <a href="${base || '#top'}" class="site-header__logo" aria-label="Andersen Creative Agency, home"><span class="t-logo-andersen">Andersen</span><span class="t-logo-creative-agency">Creative Agency</span></a>
     <nav class="site-header__menu" aria-label="Main">
       <!-- To restore the desktop and mobile dropdown, uncomment the block and skip What we do in the header loop. -->
@@ -81,7 +76,7 @@
     </div>
     <div class="bottom">
       <p class="t-body-s">© 2026 Andersen Creative Agency</p>
-      <a href="#" class="footer-link t-body-s"><span class="roll" data-roll>Privacy Policy</span></a>
+      <a href="#" class="u-link t-body-s">Privacy Policy</a>
     </div>
   </footer>`);
 

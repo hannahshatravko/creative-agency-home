@@ -30,8 +30,10 @@ Static site: plain HTML, CSS and JS. No build step. Read this before changing an
 - Backgrounds fill the full window width. Content stays centred, at most 1312px wide
 - No fixed page widths and no scaling the page with a script. Put layout in CSS, not in inline styles
 - Breakpoints: up to 767px mobile, 768 to 1023px tablet, 1024px and up desktop
+- Links inside text use `u-link`: always underlined, orange on hover on dark, red on light. Menu links have no underline
+- A cookie banner, when it is added, is a small card at the bottom right (up to 400px wide), never a full-width bar. It must not cover the hero buttons, and Back to top moves above it while it is open
 - Nothing may depend on hover only. Touch targets on mobile are about 44px
-- Set `data-theme="dark"` or `"light"` on each section, because the header changes colour from it
+- Set `data-theme="dark"` or `"light"` on each section, because Back to top changes colour from it. The header is always a dark bar with white text
 
 ## New pages
 - Load `css/fonts.css`, `css/styles.css` and `css/responsive.css`, and set `<body class="fluid">`. Don't write a separate style set inside the page

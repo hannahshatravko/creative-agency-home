@@ -3,7 +3,6 @@
   const root = document.documentElement;
   const header = document.querySelector('.site-header');
   const chapters = document.querySelector('.chapter-nav');
-  const blur = document.querySelector('.progressive-blur');
   const toTop = document.querySelector('.to-top');
   const hero = document.querySelector('main > section');
   const heroCta = hero?.querySelector('.buttons .btn');
@@ -42,10 +41,7 @@
       const stickyTop = parseFloat(getComputedStyle(chapters).top);
       chapters.classList.toggle('is-covered', Math.round(chapters.getBoundingClientRect().top) < stickyTop);
     }
-    blur.classList.toggle('is-hidden', scrollY < 8);
     root.classList.toggle('strip-hidden', scrollY > 8 && (!heroCta || nextTop < innerHeight));
-    const theme = themeAt(probe);
-    if (header.dataset.headerTheme !== theme) header.dataset.headerTheme = theme;
 
     // The next section can cover the sticky hero before its button scrolls out.
     const visible = heroCta

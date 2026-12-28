@@ -1,4 +1,4 @@
-/* RAY CURSOR: glowing sphere (DOM) + meteor trail (canvas 2D). No libraries. */
+/* RAY CURSOR: a soft glow (DOM) and a meteor trail (canvas 2D) around the system cursor. No libraries. */
 {
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,8 +8,7 @@
   if (fine && !still) {
     const cv = document.createElement('canvas'); cv.className = 'ray-canvas';
     const orb = document.createElement('div'); orb.className = 'ray-orb';
-    const dot = document.createElement('div'); dot.className = 'ray-dot';
-    document.body.append(cv, orb, dot);
+    document.body.append(cv, orb);
     const ctx = cv.getContext('2d');
     let dpr = 1, W = 0, H = 0;
     const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = document.documentElement.clientWidth; H = innerHeight;   // clientWidth excludes the scrollbar
@@ -23,18 +22,17 @@
     addEventListener('pointermove', e => {
       m.x = e.clientX; m.y = e.clientY;
       pts.unshift({ x: m.x, y: m.y, t: performance.now() }); if (pts.length > 80) pts.length = 80;
-      dot.style.transform = orb.style.transform = `translate(${m.x}px,${m.y}px)`;   // orb sits exactly on the pointer
+      orb.style.transform = `translate(${m.x}px,${m.y}px)`;   // orb sits exactly on the pointer
       if (!seen) { seen = true; h.x = m.x; h.y = m.y; }
-      if (on) { orb.style.opacity = dot.style.opacity = 1; wake(); }
+      if (on) { orb.style.opacity = 1; wake(); }
     }, { passive: true });
-    document.addEventListener('pointerleave', () => { orb.style.opacity = dot.style.opacity = 0; });
+    document.addEventListener('pointerleave', () => { orb.style.opacity = 0; });
     addEventListener('pointerdown', () => orb.classList.add('is-down'));
     addEventListener('pointerup', () => orb.classList.remove('is-down'));
     document.addEventListener('pointerover', e => {
-      const t = e.target.closest('a,button,[data-ray-hover]');
-      orb.classList.toggle('is-hover', !!t);
-      const txt = e.target.closest('input,textarea,[contenteditable]');
-      orb.style.visibility = dot.style.visibility = txt ? 'hidden' : '';
+      orb.classList.toggle('is-hover', !!e.target.closest('a,button,[data-ray-hover]'));
+      // partner cards draw their own small glow under the text
+      orb.style.visibility = e.target.closest('.proof-tile') ? 'hidden' : '';
     });
 
     const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -63,7 +61,7 @@
     const layers = [   // size = radius × ray.width, alpha per stamp, colour ramp head → tail
       { size: 5.5, alpha: .18, pow: 1, gap: .35,  spr: ramp([[255,138,61],[255,74,43],[255,74,43]]) },                 // halo
       { size: 2.8, alpha: .3, pow: 1.1, gap: .3, spr: ramp([[255,197,154],[255,138,61],[255,74,43],[255,74,43]]) },   // body
-      { size: .8, alpha: .5, pow: 1.6, gap: .15, spr: ramp([[255,246,238],[255,210,176],[255,138,61]]) }              // core
+      { size: .8, alpha: .2, pow: 1.6, gap: .15, spr: ramp([[255,246,238],[255,210,176],[255,138,61]]) }              // core
     ];
 
     function draw(now) {
@@ -103,7 +101,7 @@
 
     window.rayCursor = {
       enable(v) { on = v; document.documentElement.classList.toggle('ray-on', v);
-        orb.style.opacity = dot.style.opacity = v && seen ? 1 : 0; if (!v) { pts = []; ctx.clearRect(0, 0, W, H); } },
+        orb.style.opacity = v && seen ? 1 : 0; if (!v) { pts = []; ctx.clearRect(0, 0, W, H); } },
       set(p) { Object.assign(ray, p); }
     };
     rayCursor.enable(true);
