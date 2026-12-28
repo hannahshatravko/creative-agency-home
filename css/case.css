@@ -95,6 +95,7 @@
 .chapter-nav {
   position: sticky;
   top: var(--nav-top);
+  transition: top var(--nav-motion);
   z-index: 5;
   display: flex;
   width: max-content;
@@ -109,7 +110,7 @@
   box-shadow: inset 0 0 0 1px var(--color-alpha-white-a20), 0 2px 8px rgba(14, 11, 10, .12);
 }
 
-.chapter-nav.is-covered { visibility: hidden; }
+html.nav-hidden .chapter-nav { top: calc(env(safe-area-inset-top, 0px) + 12px); }
 
 .chapter-nav a {
   flex: none;
