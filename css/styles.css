@@ -342,7 +342,7 @@ html.nav-hidden .site-header{--fade-ease:ease;transform:translate(-50%,calc(-100
 .proof-tile__inner{position:absolute;inset:0}
 .proof-tile__face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .proof-tile__front{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
-.proof-tile__back{padding:0 16px;text-align:center;color:var(--color-white);opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease-out) .08s,transform .5s var(--ease-out) .08s}
+.proof-tile__back{padding:0 10px;text-align:center;color:var(--color-white);opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease-out) .08s,transform .5s var(--ease-out) .08s}
 .proof-tile__back p{white-space:normal;max-width:100%;text-wrap:balance}
 /* on hover the logo gives way to the text: plain background, small glow under the text (the ray cursor hides here) */
 .proof-tile:is(:hover,:focus-visible){background:var(--color-ink-700)}

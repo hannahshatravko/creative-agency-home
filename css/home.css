@@ -155,6 +155,7 @@
 .facts .stagger:nth-child(3){padding-top:96px}
 .facts .proof-card{width:auto}
 .facts .proof-card__tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:1200px) and (max-width:1399px){.proof-tile__back p{font-size:14px;line-height:1.4}}
 @media (max-width:1199px){
   .facts{grid-template-columns:minmax(0,1fr)}
   .facts .stagger:nth-child(n){padding-top:0}
