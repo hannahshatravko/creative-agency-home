@@ -92,7 +92,7 @@ const defaults={title:'Turn visitors into customers',description:'Branding, webs
 let copy={...defaults};try{const saved=JSON.parse(localStorage.getItem('andersenCurrentMenuCopy')||'{}');Object.assign(copy,saved);if(saved.routeVersion!==2)copy.url='';}catch{}
 function safeUrl(value){try{let u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
 function applyCopy(){
- for(const [title,desc,cta] of [['banner-title','banner-description','agency-cta'],['compact-title','compact-description','compact-cta']]){
+ for(const [title,desc,cta] of [['banner-title','banner-description','agency-cta']]){
   $(title).textContent=copy.title;$(desc).textContent=copy.description;$(cta).textContent=copy.cta;$(cta).href=safeUrl(copy.url)||agencyHome;
  }
 }
@@ -119,43 +119,41 @@ $('header').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&matc
 $('header').addEventListener('pointerenter',()=>clearTimeout(closeTimer));
 document.addEventListener('click',e=>{if(!e.target.closest('.language-selector'))closeLanguage();if(!e.target.closest('#header')&&!e.target.closest('#editor')&&!e.target.closest('#compact-menu'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('language-menu').hidden){closeLanguage();$('lang-button').focus();return;}if(e.key==='Escape'&&!$('editor').open&&visible){const trigger=qa('.nav-trigger').find(b=>b.dataset.menu===visible);closeMenu();trigger?.focus();}});
-// The tablet uses a separate, touch-friendly full-screen navigation flow.
+// Tablet and mobile share the revised touch-friendly full-screen navigation flow.
 const compactMedia=matchMedia('(max-width:1000px)');
 let compactState='root', compactParent='root';
-const compactScreens=['root','services','creative','other'];
+const compactScreens=['root','services','other'];
 function compactExternal(title,path){
  const a=document.createElement('a');a.href=path.startsWith('https://')?path:base+path;a.target='_blank';a.rel='noopener';a.textContent=title;return a;
 }
 function openCompact(state='root', service){
+ // Both touch layouts navigate directly to Creative Agency, without a banner.
+ if(state==='creative'){location.href=safeUrl(copy.url)||agencyHome;return;}
  const first=$('compact-menu').hidden;
  if(first)closeMenu();
  compactState=state;
  let screen=state;
- if(state==='creative')compactParent='services';
- else if(state==='services')compactParent='root';
+ if(state==='services')compactParent='root';
  else if(state==='root')compactParent='root';
  else {
   screen='other';
   compactParent=state==='service'?'services':'root';
   const target=$('compact-other-links');
-  if(state==='language'){
-   const english=document.createElement('button');english.type='button';english.textContent='English';english.addEventListener('click',()=>openCompact('root'));target.replaceChildren(english);
-  }else{
-   const entries=state==='service'?services[service]:topMenus[state]?.[1];
-   target.replaceChildren(...(entries||[]).map(([title,path])=>compactExternal(title,path)));
-  }
+  const entries=state==='service'?(services[service]||existingServices[service]):topMenus[state]?.[1];
+  target.replaceChildren(...(entries||[]).map(([title,path])=>compactExternal(title,path)));
  }
  for(const name of compactScreens)$('compact-'+name).hidden=name!==screen;
  $('compact-back').hidden=state==='root';
  $('compact-menu').hidden=false;
  $('compact-menu').dataset.screen=screen;
  $('compact-menu').scrollTop=0;
+ if(state==='root'||state==='services')resetTouchList(state);
  $('hamburger').setAttribute('aria-expanded','true');
  document.body.classList.add('compact-open');
  $('header').inert=true;
  $('home-view').inert=true;
  if(first)$('compact-close').focus({preventScroll:true});
- else if(state==='root')$('compact-root').querySelector('button').focus({preventScroll:true});
+ else if(state==='root'){const firstButton=$('touch-root-list').querySelector('button');firstButton?.focus({preventScroll:true});}
  else $('compact-back').focus({preventScroll:true});
 }
 function closeCompact(restoreFocus=true){
@@ -171,20 +169,71 @@ function closeCompact(restoreFocus=true){
 $('hamburger').addEventListener('click',()=>openCompact('root'));
 $('compact-back').addEventListener('click',()=>openCompact(compactParent));
 $('compact-close').addEventListener('click',()=>closeCompact());
-qa('[data-compact-open]').forEach(b=>b.addEventListener('click',()=>openCompact(b.dataset.compactOpen)));
-qa('[data-compact-service]').forEach(b=>b.addEventListener('click',()=>openCompact('service',b.dataset.compactService)));
-$('compact-cta').addEventListener('click',()=>closeCompact(false));
 document.addEventListener('keydown',e=>{
  if($('compact-menu').hidden)return;
  if(e.key==='Escape'){e.preventDefault();closeCompact();return;}
  if(e.key==='Tab'){
-  const focusable=qa('#compact-menu button, #compact-menu a[href]').filter(el=>el.getClientRects().length);
+  const focusable=qa('#compact-menu button, #compact-menu a[href], #compact-menu input').filter(el=>el.getClientRects().length);
   const first=focusable[0],last=focusable[focusable.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  }
 });
 compactMedia.addEventListener('change',e=>{if(e.matches){closeMenu();}else{closeCompact(false);openMenu('services','manual','Creative Agency');}});
+
+// Shared tablet and mobile lists, with identical search and direct links.
+const touchRootItems=[
+ ['Tech Stack','open','tech'],
+ ['Services','open','services'],
+ ['Industries','open','industries'],
+ ['Insights','open','insights'],
+ ['About us','open','about'],
+ ['Careers','external','/careers']
+];
+const touchServiceItems=[
+ ['AI & Data','service','AI & Data'],
+ ['Application Services','service','Application Development'],
+ ['Cloud','service','Cloud'],
+ ['Creative Agency','agency'],
+ ['Cybersecurity','service','Cybersecurity'],
+ ['Digital Transformation','service','Digital Transformation'],
+ ['Software Engineering','service','Software Engineering'],
+ ['CRM & ERP Solutions','service','CRM & ERP Solutions'],
+ ['Staff Augmentation','service','Staff Augmentation'],
+ ['Support Services','service','Support Services'],
+ ['All services','external','/services']
+];
+function makeTouchRow([title,kind,path]){
+ if(kind==='agency'){
+  const a=document.createElement('a');a.textContent=title;
+  a.href=safeUrl(copy.url)||agencyHome;a.dataset.touchAgency='true';
+  a.addEventListener('click',()=>closeCompact(false));return a;
+ }
+ if(kind==='external')return compactExternal(title,path);
+ const b=document.createElement('button');b.type='button';b.textContent=title;
+ b.addEventListener('click',()=>kind==='service'?openCompact('service',path):openCompact(path));
+ return b;
+}
+function renderTouchList(level,query=''){
+ const q=query.trim().toLowerCase();
+ const items=level==='services'?touchServiceItems:(q?[...touchRootItems,...touchServiceItems]:touchRootItems);
+ const matching=items.filter(([title])=>title.toLowerCase().includes(q));
+ const list=$('touch-'+level+'-list');
+ list.replaceChildren(...matching.map(makeTouchRow));
+ if(!matching.length){const empty=document.createElement('p');empty.className='touch-search-empty';empty.textContent='No results';list.append(empty);}
+}
+function resetTouchList(level){
+ const input=$('touch-'+level+'-search');input.value='';
+ renderTouchList(level);
+ $('touch-'+level+'-list').parentElement.scrollTop=0;
+}
+for(const level of ['root','services']){
+ renderTouchList(level);
+ $('touch-'+level+'-search').addEventListener('input',e=>{
+  renderTouchList(level,e.target.value);
+  $('touch-'+level+'-list').parentElement.scrollTop=0;
+ });
+}
 
 function closeLanguage(){$('language-menu').hidden=true;$('lang-button').setAttribute('aria-expanded','false')}
 $('lang-button').addEventListener('click',()=>{const open=$('language-menu').hidden;closeMenu();$('language-menu').hidden=!open;$('lang-button').setAttribute('aria-expanded',String(open));});
@@ -197,6 +246,6 @@ window.addEventListener('hashchange',route);
 $('agency-cta').addEventListener('click',()=>{if(!safeUrl(copy.url))closeMenu()});
 function fillEditor(values){$('title-input').value=values.title;$('body-input').value=values.description;$('cta-input').value=values.cta;$('url-input').value=values.url;}
 function edit(){closeMenu();fillEditor(copy);$('editor').showModal();}
-$('edit-copy').addEventListener('click',edit);$('close-editor').addEventListener('click',()=>$('editor').close());$('reset-copy').addEventListener('click',()=>fillEditor(defaults));$('editor-form').addEventListener('submit',e=>{e.preventDefault();const u=$('url-input').value.trim();if(u&&!safeUrl(u)){$('url-input').setCustomValidity('Enter a valid HTTPS or HTTP URL.');$('url-input').reportValidity();return;}$('url-input').setCustomValidity('');copy={title:$('title-input').value.trim(),description:$('body-input').value.trim(),cta:$('cta-input').value.trim(),url:u};try{localStorage.setItem('andersenCurrentMenuCopy',JSON.stringify({...copy,routeVersion:2}));}catch{}applyCopy();$('editor').close();if(location.hash!=='#creative-agency'){window.scrollTo(0,0);if(compactMedia.matches)openCompact('creative');else openMenu('services','manual','Creative Agency');}});
+$('edit-copy').addEventListener('click',edit);$('close-editor').addEventListener('click',()=>$('editor').close());$('reset-copy').addEventListener('click',()=>fillEditor(defaults));$('editor-form').addEventListener('submit',e=>{e.preventDefault();const u=$('url-input').value.trim();if(u&&!safeUrl(u)){$('url-input').setCustomValidity('Enter a valid HTTPS or HTTP URL.');$('url-input').reportValidity();return;}$('url-input').setCustomValidity('');copy={title:$('title-input').value.trim(),description:$('body-input').value.trim(),cta:$('cta-input').value.trim(),url:u};try{localStorage.setItem('andersenCurrentMenuCopy',JSON.stringify({...copy,routeVersion:2}));}catch{}applyCopy();$('editor').close();if(location.hash!=='#creative-agency'){window.scrollTo(0,0);if(compactMedia.matches)openCompact('services');else openMenu('services','manual','Creative Agency');}});
 $('url-input').addEventListener('input',()=>$('url-input').setCustomValidity(''));
 applyCopy();route();if(location.hash!=='#creative-agency'&&!compactMedia.matches)openMenu('services','manual','Creative Agency');
