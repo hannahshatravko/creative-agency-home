@@ -398,8 +398,7 @@ html.nav-hidden .chapter-nav { top: calc(env(safe-area-inset-top, 0px) + 12px); 
 /* Keep the chapter stack below the fixed header and the following footer. */
 .case-hero { padding-top: 160px; }
 .case-back { margin-bottom: 40px; min-height: 44px; }
-.case-return { margin-top: var(--block-gap); min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
-.case-return:hover { color: var(--accent); }
+.case-return { margin-top: var(--block-gap); min-height: 44px; }
 .case-page main { position: relative; z-index: 1; }
 .case-page .site-footer { z-index: 2; }
 

@@ -25,12 +25,7 @@
   <div class="andersen-strip" data-figma="512:12721">
     <p class="t-caption-xs andersen-strip__text">Andersen Creative Agency is part of Andersen, a global software development company <a class="andersen-strip__link" href="https://andersenlab.com" target="_blank" rel="noopener">andersenlab.com</a></p>
   </div>
-  <div class="progressive-blur is-hidden" aria-hidden="true">
-    <div class="progressive-blur__layer is--1"></div>
-    <div class="progressive-blur__layer is--2"></div>
-    <div class="progressive-blur__layer is--3"></div>
-  </div>
-  <header class="site-header" data-header-theme="dark" data-figma="192:1021">
+  <header class="site-header" data-figma="192:1021">
     <a href="${base || '#top'}" class="site-header__logo" aria-label="Andersen Creative Agency, home"><span class="t-logo-andersen">Andersen</span><span class="t-logo-creative-agency">Creative Agency</span></a>
     <nav class="site-header__menu" aria-label="Main">
       <!-- To restore the desktop and mobile dropdown, uncomment the block and skip What we do in the header loop. -->
@@ -47,7 +42,7 @@
       ${navigation.map(({ label, href, headerHref }) => link(label, headerHref || href, 'nav-item t-body-m-tight')).join('')}
     </nav>
     <div class="site-header__right">
-      <a href="${contact}" class="btn btn--primary btn--s site-header__cta" tabindex="-1"><span class="btn__label t-button-s">Book a call</span><span class="btn__icon"><svg class="btn__arrow" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="${contact}" class="btn btn--primary btn--s site-header__cta"><span class="btn__label t-button-s">Book a call</span><span class="btn__icon"><svg class="btn__arrow" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </header>
   <a href="#top" class="to-top" aria-label="Back to top"><svg class="to-top__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16.500v-13M4.500 9 10 3.500 15.500 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`);
@@ -81,7 +76,7 @@
     </div>
     <div class="bottom">
       <p class="t-body-s">© 2026 Andersen Creative Agency</p>
-      <a href="#" class="footer-link t-body-s"><span class="roll" data-roll>Privacy Policy</span></a>
+      <a href="#" class="u-link t-body-s">Privacy Policy</a>
     </div>
   </footer>`);
 
