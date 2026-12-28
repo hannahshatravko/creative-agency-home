@@ -98,6 +98,8 @@
 #challenges .heading .t-body-xl{max-width:421px}
 .pain-rays{position:absolute;left:-78.87px;top:0;width:1309.52px;height:499.89px}
 .one-team-glow{position:absolute;right:16px;top:6px;width:528px;height:528px}
+/* wider than the 1440 layout: the rays stretch to keep reaching the glow on the right (it is pinned to the right edge) */
+@media (min-width:1441px){.pain-rays{width:calc(100% - 130.48px)}}
 @media (max-width:1023px){
   .pain-rays{width:960px;height:366px}
   .one-team-glow{right:-130px;top:-150px;width:400px;height:400px}
