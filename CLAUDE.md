@@ -12,6 +12,7 @@ Static site: plain HTML, CSS and JS. No build step. Read this before changing an
 - `css/case.css`: case study pages only
 - `js/site-layout.js` supplies the Andersen strip, header, Back to top, footer, office details and navigation links on every page
 - `js/site-menu.js` handles the menu, `js/site-chrome.js` manages header and Back to top behaviour, and `js/site-motion.js` provides shared scrolling and reveals
+- `js/side-rays.js` draws the sun rays in the homepage hero. They follow the cursor; settings are at the top of the file
 - `js/main.js` handles the homepage and About stack. `js/case-motion.js` handles case chapters and films
 - `assets/`: fonts, logos, photos, video
 
