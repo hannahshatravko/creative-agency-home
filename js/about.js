@@ -2,18 +2,62 @@
 (() => {
   const still = /[?&]static/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Hero: the beams light up one after another around the point where they meet.
-     Same timing and easing as the homepage ray. */
-  const beams = document.querySelector('.hero-beams__image');
-  if (beams && window.gsap && !still) {
-    const sweep = { a: -40 };
-    const setMask = () => {
-      beams.style.webkitMaskImage = beams.style.maskImage =
-        `conic-gradient(from 225deg at 45% 52%, #000 0deg, #000 ${sweep.a}deg, transparent ${sweep.a + 40}deg)`;
+  /* Hero prism: the ray comes in from the lower left, breaks in the prism into three beams,
+     then a spark keeps running up the ray and splits in three, lighting each beam as it passes. */
+  const prism = document.querySelector('[data-prism]');
+  if (prism && window.gsap && !still) {
+    prism.classList.add('is-animated');
+    const $ = s => prism.querySelector(s);
+    const inner = $('.prism__in'), outer = $('.prism__out'), atmo = $('.prism__atmo'), junction = $('.prism__junction'), pulse = $('.prism__pulse');
+    const J = [195, 232];
+    const paths = { in: [[-60, 368], J], up: [J, [332, -50]], diag: [J, [475, 78]], right: [J, [478, 256]] };
+    const reveal = (el, cx, cy, r) => {
+      const k = prism.offsetWidth / 421, edge = 70 * k;
+      const m = `radial-gradient(circle at ${cx / 4.21}% ${cy / 4.44}%, #000 ${Math.max(0, r * k - edge)}px, transparent ${r * k}px)`;
+      el.style.webkitMaskImage = el.style.maskImage = m;
     };
-    setMask();
-    gsap.to(sweep, { a: 360, duration: 2.6, delay: .15, ease: 'power2.inOut', onUpdate: setMask,
-      onComplete: () => { beams.style.webkitMaskImage = beams.style.maskImage = 'none'; } });
+    const show = { a: 0, b: 0 };
+    const paintReveal = () => { reveal(inner, -60, 368, show.a); reveal(outer, J[0], J[1], show.b); };
+    paintReveal();
+    const hiIn = $('.prism__hi--in'), hiOut = $('.prism__hi--out'), spots = {};
+    const spot = (x, y, r) => `radial-gradient(circle at ${x / 4.21}% ${y / 4.44}%, #000 0, rgba(0,0,0,.55) ${r * .45}px, transparent ${r}px)`;
+    const paintSpots = () => {
+      const k = prism.offsetWidth / 421, on = Object.entries(spots);
+      const m = keys => keys.map(n => spots[n]).filter(Boolean).map(([x, y]) => spot(x, y, 70 * k)).join(',') || 'linear-gradient(transparent,transparent)';
+      hiIn.style.webkitMaskImage = hiIn.style.maskImage = m(['in']);
+      hiOut.style.webkitMaskImage = hiOut.style.maskImage = m(['up', 'diag', 'right']);
+    };
+    const move = (key, t) => {
+      const [[x1, y1], [x2, y2]] = paths[key], x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+      const dot = $(`[data-dot="${key}"]`);
+      dot.style.left = x / 4.21 + '%'; dot.style.top = y / 4.44 + '%';
+      spots[key] = t >= 0 && t <= 1.05 ? [x, y] : null;
+      paintSpots();
+    };
+    const run = (keys, dur, ease) => {
+      const o = { t: 0 };
+      return gsap.to(o, { t: 1, duration: dur, ease, onUpdate: () => keys.forEach(k => move(k, o.t)) });
+    };
+    const dots = k => $(`[data-dot="${k}"]`);
+    const intro = gsap.timeline({ delay: .2 })
+      .to(atmo, { opacity: 1, duration: 1.4, ease: 'power1.out' }, 0)
+      .to(show, { a: 360, duration: 1.1, ease: 'power2.in', onUpdate: paintReveal }, 0)
+      .fromTo(junction, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .6, ease: 'back.out(3)' }, 1)
+      .to(show, { b: 380, duration: 1.3, ease: 'power2.out', onUpdate: paintReveal,
+        onComplete: () => { inner.style.webkitMaskImage = inner.style.maskImage = outer.style.webkitMaskImage = outer.style.maskImage = 'none'; } }, 1.05)
+      .to(pulse, { opacity: 1, duration: .01 }, 2.3);
+    const loop = gsap.timeline({ repeat: -1, repeatDelay: 1.1, paused: true })
+      .set(dots('in'), { opacity: 1 })
+      .add(run(['in'], 1.4, 'power1.in'))
+      .set(dots('in'), { opacity: 0 })
+      .to(junction, { scale: 1.25, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }, '>-0.05')
+      .set(['up', 'diag', 'right'].map(dots), { opacity: 1 }, '<')
+      .add(run(['up', 'diag', 'right'], 1.8, 'power1.out'), '<')
+      .to(['up', 'diag', 'right'].map(dots), { opacity: 0, duration: .8, ease: 'power1.in' }, '>-0.9')
+      .call(() => Object.keys(paths).forEach(k => move(k, -9)));
+    intro.add(() => loop.play(), 2.4);
+    // sleep while the hero is out of sight
+    new IntersectionObserver(([e]) => { if (intro.progress() === 1) e.isIntersecting ? loop.resume() : loop.pause(); }).observe(prism);
   }
 
   /* Who you work with: once, when the block comes into view, the curve is drawn,
