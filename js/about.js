@@ -31,13 +31,33 @@
     const P = ([x, y]) => [sx + (x - X0) * u, sy + (y - Y0) * u];
     const ready = img => img.complete && img.naturalWidth > 0;
 
+    // On phones the prism turns and moves so that the ray comes in from the bottom left corner of the screen
+    const phone = matchMedia('(max-width: 767px)');
+    let bottomFor = 0, bottom = 0;                                // kept per width: the mobile bar must not move the ray
     const size = () => {
       dpr = Math.min(devicePixelRatio || 1, 1.5);
-      const hr = hero.getBoundingClientRect(), pr = prism.getBoundingClientRect(), st = stage.getBoundingClientRect();
-      [cv, acc].forEach(c => Object.assign(c.style, { left: hr.left - pr.left + 'px', top: hr.top - pr.top + 'px', width: hr.width + 'px', height: hr.height + 'px' }));
-      cw = cv.width = Math.round(hr.width * dpr); ch = cv.height = Math.round(hr.height * dpr);
-      acc.width = off.width = Math.round(hr.width * RS); acc.height = off.height = Math.round(hr.height * RS);
-      u = st.width / SW * dpr; sx = (st.left - hr.left) * dpr; sy = (st.top - hr.top) * dpr; sw = st.width * dpr; sh = st.height * dpr;
+      const W = hero.offsetWidth, Hh = hero.offsetHeight;
+      const L = prism.offsetLeft, T = prism.offsetTop, ox = prism.offsetWidth * .4632, oy = prism.offsetHeight * .5225;
+      let th = 0, dx = 0, dy = 0;
+      if (phone.matches) {
+        if (bottomFor !== W) { bottomFor = W; bottom = Math.min(Hh, innerHeight); }
+        // the junction stays where it is in the layout above the heading, the ray is turned to reach the corner
+        const jx = W * .62, jy = bottom * .3;
+        th = Math.atan2(jy - bottom, jx) - Math.atan2(J[1] - 367, J[0] + 55);
+        dx = jx - (L + ox); dy = jy - (T + oy);
+        prism.style.transformOrigin = `${ox}px ${oy}px`;
+        prism.style.transform = `translate(${dx}px,${dy}px) rotate(${th}rad)`;
+      } else prism.style.transform = '';
+      // the hero's corners in the prism's own (turned) coordinates give the canvas box
+      const c = Math.cos(-th), s = Math.sin(-th);
+      const pts = [[0, 0], [W, 0], [0, Hh], [W, Hh]].map(([x, y]) => { const a = x - L - ox - dx, b = y - T - oy - dy; return [ox + a * c - b * s, oy + a * s + b * c]; });
+      const cl = Math.min(...pts.map(p => p[0])), ct = Math.min(...pts.map(p => p[1]));
+      const cwi = Math.max(...pts.map(p => p[0])) - cl, chi = Math.max(...pts.map(p => p[1])) - ct;
+      [cv, acc].forEach(el => Object.assign(el.style, { left: cl + 'px', top: ct + 'px', width: cwi + 'px', height: chi + 'px' }));
+      cw = cv.width = Math.round(cwi * dpr); ch = cv.height = Math.round(chi * dpr);
+      acc.width = off.width = Math.round(cwi * RS); acc.height = off.height = Math.round(chi * RS);
+      u = stage.offsetWidth / SW * dpr; sx = (stage.offsetLeft - cl) * dpr; sy = (stage.offsetTop - ct) * dpr;
+      sw = stage.offsetWidth * dpr; sh = stage.offsetHeight * dpr;
       spot.width = Math.ceil(WW * u); spot.height = Math.ceil(WH * u);
       draw();
     };
