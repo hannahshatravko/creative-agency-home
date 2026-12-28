@@ -8,7 +8,7 @@
   if (prism && window.gsap && !still) {
     prism.classList.add('is-animated');
     const $ = s => prism.querySelector(s);
-    const inner = $('.prism__in'), outer = $('.prism__out'), atmo = $('.prism__atmo'), junction = $('.prism__junction'), pulse = $('.prism__pulse');
+    const inner = $('.prism__in'), outer = $('.prism__out'), atmo = $('.prism__atmo'), junction = $('.prism__junction');
     const hiIn = $('.prism__hi--in'), hiOut = $('.prism__hi--out');
     // Figma units of the 421x444 frame; the wide layers start at (-800,-850) and are 2100x1650 units
     const J = [195, 232];
@@ -24,36 +24,36 @@
       setMask(outer, `radial-gradient(circle at ${at(...J)}, #000 ${Math.max(0, show.b * k - soft)}px, transparent ${show.b * k}px)`);
     };
     paintReveal();
+    // the light is a thin pale copy of the beam cores, shown only in a short trail behind a moving head,
+    // so it lights the beam itself instead of floating over it
     const spots = {};
     const paintSpots = () => {
-      const r = 80 * unit();
-      const m = keys => keys.map(n => spots[n]).filter(Boolean)
-        .map(([x, y]) => `radial-gradient(circle at ${at(x, y)}, #000 0, rgba(0,0,0,.55) ${r * .45}px, transparent ${r}px)`).join(',') || 'linear-gradient(transparent,transparent)';
+      const k = unit();
+      const m = keys => keys.flatMap(n => spots[n] || []).join(',') || 'linear-gradient(transparent,transparent)';
       setMask(hiIn, m(['in'])); setMask(hiOut, m(['up', 'diag', 'right']));
     };
     const move = (key, t) => {
-      const [[x1, y1], [x2, y2]] = paths[key], x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
-      const dot = $(`[data-dot="${key}"]`);
-      dot.style.left = x / 4.21 + '%'; dot.style.top = y / 4.44 + '%';
-      dot.style.transform = `translate(-50%, -50%) rotate(${Math.atan2(y2 - y1, x2 - x1)}rad)`;
-      spots[key] = t >= 0 && t <= 1 ? [x, y] : null;
+      const [[x1, y1], [x2, y2]] = paths[key], len = Math.hypot(x2 - x1, y2 - y1), k = unit();
+      if (t < 0 || t > 1.15) { spots[key] = null; return; }
+      const trail = [];
+      for (let i = 0; i < 7; i++) {
+        const tt = t - i * 16 / len;            // a point every 16 units behind the head
+        if (tt < 0 || tt > 1) continue;
+        const x = x1 + (x2 - x1) * tt, y = y1 + (y2 - y1) * tt, a = (1 - i / 7) * .9;
+        trail.push(`radial-gradient(circle at ${at(x, y)}, rgba(0,0,0,${a.toFixed(2)}) 0, transparent ${30 * k}px)`);
+      }
+      spots[key] = trail;
     };
-    const run = (keys, dur, ease) => { const o = { t: 0 }; return gsap.to(o, { t: 1, duration: dur, ease, onUpdate: () => { keys.forEach(k => move(k, o.t)); paintSpots(); } }); };
-    const dots = k => $(`[data-dot="${k}"]`);
+    const run = (keys, dur, ease) => { const o = { t: 0 }; return gsap.to(o, { t: 1.15, duration: dur, ease, onUpdate: () => { keys.forEach(k => move(k, o.t)); paintSpots(); } }); };
     const intro = gsap.timeline({ delay: .2 })
       .to(atmo, { opacity: 1, duration: 2.6, ease: 'sine.inOut' }, 0)
       .to(show, { a: 480, duration: 1.8, ease: 'sine.inOut', onUpdate: paintReveal }, 0)
       .fromTo(junction, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'sine.inOut' }, .95)
       .to(show, { b: 1300, duration: 3, ease: 'sine.inOut', onUpdate: paintReveal,
-        onComplete: () => { setMask(inner, 'none'); setMask(outer, 'none'); } }, 1.1)
-      .to(pulse, { opacity: 1, duration: .01 }, 4.2);
+        onComplete: () => { setMask(inner, 'none'); setMask(outer, 'none'); } }, 1.1);
     const loop = gsap.timeline({ repeat: -1, repeatDelay: .3, paused: true })
-      .fromTo(dots('in'), { opacity: 0 }, { opacity: 1, duration: .4, ease: 'sine.inOut' })
-      .add(run(['in'], 1.5, 'sine.in'), 0)
-      .set(dots('in'), { opacity: 0 })
-      .set(['up', 'diag', 'right'].map(dots), { opacity: 1 })
-      .add(run(['up', 'diag', 'right'], 1.9, 'sine.out'))
-      .to(['up', 'diag', 'right'].map(dots), { opacity: 0, duration: .9, ease: 'sine.inOut' }, '>-1')
+      .add(run(['in'], 1.5, 'sine.in'))
+      .add(run(['up', 'diag', 'right'], 2.1, 'sine.out'), '-=0.2')
       .call(() => { Object.keys(paths).forEach(k => move(k, -9)); paintSpots(); });
     intro.add(() => loop.play(), 4.4);
     // sleep while the hero is out of sight
