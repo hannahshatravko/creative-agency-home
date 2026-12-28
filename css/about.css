@@ -14,7 +14,7 @@
 /* the beams are drawn on a much larger canvas so they run far past the window at every width */
 .prism__wide{opacity:.9;inset:auto;left:-190.02%;top:-191.44%;width:498.81%;height:371.62%;max-width:none}
 .prism__hi{-webkit-mask-image:radial-gradient(circle at -50% -50%,#000,transparent 1px);mask-image:radial-gradient(circle at -50% -50%,#000,transparent 1px)}
-.prism__junction{transform-origin:46.3% 52.3%}
+.prism__junction{transform-origin:46.32% 52.25%}
 /* the spark: almost white with a red tint, never yellow */
 .prism__pulse span{position:absolute;left:0;top:0;width:6%;aspect-ratio:1;margin:-3% 0 0 -3%;border-radius:50%;opacity:0;
   background:radial-gradient(closest-side,#FFF2EF 0,#FFC9BE 18%,rgba(255,130,105,.6) 36%,rgba(255,74,43,.26) 62%,rgba(255,74,43,0) 100%)}
