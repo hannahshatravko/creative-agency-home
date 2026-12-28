@@ -115,8 +115,12 @@
       ticking = false;
       const r = principles.getBoundingClientRect(), vh = innerHeight;
       // starts when the block enters the lower part of the window, ends before it reaches the top third
-      const span = vertical.matches ? r.height + vh * .2 : vh * .55;
-      const p = still ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / span));
+      // starts only once the principle texts are on screen: desktop when the whole row is visible,
+      // mobile when the first principle is visible, then follows the text down
+      const first = items[0].getBoundingClientRect();
+      const start = vertical.matches ? first.bottom + 24 - r.top : r.height + 24;
+      const span = vertical.matches ? r.height - start + vh * .45 : vh * .45;
+      const p = still ? 1 : Math.min(1, Math.max(0, (vh - r.top - start) / span));
       principles.style.setProperty('--p', p.toFixed(4));
       items.forEach((item, i) => {
         const at = vertical.matches ? (item.offsetTop + 8) / principles.offsetHeight : i / items.length + .02;
