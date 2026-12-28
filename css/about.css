@@ -16,8 +16,9 @@
 .prism__hi{-webkit-mask-image:radial-gradient(circle at -50% -50%,#000,transparent 1px);mask-image:radial-gradient(circle at -50% -50%,#000,transparent 1px)}
 .prism__junction{transform-origin:46.32% 52.25%}
 /* the spark: almost white with a red tint, never yellow */
-.prism__pulse span{position:absolute;left:0;top:0;width:6%;aspect-ratio:1;margin:-3% 0 0 -3%;border-radius:50%;opacity:0;
-  background:radial-gradient(closest-side,#FFF2EF 0,#FFC9BE 18%,rgba(255,130,105,.6) 36%,rgba(255,74,43,.26) 62%,rgba(255,74,43,0) 100%)}
+/* stretched along the beam (rotated in JS), so it reads as light running, not a dot */
+.prism__pulse span{position:absolute;left:0;top:0;width:24%;height:4%;border-radius:50%;opacity:0;
+  background:radial-gradient(closest-side,#FFF6F4 0,#FFDCD4 28%,rgba(255,165,145,.8) 48%,rgba(255,95,68,.32) 72%,rgba(255,74,43,0) 100%)}
 .prism.is-animated .prism__atmo,.prism.is-animated .prism__junction,.prism.is-animated .prism__pulse{opacity:0}
 .prism:not(.is-animated) .prism__hi{display:none}
 @media (max-width:1023px){.hero-beams{right:-140px;top:-40px;width:760px}}

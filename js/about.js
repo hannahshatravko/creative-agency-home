@@ -35,6 +35,7 @@
       const [[x1, y1], [x2, y2]] = paths[key], x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
       const dot = $(`[data-dot="${key}"]`);
       dot.style.left = x / 4.21 + '%'; dot.style.top = y / 4.44 + '%';
+      dot.style.transform = `translate(-50%, -50%) rotate(${Math.atan2(y2 - y1, x2 - x1)}rad)`;
       spots[key] = t >= 0 && t <= 1 ? [x, y] : null;
     };
     const run = (keys, dur, ease) => { const o = { t: 0 }; return gsap.to(o, { t: 1, duration: dur, ease, onUpdate: () => { keys.forEach(k => move(k, o.t)); paintSpots(); } }); };
@@ -46,13 +47,13 @@
       .to(show, { b: 1300, duration: 3, ease: 'sine.inOut', onUpdate: paintReveal,
         onComplete: () => { setMask(inner, 'none'); setMask(outer, 'none'); } }, 1.1)
       .to(pulse, { opacity: 1, duration: .01 }, 4.2);
-    const loop = gsap.timeline({ repeat: -1, repeatDelay: 1.4, paused: true })
-      .fromTo(dots('in'), { opacity: 0 }, { opacity: 1, duration: .6, ease: 'sine.inOut' })
-      .add(run(['in'], 2.4, 'sine.in'), 0)
+    const loop = gsap.timeline({ repeat: -1, repeatDelay: .3, paused: true })
+      .fromTo(dots('in'), { opacity: 0 }, { opacity: 1, duration: .4, ease: 'sine.inOut' })
+      .add(run(['in'], 1.5, 'sine.in'), 0)
       .set(dots('in'), { opacity: 0 })
       .set(['up', 'diag', 'right'].map(dots), { opacity: 1 })
-      .add(run(['up', 'diag', 'right'], 3, 'sine.out'))
-      .to(['up', 'diag', 'right'].map(dots), { opacity: 0, duration: 1.4, ease: 'sine.inOut' }, '>-1.5')
+      .add(run(['up', 'diag', 'right'], 1.9, 'sine.out'))
+      .to(['up', 'diag', 'right'].map(dots), { opacity: 0, duration: .9, ease: 'sine.inOut' }, '>-1')
       .call(() => { Object.keys(paths).forEach(k => move(k, -9)); paintSpots(); });
     intro.add(() => loop.play(), 4.4);
     // sleep while the hero is out of sight
