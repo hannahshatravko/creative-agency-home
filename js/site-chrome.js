@@ -2,14 +2,13 @@
 (() => {
   const root = document.documentElement;
   const header = document.querySelector('.site-header');
+  const chapters = document.querySelector('.chapter-nav');
   const blur = document.querySelector('.progressive-blur');
   const toTop = document.querySelector('.to-top');
-  const cta = header.querySelector('.site-header__cta');
   const hero = document.querySelector('main > section');
   const heroCta = hero?.querySelector('.buttons .btn');
   const next = hero?.nextElementSibling;
   const zones = [...document.querySelectorAll('main [data-theme], main [data-theme-zone], .site-footer')];
-  const updateVisibility = AgencyMotion.trackHeader(header);
 
   // Only handle shared anchors. Sticky sections and case chapters know their own positions.
   document.addEventListener('click', event => {
@@ -35,20 +34,23 @@
   }
 
   function update() {
-    updateVisibility();
     const probe = header.offsetTop + header.offsetHeight;
     const nextTop = next?.getBoundingClientRect().top ?? Infinity;
     const ctaBottom = heroCta?.getBoundingClientRect().bottom;
-    // Cases keep the header action visible from the start.
-    const showCta = !heroCta || ctaBottom < probe || nextTop < ctaBottom;
-    header.classList.toggle('has-cta', showCta);
-    cta.tabIndex = showCta ? 0 : -1;
+    // At the end of a case the footer pushes the sticky chapter links under the header.
+    if (chapters) {
+      const stickyTop = parseFloat(getComputedStyle(chapters).top);
+      chapters.classList.toggle('is-covered', Math.round(chapters.getBoundingClientRect().top) < stickyTop);
+    }
     blur.classList.toggle('is-hidden', scrollY < 8);
     root.classList.toggle('strip-hidden', scrollY > 8 && (!heroCta || nextTop < innerHeight));
     const theme = themeAt(probe);
     if (header.dataset.headerTheme !== theme) header.dataset.headerTheme = theme;
 
-    const visible = heroCta ? showCta : scrollY > innerHeight / 2;
+    // The next section can cover the sticky hero before its button scrolls out.
+    const visible = heroCta
+      ? ctaBottom < probe || nextTop < ctaBottom
+      : scrollY > innerHeight / 2;
     toTop.classList.toggle('is-visible', visible);
     toTop.classList.toggle('is-raised', scrollY + innerHeight > root.scrollHeight - 90);
     if (visible) {
