@@ -40,21 +40,21 @@
     const run = (keys, dur, ease) => { const o = { t: 0 }; return gsap.to(o, { t: 1, duration: dur, ease, onUpdate: () => { keys.forEach(k => move(k, o.t)); paintSpots(); } }); };
     const dots = k => $(`[data-dot="${k}"]`);
     const intro = gsap.timeline({ delay: .2 })
-      .to(atmo, { opacity: 1, duration: 1.6, ease: 'power1.out' }, 0)
-      .to(show, { a: 900, duration: 1.6, ease: 'power2.in', onUpdate: paintReveal }, 0)
-      .fromTo(junction, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .7, ease: 'power2.out' }, 1.35)
-      .to(show, { b: 1300, duration: 2, ease: 'power2.out', onUpdate: paintReveal,
-        onComplete: () => { setMask(inner, 'none'); setMask(outer, 'none'); } }, 1.4)
-      .to(pulse, { opacity: 1, duration: .01 }, 3);
-    const loop = gsap.timeline({ repeat: -1, repeatDelay: 1.1, paused: true })
-      .set(dots('in'), { opacity: 1 })
-      .add(run(['in'], 1.4, 'power1.in'))
+      .to(atmo, { opacity: 1, duration: 2.6, ease: 'sine.inOut' }, 0)
+      .to(show, { a: 900, duration: 2.4, ease: 'sine.inOut', onUpdate: paintReveal }, 0)
+      .fromTo(junction, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'sine.inOut' }, 1.8)
+      .to(show, { b: 1300, duration: 3, ease: 'sine.inOut', onUpdate: paintReveal,
+        onComplete: () => { setMask(inner, 'none'); setMask(outer, 'none'); } }, 1.9)
+      .to(pulse, { opacity: 1, duration: .01 }, 4.8);
+    const loop = gsap.timeline({ repeat: -1, repeatDelay: 1.4, paused: true })
+      .fromTo(dots('in'), { opacity: 0 }, { opacity: 1, duration: .6, ease: 'sine.inOut' })
+      .add(run(['in'], 2.4, 'sine.in'), 0)
       .set(dots('in'), { opacity: 0 })
       .set(['up', 'diag', 'right'].map(dots), { opacity: 1 })
-      .add(run(['up', 'diag', 'right'], 1.8, 'power1.out'))
-      .to(['up', 'diag', 'right'].map(dots), { opacity: 0, duration: .8, ease: 'power1.in' }, '>-0.9')
+      .add(run(['up', 'diag', 'right'], 3, 'sine.out'))
+      .to(['up', 'diag', 'right'].map(dots), { opacity: 0, duration: 1.4, ease: 'sine.inOut' }, '>-1.5')
       .call(() => { Object.keys(paths).forEach(k => move(k, -9)); paintSpots(); });
-    intro.add(() => loop.play(), 3.1);
+    intro.add(() => loop.play(), 5);
     // sleep while the hero is out of sight
     new IntersectionObserver(([e]) => { if (intro.progress() === 1) e.isIntersecting ? loop.resume() : loop.pause(); }).observe(prism);
   }

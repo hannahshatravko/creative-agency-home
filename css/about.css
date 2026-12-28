@@ -17,7 +17,7 @@
 .prism__junction{transform-origin:46.3% 52.3%}
 /* the spark: almost white with a red tint, never yellow */
 .prism__pulse span{position:absolute;left:0;top:0;width:6%;aspect-ratio:1;margin:-3% 0 0 -3%;border-radius:50%;opacity:0;
-  background:radial-gradient(closest-side,#FFFAF8 0,#FFE6E0 16%,rgba(255,180,165,.7) 32%,rgba(255,95,68,.28) 60%,rgba(255,74,43,0) 100%)}
+  background:radial-gradient(closest-side,#FFF2EF 0,#FFC9BE 18%,rgba(255,130,105,.6) 36%,rgba(255,74,43,.26) 62%,rgba(255,74,43,0) 100%)}
 .prism.is-animated .prism__atmo,.prism.is-animated .prism__junction,.prism.is-animated .prism__pulse{opacity:0}
 .prism:not(.is-animated) .prism__hi{display:none}
 @media (max-width:1023px){.hero-beams{right:-140px;top:-40px;width:760px}}
