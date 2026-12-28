@@ -79,7 +79,7 @@
     </div>
     <div class="bottom">
       <p class="t-body-s">© 2026 Andersen Creative Agency</p>
-      <a href="#" class="footer-link t-body-s"><span class="roll" data-roll>Privacy Policy</span></a>
+      <a href="https://andersenlab.com/privacy-policy/us" class="footer-link t-body-s" target="_blank" rel="noopener"><span class="roll" data-roll>Privacy Policy</span></a>
     </div>
   </footer>`);
 
