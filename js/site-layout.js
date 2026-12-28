@@ -8,7 +8,9 @@
     { label: 'What we do', href: base + '#services', headerHref: services },
     // The Work link always targets the homepage, even on cases with their own #results.
     { label: 'Work', href: base + '#results' },
-    { label: 'About', href: main.classList.contains('about-page') ? '#top' : base + 'about/' },
+    // About page is on hold (28.12): the link scrolls to Who we are on the homepage.
+    // The page itself stays in about/ and in branch claude/about-storytelling.
+    { label: 'About', href: main.classList.contains('about-page') ? '#top' : base + '#about' },
   ];
 
   const email = 'i.netaxata@andersenlab.com';
@@ -79,7 +81,7 @@
     </div>
     <div class="bottom">
       <p class="t-body-s">© 2026 Andersen Creative Agency</p>
-      <a href="https://andersenlab.com/privacy-policy/us" class="footer-link t-body-s" target="_blank" rel="noopener"><span class="roll" data-roll>Privacy Policy</span></a>
+      <a href="#" class="footer-link t-body-s"><span class="roll" data-roll>Privacy Policy</span></a>
     </div>
   </footer>`);
 
