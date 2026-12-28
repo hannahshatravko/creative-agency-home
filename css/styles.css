@@ -163,12 +163,10 @@ img{display:block}
 .footer-link .chars{--lh:24px}.footer-link.t-body-s .chars{--lh:21px}
 /* progressive blur under the header (Huge): three masked backdrop-blur layers, strongest at the top */
 .progressive-blur{position:fixed;top:0;left:0;width:100%;height:7.5em;z-index:40;pointer-events:none;isolation:isolate;contain:paint;overflow:hidden;transform:translateZ(0);transition:none}
-/* Keep the hero clear at the top of the page. */
+/* the blur shows at once with the header (a fade made it look late); it goes only after the header has slid away */
 .progressive-blur.is-hidden{opacity:0;transition:opacity .25s ease}
-/* Preserve contrast where the navigation crosses photos or the white contact form. */
-.progressive-blur::after{content:"";position:absolute;inset:0;background:var(--color-ink-900);opacity:.65;
-  -webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);transition:background-color .5s}
-.progressive-blur:has(+ .site-header[data-header-theme="light"])::after{background:var(--color-paper-50)}
+html.nav-hidden .progressive-blur{opacity:0;transition:opacity 0s .42s}
+/* no tint layer over the blur: a solid ink or paper wash turned the header band grey and muddy over colour and light cards */
 /* each layer is only as tall as its visible (unmasked) part: same look, far less area for the browser to blur */
 .progressive-blur__layer{position:absolute;top:0;left:0;right:0;height:100%}
 .progressive-blur .is--2{height:75%}.progressive-blur .is--3{height:50%}
@@ -176,9 +174,10 @@ img{display:block}
 .progressive-blur .is--2{-webkit-backdrop-filter:blur(.375em);backdrop-filter:blur(.375em);-webkit-mask:linear-gradient(#0000 0%,#000 33.333%,#000 66.667%,#0000 100%);mask:linear-gradient(#0000 0%,#000 33.333%,#000 66.667%,#0000 100%)}
 .progressive-blur .is--3{-webkit-backdrop-filter:blur(1.5em);backdrop-filter:blur(1.5em);-webkit-mask:linear-gradient(#000 0%,#000 50%,#0000 100%);mask:linear-gradient(#000 0%,#000 50%,#0000 100%)}
 .site-header__right{width:182px;display:flex;justify-content:flex-end}
-.site-header__cta{transition:background-color .5s,color .5s}
+.site-header__cta{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out),visibility 0s .4s,background-color .5s,color .5s}
+.site-header.has-cta .site-header__cta{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease-out),transform .4s var(--ease-out),visibility 0s,background-color .5s,color .5s}
 /* on light sections the CTA inverts: Primary on light */
-html:not(.menu-open) .site-header[data-header-theme="light"] .site-header__cta{background:var(--color-ink-900);color:var(--color-white);--btn-circle-bg:var(--color-ink-700)}
+.site-header[data-header-theme="light"] .site-header__cta{background:var(--color-ink-900);color:var(--color-white);--btn-circle-bg:var(--color-ink-700)}
 
 /* ---------- Clients marquee ---------- */
 .logos{will-change:transform}
@@ -328,11 +327,15 @@ html.ray-on,html.ray-on a,html.ray-on button,html.ray-on label{cursor:none}
 .andersen-strip__link{color:var(--color-white);font-weight:500;text-decoration:underline;text-underline-offset:2px;margin-left:4px;transition:color .25s}
 .andersen-strip__link:hover{color:var(--color-ember-500)}
 .andersen-strip__link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
-html.strip-hidden .andersen-strip{transform:translateY(-100%);visibility:hidden;transition-delay:0s,.6s}
-.site-header{top:64px;transition:color .5s,top .6s cubic-bezier(.625,.05,0,1)}
+html.strip-hidden .andersen-strip,html.nav-hidden .andersen-strip{transform:translateY(-100%);visibility:hidden;transition-delay:0s,.6s}
+/* The case links follow the same curve as the header so they never cross it. */
+.site-header,.chapter-nav{--nav-motion:.55s var(--ease-out)}
+html.nav-hidden :is(.site-header,.chapter-nav){--nav-motion:.42s cubic-bezier(.625,.05,0,1)}
+.site-header{top:64px;transition:color .5s,top .6s cubic-bezier(.625,.05,0,1),transform var(--nav-motion),opacity .4s var(--fade-ease,var(--ease-out))}
 html.strip-hidden .site-header{top:24px}
+html.nav-hidden .site-header{--fade-ease:ease;transform:translate(-50%,calc(-100% - 32px - env(safe-area-inset-top,0px)));opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){
-  html :is(.site-header,.andersen-strip,.progressive-blur){transition:none}
+  html :is(.site-header,.andersen-strip,.progressive-blur,.chapter-nav){transition:none}
 }
 /* mega menu (Mega menu / What we do 192:1022): directions are titles, only services are links */
 .nav-dropdown{position:static}
