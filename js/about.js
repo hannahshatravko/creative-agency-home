@@ -3,61 +3,71 @@
   const still = /[?&]static/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Hero prism: the ray fades in from the lower left, breaks in the prism into three beams,
-     then a spark keeps running up the ray, splits in three and lights each beam as it passes. */
+     then a thin light keeps running inside the ray and out along the three beams.
+     Only transforms and opacity change while it plays, so nothing big is repainted. */
   const prism = document.querySelector('[data-prism]');
   if (prism && window.gsap && !still) {
     prism.classList.add('is-animated');
-    const $ = s => prism.querySelector(s);
-    const inner = $('.prism__in'), outer = $('.prism__out'), atmo = $('.prism__atmo'), junction = $('.prism__junction');
-    const hiIn = $('.prism__hi--in'), hiOut = $('.prism__hi--out');
-    // Figma units of the 421x444 frame; the wide layers start at (-800,-850) and are 2100x1650 units
-    const J = [195, 232];
+    const stage = prism.querySelector('.prism__stage');
+    const atmo = prism.querySelector('.prism__atmo'), junction = prism.querySelector('.prism__junction');
+    // Figma units: the frame is 421x444, the stage starts at (-600,-560) and is 1300x1260
+    const X0 = -600, Y0 = -560, SW = 1300, J = [195, 232];
+    let u = 1;                                                    // stage px per unit
+    const px = ([x, y]) => [(x - X0) * u, (y - Y0) * u];
     const along = (e, len) => { const dx = e[0] - J[0], dy = e[1] - J[1], l = Math.hypot(dx, dy); return [J[0] + dx / l * len, J[1] + dy / l * len]; };
     const paths = { in: [along([-55, 367], 420), J], up: [J, along([332, -50], 560)], diag: [J, along([475, 78], 560)], right: [J, along([478, 256], 560)] };
-    const at = (x, y) => `${(x + 800) / 21}% ${(y + 850) / 16.5}%`;
-    const setMask = (el, m) => { el.style.webkitMaskImage = el.style.maskImage = m; };
-    const unit = () => prism.offsetWidth / 421;
-    const show = { a: 0, b: 0 };
-    const paintReveal = () => {
-      const k = unit(), soft = 160 * k;
-      setMask(inner, `radial-gradient(circle at ${at(-60, 368)}, #000 ${Math.max(0, show.a * k - soft)}px, transparent ${show.a * k}px)`);
-      setMask(outer, `radial-gradient(circle at ${at(...J)}, #000 ${Math.max(0, show.b * k - soft)}px, transparent ${show.b * k}px)`);
+
+    // a window that shows part of a stage-sized image: the box moves, the image inside moves back,
+    // so the picture stays put and only the visible part travels
+    const windowOf = el => ({ el, img: el.firstElementChild, w: 0, h: 0 });
+    const place = (win, [cx, cy], angle = 0, scale = 1) => {
+      const x = cx - win.w / 2, y = cy - win.h / 2;
+      win.el.style.transform = `translate(${x}px,${y}px) rotate(${angle}rad) scale(${scale})`;
+      win.img.style.transformOrigin = `${win.w / 2}px ${win.h / 2}px`;
+      win.img.style.transform = `scale(${1 / scale}) rotate(${-angle}rad) translate(${-x}px,${-y}px)`;
     };
-    paintReveal();
-    // the light is a thin pale copy of the beam cores, shown only in a short trail behind a moving head,
-    // so it lights the beam itself instead of floating over it
-    const spots = {};
-    const paintSpots = () => {
-      const k = unit();
-      const m = keys => keys.flatMap(n => spots[n] || []).join(',') || 'linear-gradient(transparent,transparent)';
-      setMask(hiIn, m(['in'])); setMask(hiOut, m(['up', 'diag', 'right']));
+    const reveals = { in: windowOf(prism.querySelector('[data-reveal="in"]')), out: windowOf(prism.querySelector('[data-reveal="out"]')) };
+    const wins = {}; prism.querySelectorAll('[data-win]').forEach(el => { wins[el.dataset.win] = windowOf(el); });
+    const origin = { in: [-60, 368], out: J };
+    const show = { in: .001, out: .001 };
+    const R = 1600;                                               // reveal radius in units, covers the whole stage
+    const paintReveal = () => ['in', 'out'].forEach(k => { reveals[k].el.style.opacity = show[k] < .012 ? 0 : 1; place(reveals[k], px(origin[k]), 0, Math.max(.001, show[k])); });
+    const sizeAll = () => {
+      u = stage.offsetWidth / SW;
+      stage.style.setProperty('--sw', stage.offsetWidth + 'px'); stage.style.setProperty('--sh', stage.offsetHeight + 'px');
+      Object.values(reveals).forEach(r => { r.w = r.h = 2 * R * u; r.el.style.width = r.el.style.height = r.w + 'px'; });
+      Object.values(wins).forEach(w => { w.w = 150 * u; w.h = 34 * u; w.el.style.width = w.w + 'px'; w.el.style.height = w.h + 'px'; });
+      paintReveal();
     };
+    sizeAll();
+    addEventListener('resize', sizeAll);
+
     const move = (key, t) => {
-      const [[x1, y1], [x2, y2]] = paths[key], len = Math.hypot(x2 - x1, y2 - y1), k = unit();
-      if (t < 0 || t > 1.15) { spots[key] = null; return; }
-      const trail = [];
-      for (let i = 0; i < 7; i++) {
-        const tt = t - i * 16 / len;            // a point every 16 units behind the head
-        if (tt < 0 || tt > 1) continue;
-        const x = x1 + (x2 - x1) * tt, y = y1 + (y2 - y1) * tt, a = (1 - i / 7) * .9;
-        trail.push(`radial-gradient(circle at ${at(x, y)}, rgba(0,0,0,${a.toFixed(2)}) 0, transparent ${30 * k}px)`);
-      }
-      spots[key] = trail;
+      const [[x1, y1], [x2, y2]] = paths[key];
+      place(wins[key], px([x1 + (x2 - x1) * t, y1 + (y2 - y1) * t]), Math.atan2(y2 - y1, x2 - x1));
     };
-    const run = (keys, dur, ease) => { const o = { t: 0 }; return gsap.to(o, { t: 1.15, duration: dur, ease, onUpdate: () => { keys.forEach(k => move(k, o.t)); paintSpots(); } }); };
+    const run = (keys, dur, ease) => {
+      const o = { t: 0 };
+      return gsap.timeline()
+        .to(keys.map(k => wins[k].el), { opacity: 1, duration: .35, ease: 'sine.out' }, 0)
+        .to(o, { t: 1.1, duration: dur, ease, onUpdate: () => keys.forEach(k => move(k, o.t)) }, 0)
+        .to(keys.map(k => wins[k].el), { opacity: 0, duration: .45, ease: 'sine.in' }, dur - .45);
+    };
     const intro = gsap.timeline({ delay: .2 })
       .to(atmo, { opacity: 1, duration: 2.6, ease: 'sine.inOut' }, 0)
-      .to(show, { a: 480, duration: 1.8, ease: 'sine.inOut', onUpdate: paintReveal }, 0)
+      .to(show, { in: 620 / R, duration: 1.8, ease: 'sine.inOut', onUpdate: paintReveal }, 0)
       .fromTo(junction, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: 1, ease: 'sine.out' }, .9)
-      .to(show, { b: 1300, duration: 2.8, ease: 'sine.out', onUpdate: paintReveal,
-        onComplete: () => { setMask(inner, 'none'); setMask(outer, 'none'); } }, .95);
+      .to(show, { out: 1, duration: 2.8, ease: 'sine.out', onUpdate: paintReveal }, .95)
+      .to(show, { in: 1, duration: 1, ease: 'none', onUpdate: paintReveal }, 1.8);
     const loop = gsap.timeline({ repeat: -1, repeatDelay: .3, paused: true })
       .add(run(['in'], 1.5, 'sine.in'))
-      .add(run(['up', 'diag', 'right'], 2.1, 'sine.out'), '-=0.2')
-      .call(() => { Object.keys(paths).forEach(k => move(k, -9)); paintSpots(); });
+      .add(run(['up', 'diag', 'right'], 2.1, 'sine.out'), '-=0.25');
     intro.add(() => loop.play(), 4.4);
     // sleep while the hero is out of sight
-    new IntersectionObserver(([e]) => { if (intro.progress() === 1) e.isIntersecting ? loop.resume() : loop.pause(); }).observe(prism);
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { intro.resume(); if (intro.progress() === 1) loop.resume(); }
+      else { intro.pause(); loop.pause(); }
+    }).observe(prism);
   }
 
   /* Who you work with: once, when the block comes into view, the curve is drawn,
