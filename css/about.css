@@ -13,9 +13,12 @@
 .prism__layer{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
 /* the beams are drawn on a much larger canvas so they run far past the window at every width */
 .prism__wide{opacity:.9;inset:auto;left:-190.02%;top:-191.44%;width:498.81%;height:371.62%;max-width:none}
-.prism__hi{filter:brightness(1.8) saturate(1.05);-webkit-mask-image:radial-gradient(circle at -50% -50%,#000,transparent 1px);mask-image:radial-gradient(circle at -50% -50%,#000,transparent 1px)}
+.prism__hi{-webkit-mask-image:radial-gradient(circle at -50% -50%,#000,transparent 1px);mask-image:radial-gradient(circle at -50% -50%,#000,transparent 1px)}
 .prism__junction{transform-origin:46.3% 52.3%}
-.prism.is-animated .prism__atmo,.prism.is-animated .prism__junction{opacity:0}
+/* the spark: almost white with a red tint, never yellow */
+.prism__pulse span{position:absolute;left:0;top:0;width:6%;aspect-ratio:1;margin:-3% 0 0 -3%;border-radius:50%;opacity:0;
+  background:radial-gradient(closest-side,#FFFAF8 0,#FFE6E0 16%,rgba(255,180,165,.7) 32%,rgba(255,95,68,.28) 60%,rgba(255,74,43,0) 100%)}
+.prism.is-animated .prism__atmo,.prism.is-animated .prism__junction,.prism.is-animated .prism__pulse{opacity:0}
 .prism:not(.is-animated) .prism__hi{display:none}
 @media (max-width:1023px){.hero-beams{right:-140px;top:-40px;width:760px}}
 @media (max-width:767px){.hero-beams{right:-130px;top:-20px;width:520px}}
