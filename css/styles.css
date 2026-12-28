@@ -160,8 +160,6 @@ img{display:block}
 .nav-item:hover .chars > span,.footer-link:hover .chars > span{transform:translateY(calc(var(--lh) * -1)) rotate(.001deg)}
 .footer-link .chars{--lh:24px}
 .site-header__right{width:182px;display:flex;justify-content:flex-end}
-.site-header__cta{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out),visibility 0s .4s}
-.site-header.has-cta .site-header__cta{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease-out),transform .4s var(--ease-out),visibility 0s}
 
 /* ---------- Clients marquee ---------- */
 .logos{will-change:transform}
