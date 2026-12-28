@@ -11,13 +11,7 @@
     { label: 'About', href: main.classList.contains('about-page') ? '#top' : base + 'about/' },
   ];
 
-  const email = 'contact@andersenlab.com';
-  const offices = [
-    { city: "Munich", address: "3 Rosa-Bavarese St., Munich, 80639, Germany", phone: "+49 22 198 253 169" },
-    { city: "Krakow", address: "18 B3 Pokoju Ave., Kraków, <span class=\"nowrap\">31-564</span>, Poland", phone: "+48 22 390 64 08" },
-    { city: "Warsaw", address: "1 Rondo Daszyńskiego, 23rd&nbsp;floor, Warsaw, <span class=\"nowrap\">00-843</span>, Poland", phone: "+48 22 390 64 08" },
-    { city: "London", address: "1 St Katharine's Way, 6th&nbsp;floor, London E1W 1YL, UK", phone: "+44 207 048 6755" },
-  ];
+  const email = 'i.netaxata@andersenlab.com';
 
   function link(label, href, classes) {
     const current = href === '#top' ? ' aria-current="page"' : '';
@@ -51,7 +45,7 @@
       ${navigation.map(({ label, href, headerHref }) => link(label, headerHref || href, 'nav-item t-body-m-tight')).join('')}
     </nav>
     <div class="site-header__right">
-      <a href="${contact}" class="btn btn--primary btn--s site-header__cta" tabindex="-1"><span class="btn__label t-button-s">Book a free call</span><span class="btn__icon"><svg class="btn__arrow" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="${contact}" class="btn btn--primary btn--s site-header__cta" tabindex="-1"><span class="btn__label t-button-s">Book a call</span><span class="btn__icon"><svg class="btn__arrow" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </header>
   <a href="#top" class="to-top" aria-label="Back to top"><svg class="to-top__arrow" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16.500v-13M4.500 9 10 3.500 15.500 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`);
@@ -80,23 +74,12 @@
         </div>
       </nav>
     </div>
-    <div class="footer-offices">
-      <h2 class="t-body-s">Our offices</h2>
-      <ul class="footer-offices__list">
-        ${offices.map(({ city, address, phone }) => `
-          <li class="footer-col">
-            <h3 class="t-body-m">${city}</h3>
-            <address class="t-body-m">${address}</address>
-            ${footerLink(phone, 'tel:' + phone.replace(/\s/g, ''))}
-          </li>`).join('')}
-      </ul>
-    </div>
     <div class="wordmark-row">
       <p class="t-display-wordmark" data-reveal="chars">Andersen Creative Agency</p>
     </div>
     <div class="bottom">
       <p class="t-body-s">© 2026 Andersen Creative Agency</p>
-      <a href="#" class="footer-link t-body-s"><span class="roll" data-roll>Privacy Policy</span></a>
+      <a href="https://andersenlab.com/privacy-policy/us" class="footer-link t-body-s" target="_blank" rel="noopener"><span class="roll" data-roll>Privacy Policy</span></a>
     </div>
   </footer>`);
 
