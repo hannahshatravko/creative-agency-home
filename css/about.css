@@ -7,9 +7,17 @@
 .about-page .text-link__arrow{flex:none}
 
 /* ---------- Hero: separate beams meet in one point ---------- */
-.hero-beams{position:absolute;right:calc(var(--edge) - 150px);top:-70px;width:900px;aspect-ratio:842/888;pointer-events:none;
-  -webkit-mask-image:radial-gradient(closest-side,#000 42%,transparent 98%);mask-image:radial-gradient(closest-side,#000 42%,transparent 98%)}
-.hero-beams__image{width:100%;height:100%;mix-blend-mode:screen}
+.hero-beams{position:absolute;right:calc(var(--edge) - 150px);top:-70px;width:900px;aspect-ratio:842/888;pointer-events:none}
+/* Prism ray (Figma 724:5134). The beams are rendered images on a stage much larger than the frame,
+   so they run past the window at every width. Every animated part moves only by transform and opacity:
+   the browser never repaints the big layers while it plays. */
+.hero-beams{aspect-ratio:421/444}
+.prism__stage{position:absolute;left:-142.52%;top:-126.13%;width:308.79%;height:283.78%}
+.prism__img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
+.prism__junction{position:absolute;inset:0;width:100%;height:100%;transform-origin:46.32% 52.25%}
+.prism__hi{display:none}
+.prism__canvas{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.prism.is-animated .prism__atmo,.prism.is-animated .prism__junction,.prism.is-animated .prism__layer{opacity:0}
 @media (max-width:1023px){.hero-beams{right:-140px;top:-40px;width:760px}}
 @media (max-width:767px){.hero-beams{right:-130px;top:-20px;width:520px}}
 
