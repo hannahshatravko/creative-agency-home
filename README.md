@@ -13,3 +13,5 @@ For an HTTP preview, run `python3 -m http.server 8000 --bind 127.0.0.1` from the
 Edit [js/site-layout.js](js/site-layout.js) to change the header, navigation links, Back to top, footer or office contacts across all pages. The browser renders these components with JavaScript. Keep the script paths relative so navigation also works from an extracted ZIP.
 
 Shared styles live in [css/styles.css](css/styles.css) and [css/responsive.css](css/responsive.css). [js/site-menu.js](js/site-menu.js) handles menu interactions, [js/site-chrome.js](js/site-chrome.js) handles the fixed controls and [js/site-motion.js](js/site-motion.js) provides scrolling and reveal effects.
+
+Last production deploy: 28.12.2026 from main 3a33ea6.
