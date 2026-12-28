@@ -48,9 +48,9 @@
     const intro = gsap.timeline({ delay: .2 })
       .to(atmo, { opacity: 1, duration: 2.6, ease: 'sine.inOut' }, 0)
       .to(show, { a: 480, duration: 1.8, ease: 'sine.inOut', onUpdate: paintReveal }, 0)
-      .fromTo(junction, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'sine.inOut' }, .95)
-      .to(show, { b: 1300, duration: 3, ease: 'sine.inOut', onUpdate: paintReveal,
-        onComplete: () => { setMask(inner, 'none'); setMask(outer, 'none'); } }, 1.1);
+      .fromTo(junction, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: 1, ease: 'sine.out' }, .9)
+      .to(show, { b: 1300, duration: 2.8, ease: 'sine.out', onUpdate: paintReveal,
+        onComplete: () => { setMask(inner, 'none'); setMask(outer, 'none'); } }, .95);
     const loop = gsap.timeline({ repeat: -1, repeatDelay: .3, paused: true })
       .add(run(['in'], 1.5, 'sine.in'))
       .add(run(['up', 'diag', 'right'], 2.1, 'sine.out'), '-=0.2')
