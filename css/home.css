@@ -12,17 +12,26 @@
 }
 
 /* ---------- Hero: fills the first screen, buttons 48px above its bottom edge ---------- */
-.fluid .page > .hero{--hero-height:max(1000px,calc(100svh + var(--section-overlap)));--ray:1;
+.fluid .page > .hero{--hero-height:max(1000px,calc(100svh + var(--section-overlap)));
   height:var(--hero-height);display:flex;flex-direction:column;justify-content:flex-end;position:relative;
   padding-block:24px calc(48px + var(--hero-height) - max(640px,100svh))}
 .header-spacer{display:none}
-.hero-meteor-ray{position:absolute;right:calc(-526.25px * var(--ray));top:calc(-615px * var(--ray));width:calc(2242.25px * var(--ray));height:calc(1631px * var(--ray))}
+/* Sun rays drawn by js/side-rays.js; without WebGL a soft glow stays in the corner */
+.hero-rays{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 100% 0,var(--color-alpha-ray-a60),transparent 60%)}
+.hero-rays.is-on{background:none}
+.hero-rays canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+/* a soft shade behind the Andersen strip and the menu keeps them readable; on desktop the sun's corner stays bright */
+.hero-rays::after{content:"";position:absolute;inset:0 0 auto;height:240px;opacity:.85;
+  background:linear-gradient(var(--color-ink-900) 24px,var(--color-alpha-ink-a60) 76px,var(--color-alpha-ink-a30) 124px,var(--color-alpha-ink-a08) 184px,transparent);
+  -webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+@media (max-width:1023px){.hero-rays::after{-webkit-mask-image:none;mask-image:none}}
+@media (max-width:1199px){.hero-rays canvas{opacity:.85}}
+@media (max-width:767px){.hero-rays canvas{opacity:.75}}
 .hero-content{display:flex;flex-direction:column;align-items:flex-start;gap:24px;position:relative}
 .hero-content .sub{max-width:680px}
 .hero .buttons{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding-top:16px}
-@media (max-width:1023px){.fluid .page > .hero{--ray:.85}}
 @media (max-width:767px){
-  .fluid .page > .hero{--ray:.72;--hero-height:calc(max(620px,100svh) + var(--section-overlap));padding-block:180px calc(32px + var(--section-overlap));height:auto;min-height:var(--hero-height)}
+  .fluid .page > .hero{--hero-height:calc(max(620px,100svh) + var(--section-overlap));padding-block:180px calc(32px + var(--section-overlap));height:auto;min-height:var(--hero-height)}
   .hero-content{align-self:stretch;gap:20px}
 }
 @media (max-width:479px){
@@ -117,7 +126,7 @@
 .cases-row:has(> .case-card[hidden]){grid-template-columns:minmax(0,1fr)}
 .case-card__image{height:clamp(260px,29.5vw,425px)}
 /* Keep the wheel and the three shoes on the laptop in frame. */
-#yokohama .case-card__photo{object-position:0 50%}
+#yokohama .case-card__photo{object-position:64% 50%}
 #mizuno .case-card__photo{object-position:60% 64%}
 .cta-banner{min-height:220px;border-radius:var(--radius-card-lg);overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px 24px;padding:40px clamp(24px,4.4vw,64px);position:relative}
 .cta-banner > :not(img){position:relative}
