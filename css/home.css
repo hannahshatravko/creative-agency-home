@@ -126,7 +126,7 @@
 .cases-row:has(> .case-card[hidden]){grid-template-columns:minmax(0,1fr)}
 .case-card__image{height:clamp(260px,29.5vw,425px)}
 /* Keep the wheel and the three shoes on the laptop in frame. */
-#yokohama .case-card__photo{object-position:0 50%}
+#yokohama .case-card__photo{object-position:44% 50%}
 #mizuno .case-card__photo{object-position:60% 64%}
 .cta-banner{min-height:220px;border-radius:var(--radius-card-lg);overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px 24px;padding:40px clamp(24px,4.4vw,64px);position:relative}
 .cta-banner > :not(img){position:relative}
