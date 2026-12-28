@@ -108,13 +108,17 @@
 
 /* ---------- Results ---------- */
 .fluid .page > #results{display:flex;flex-direction:column;gap:clamp(40px,6.7vw,96px)}
-.cases{display:flex;flex-direction:column;gap:48px}
+.cases{position:relative;display:flex;flex-direction:column;gap:48px}
 .cases-row{display:grid;grid-template-columns:minmax(0,755fr) minmax(0,533fr);gap:24px}
 .cases-row:nth-child(even){grid-template-columns:minmax(0,533fr) minmax(0,755fr)}
+.cases-row > .case-card[hidden]{display:none}
+/* Keep "Back to work" pointing to the grid while its card is hidden. */
+.cases-row > .case-card[hidden]:target{display:block;position:absolute;top:0;height:0;overflow:hidden;visibility:hidden}
+.cases-row:has(> .case-card[hidden]){grid-template-columns:minmax(0,1fr)}
 .case-card__image{height:clamp(260px,29.5vw,425px)}
-/* keep the wheel, and the Mizuno marks on the vest, sock and shoe, in view */
+/* Keep the wheel and the three shoes on the laptop in frame. */
 #yokohama .case-card__photo{object-position:0 50%}
-#mizuno .case-card__photo{object-position:39% 50%}
+#mizuno .case-card__photo{object-position:60% 64%}
 .cta-banner{min-height:220px;border-radius:var(--radius-card-lg);overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px 24px;padding:40px clamp(24px,4.4vw,64px);position:relative}
 .cta-banner > :not(img){position:relative}
 .cta-banner-ray{position:absolute;left:50%;top:50%;width:1676px;height:623px;transform:translate(-50%,-50%) translateX(100px)}
