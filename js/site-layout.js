@@ -33,9 +33,9 @@
       <div class="nav-dropdown">
         <a href="${services}" class="nav-item t-body-m-tight" aria-haspopup="true" aria-expanded="false"><span class="roll" data-roll>What we do</span></a>
         <div class="mega-menu" data-figma="192:1022">
-          <div class="mega-menu__col"><p class="mega-menu__title t-heading-card">Brand strategy &amp; Product design</p><a href="#" class="menu-link t-body-m">Brand strategy</a><a href="#" class="menu-link t-body-m">UI/UX audit</a><a href="#" class="menu-link t-body-m">Accessibility compliance</a><a href="#" class="menu-link t-body-m">UI/UX design</a></div>
-          <div class="mega-menu__col"><p class="mega-menu__title t-heading-card">Marketing Growth &amp; AI Visibility</p><a href="#" class="menu-link t-body-m">SEO</a><a href="#" class="menu-link t-body-m">AI visibility</a><a href="#" class="menu-link t-body-m">Performance marketing</a></div>
-          <div class="mega-menu__col"><p class="mega-menu__title t-heading-card">Customer Experience</p></div>
+          <div class="mega-menu__col"><p class="mega-menu__title t-heading-card">Brand strategy &amp; product design</p><a href="#" class="menu-link t-body-m">Brand strategy</a><a href="#" class="menu-link t-body-m">UI/UX audit</a><a href="#" class="menu-link t-body-m">Accessibility compliance</a><a href="#" class="menu-link t-body-m">UI/UX design</a></div>
+          <div class="mega-menu__col"><p class="mega-menu__title t-heading-card">Growth marketing &amp; AI visibility</p><a href="#" class="menu-link t-body-m">SEO</a><a href="#" class="menu-link t-body-m">AI visibility</a><a href="#" class="menu-link t-body-m">Performance marketing</a></div>
+          <div class="mega-menu__col"><p class="mega-menu__title t-heading-card">Customer experience</p></div>
         </div>
       </div>
       -->
