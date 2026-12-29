@@ -273,16 +273,13 @@ img{display:block}
   transform:translate(-50%,-50%) scale(0) rotate(.001deg);transition:transform .7s cubic-bezier(.625,.05,0,1),background-color .4s cubic-bezier(.625,.05,0,1)}
 .btn__circle::before{content:"";display:block;padding-top:100%}
 .btn:hover .btn__circle{transform:translate(-50%,-50%) scale(1) rotate(.001deg)}
-/* main buttons, white and dark: red grows out of the arrow and fills the button (ray-700 keeps white text readable) */
-:is(.btn--primary,.btn--primary-on-light){--btn-circle-bg:var(--color-ray-700);--arrow-centre:28px}
-:is(.btn--primary,.btn--primary-on-light).btn--s{--arrow-centre:22px}
-:is(.btn--primary,.btn--primary-on-light):not(.btn--label-only) .btn__circle{left:auto;right:var(--arrow-centre);width:204%;transform:translate(50%,-50%) scale(0) rotate(.001deg)}
-:is(.btn--primary,.btn--primary-on-light):not(.btn--label-only):is(:hover,:active) .btn__circle{transform:translate(50%,-50%) scale(1) rotate(.001deg)}
+/* main buttons, white and dark: red grows from the centre, like white on the outline buttons (ray-700 keeps white text readable) */
+:is(.btn--primary,.btn--primary-on-light){--btn-circle-bg:var(--color-ray-700)}
 /* the text turns white as the red reaches it; then the button itself turns red, so no line shows along its edge */
-:is(.btn--primary,.btn--primary-on-light):is(:hover,:active){background:var(--color-ray-700);color:var(--color-white);transition:color .12s .25s,background-color .3s .55s}
+:is(.btn--primary,.btn--primary-on-light):is(:hover,:active){background:var(--color-ray-700);color:var(--color-white);transition:color .2s .15s,background-color .3s .55s}
 .btn--primary-on-light:focus-visible{outline-color:var(--color-ray-700)}
 .btn--secondary{--btn-circle-bg:var(--color-white)}
-.btn--secondary:active .btn__circle{transform:translate(-50%,-50%) scale(1)}
+:is(.btn--primary,.btn--primary-on-light,.btn--secondary):active .btn__circle{transform:translate(-50%,-50%) scale(1)}
 @media (prefers-reduced-motion:reduce){:is(.btn--secondary,.btn--primary,.btn--primary-on-light),:is(.btn--secondary,.btn--primary,.btn--primary-on-light):is(:hover,:active),:is(.btn--secondary,.btn--primary,.btn--primary-on-light) .btn__circle{transition:none}}
 .btn--dark{--btn-circle-bg:var(--color-ink-700)}
 .btn--glass{--btn-circle-bg:rgba(255,255,255,.09)}

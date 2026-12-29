@@ -121,18 +121,28 @@
 
 /* ---------- Results ---------- */
 .fluid .page > #results{display:flex;flex-direction:column;gap:clamp(40px,6.7vw,96px)}
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px var(--gutter)}
-.case-card__image{height:auto;aspect-ratio:3/2}
+/* The rows follow the number of projects, no script needed.
+   They repeat every 6 cards: medium + small, large, small + medium, large.
+   - 1, 7, 10, 13... projects: one card would be left over, so the grid starts with a large card
+   - 4 projects: medium + small, small + medium */
+.cases{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px var(--gutter)}
+.case-card__image{height:var(--cover-h)}
 .case-card__text{flex:1}
 .case-card__client{margin-top:auto;white-space:normal}
-/* Lead with a panoramic cover when there is an odd number of projects. */
 @media (min-width:768px){
-  .cases > .case-card:first-child:nth-last-child(odd){grid-column:1/-1}
-  .cases > .case-card:first-child:nth-last-child(odd) .case-card__image{aspect-ratio:12/5}
+  .case-card{grid-column:span 12;--cover-h:clamp(296px,38vw,547px)}
+  .case-card:is(:nth-child(6n+1),:nth-child(6n+5)){grid-column:span 7;--cover-h:clamp(240px,29.5vw,425px)}
+  .case-card:is(:nth-child(6n+2),:nth-child(6n+4)){grid-column:span 5;--cover-h:clamp(240px,29.5vw,425px)}
+  /* one left over: a large card first, the same rhythm after it */
+  .cases:has(> :first-child:nth-last-child(3n+1):not(:nth-last-child(4))) > .case-card{grid-column:span 12;--cover-h:clamp(296px,38vw,547px)}
+  .cases:has(> :first-child:nth-last-child(3n+1):not(:nth-last-child(4))) > :is(:nth-child(6n+2),:nth-child(6n+6)){grid-column:span 7;--cover-h:clamp(240px,29.5vw,425px)}
+  .cases:has(> :first-child:nth-last-child(3n+1):not(:nth-last-child(4))) > :is(:nth-child(6n+3),:nth-child(6n+5)){grid-column:span 5;--cover-h:clamp(240px,29.5vw,425px)}
+  /* four */
+  .cases:has(> :first-child:nth-last-child(4)) > :nth-child(3){grid-column:span 5;--cover-h:clamp(240px,29.5vw,425px)}
+  .cases:has(> :first-child:nth-last-child(4)) > :nth-child(4){grid-column:span 7;--cover-h:clamp(240px,29.5vw,425px)}
 }
-@media (min-width:768px) and (max-width:1099px){
-  .cases > :not(:first-child) .case-card__title{max-width:10em}
-}
+/* keep the name on the cover in view when the card is wide */
+#roemer-capital .case-card__photo{object-position:50% 12%}
 .cta-banner{min-height:220px;border-radius:var(--radius-card-lg);overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:28px 24px;padding:40px clamp(24px,4.4vw,64px);position:relative}
 .cta-banner > :not(img){position:relative}
 .cta-banner-ray{position:absolute;left:50%;top:50%;width:1676px;height:623px;transform:translate(-50%,-50%) translateX(100px)}
@@ -140,7 +150,7 @@
   .cases{grid-template-columns:minmax(0,1fr);gap:40px}
   .case-card{gap:16px}
   .case-card__text{gap:6px}
-  .case-card__image{aspect-ratio:16/11}
+  .case-card__image{height:auto;aspect-ratio:16/11}
   /* Leave road below the car for the always-visible touch button. */
   #lexus .case-card__image{width:100%;min-height:min(75vw,280px)}
   #lexus .case-card__photo{object-position:48% center}
@@ -190,10 +200,13 @@
 #contact .content{display:flex;justify-content:center;position:relative}
 #contact .form-card{width:min(800px,100%)}
 .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;align-items:start}
-.form-submit{width:100%;justify-content:space-between}
+/* the note on the left, the button on the right */
+.submit{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:24px 40px;padding-top:24px}
+.submit .legal-note{flex:1 1 0;min-width:0;max-width:60ch}
+.form-submit{flex:none}
 @media (max-width:767px){
   #contact .form-card{padding:28px 20px;border-radius:var(--radius-card)}
   .form-row{grid-template-columns:minmax(0,1fr)}
-  .form-submit{white-space:normal;text-align:left}
-  .form-submit .btn__label{flex-shrink:1}
+  .submit{flex-direction:column;align-items:flex-end}
+  .submit .legal-note{flex:none;align-self:stretch}
 }
