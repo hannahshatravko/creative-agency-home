@@ -76,7 +76,7 @@
     </div>
     <div class="bottom">
       <p class="t-body-s">© 2026 Andersen Creative Agency</p>
-      <a href="#" class="u-link t-body-s">Privacy Policy</a>
+      <div class="bottom__links"><a href="#" class="u-link t-body-s">Privacy Policy</a><a href="#" class="u-link t-body-s">Cookie Policy</a></div>
     </div>
   </footer>`);
 

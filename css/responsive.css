@@ -157,6 +157,7 @@ html.strip-hidden .fluid{--header-top:24px}
 .fluid .site-footer .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 /* the glow fades out in both corners, so the link there keeps its contrast when it turns orange */
 .fluid .site-footer .bottom > *{position:relative}
+.fluid .bottom__links{display:flex;flex-wrap:wrap;gap:12px 24px}
 .fluid .site-footer .bottom::before{--corner:var(--color-alpha-ink-a60) 36%,var(--color-alpha-ink-a30) 68%,transparent;
   content:"";position:absolute;inset:auto calc(50% - 50vw) -49px;height:155px;pointer-events:none;
   background:radial-gradient(farthest-side at 0 100%,var(--corner)) 0 0/min(50vw,440px) 100% no-repeat,radial-gradient(farthest-side at 100% 100%,var(--corner)) 100% 0/min(50vw,440px) 100% no-repeat}
