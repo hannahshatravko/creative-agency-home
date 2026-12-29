@@ -14,4 +14,4 @@ Edit [js/site-layout.js](js/site-layout.js) to change the header, navigation lin
 
 Shared styles live in [css/styles.css](css/styles.css) and [css/responsive.css](css/responsive.css). [js/site-menu.js](js/site-menu.js) handles menu interactions, [js/site-chrome.js](js/site-chrome.js) handles the fixed controls and [js/site-motion.js](js/site-motion.js) provides scrolling and reveal effects.
 
-Last production deploy: 28.12.2026 from main 3a33ea6.
+Last production deploy: 29.12.2026 from main ab65624.
