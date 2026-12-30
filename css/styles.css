@@ -323,6 +323,9 @@ html.nav-hidden .site-header{--fade-ease:ease;transform:translate(-50%,calc(-100
 .mega-menu__title{margin-bottom:8px;color:var(--color-ink-900)}
 .menu-link{color:var(--color-ink-900);padding:4px 0;border-radius:4px;transition:color .25s}
 .menu-link:hover{color:var(--color-ray-700)}
+/* a service without its own page yet: text, not a link */
+.menu-link--plain,.menu-link--plain:hover{color:var(--color-grey-600)}
+.menu-link[aria-current="page"]{color:var(--color-ray-700)}
 .menu-link:focus-visible{outline:2px solid var(--color-ray-700);outline-offset:2px}
 /* client logo hover link with the arrow icon */
 .client-logo__case{display:inline-flex;align-items:center;gap:4px}

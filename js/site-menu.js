@@ -35,6 +35,13 @@
     const set = v => trigger.setAttribute('aria-expanded', String(v));
     dd.addEventListener('mouseenter', () => set(true)); dd.addEventListener('mouseleave', () => set(false));
     dd.addEventListener('focusin', () => set(true)); dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) set(false); });
+    // large touch screens have no hover: the first tap opens the list, the second one follows the link
+    let opened = false;
+    dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) opened = false; });
+    trigger.addEventListener('click', e => {
+      if (opened || !matchMedia('(min-width: 1024px) and (hover: none)').matches) return;
+      e.preventDefault(); opened = true; trigger.focus();
+    });
     dd.addEventListener('keydown', e => { if (e.key === 'Escape') { trigger.focus(); dd.querySelector('.mega-menu').style.visibility = 'hidden'; setTimeout(() => dd.querySelector('.mega-menu').style.visibility = '', 400); } });
   });
 

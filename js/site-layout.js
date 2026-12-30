@@ -5,13 +5,28 @@
   const services = document.getElementById('services') ? '#services' : base + '#services';
   const contact = document.getElementById('contact') ? '#contact' : base + '#contact';
   const navigation = [
-    { label: 'What we do', href: base + '#services', headerHref: services },
+    // In the header this one opens the list of services below.
+    { label: 'What we do', href: base + '#services' },
     // The Work link always targets the homepage, even on cases with their own #results.
     { label: 'Work', href: base + '#results' },
     // About page is on hold (28.12): the link scrolls to Who we are on the homepage.
     // The page itself stays in about/ and in branch claude/about-storytelling.
     { label: 'About', href: main.classList.contains('about-page') ? '#top' : base + '#about' },
   ];
+
+  // Services in the "What we do" menu. When a service page is ready, add its folder as href: the plain text becomes a link.
+  const areas = [
+    { title: 'Brand strategy &amp; product design', items: [
+      { label: 'Brand strategy' }, { label: 'UX/UI audit' }, { label: 'Accessibility compliance' },
+      { label: 'UX/UI design', href: 'services/ux-ui-design/' } ] },
+    { title: 'Growth marketing &amp; AI visibility', items: [{ label: 'SEO' }, { label: 'AI visibility' }, { label: 'Performance marketing' }] },
+    { title: 'Customer experience', items: [] },
+  ];
+  function serviceLink({ label, href }) {
+    if (!href) return `<span class="menu-link menu-link--plain t-body-m">${label}</span>`;
+    const here = location.pathname.replace(/index\.html$/, '').endsWith('/' + href);
+    return `<a href="${here ? '#top' : base + href}" class="menu-link t-body-m"${here ? ' aria-current="page"' : ''}>${label}</a>`;
+  }
 
   const email = 'i.netaxata@andersenlab.com';
 
@@ -28,18 +43,13 @@
   <header class="site-header" data-figma="192:1021">
     <a href="${base || '#top'}" class="site-header__logo" aria-label="Andersen Creative Agency, home"><span class="t-logo-andersen">Andersen</span><span class="t-logo-creative-agency">Creative Agency</span></a>
     <nav class="site-header__menu" aria-label="Main">
-      <!-- To restore the desktop and mobile dropdown, uncomment the block and skip What we do in the header loop. -->
-      <!--
       <div class="nav-dropdown">
         <a href="${services}" class="nav-item t-body-m-tight" aria-haspopup="true" aria-expanded="false"><span class="roll" data-roll>What we do</span></a>
         <div class="mega-menu" data-figma="192:1022">
-          <div class="mega-menu__col"><p class="mega-menu__title t-heading-card">Brand strategy &amp; product design</p><a href="#" class="menu-link t-body-m">Brand strategy</a><a href="#" class="menu-link t-body-m">UI/UX audit</a><a href="#" class="menu-link t-body-m">Accessibility compliance</a><a href="#" class="menu-link t-body-m">UI/UX design</a></div>
-          <div class="mega-menu__col"><p class="mega-menu__title t-heading-card">Growth marketing &amp; AI visibility</p><a href="#" class="menu-link t-body-m">SEO</a><a href="#" class="menu-link t-body-m">AI visibility</a><a href="#" class="menu-link t-body-m">Performance marketing</a></div>
-          <div class="mega-menu__col"><p class="mega-menu__title t-heading-card">Customer experience</p></div>
+          ${areas.map(({ title, items }) => `<div class="mega-menu__col"><p class="mega-menu__title t-heading-card">${title}</p>${items.map(serviceLink).join('')}</div>`).join('')}
         </div>
       </div>
-      -->
-      ${navigation.map(({ label, href, headerHref }) => link(label, headerHref || href, 'nav-item t-body-m-tight')).join('')}
+      ${navigation.slice(1).map(({ label, href }) => link(label, href, 'nav-item t-body-m-tight')).join('')}
     </nav>
     <div class="site-header__right">
       <a href="${contact}" class="btn btn--primary btn--s site-header__cta"><span class="btn__label t-button-s">Book a call</span><span class="btn__icon"><svg class="btn__arrow" width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.375 9H14.625M10.125 13.5L14.625 9L10.125 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>

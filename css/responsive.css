@@ -84,7 +84,8 @@ html.strip-hidden .fluid{--header-top:24px}
   .fluid .mega-menu__col{gap:0;padding:0}
   .fluid .mega-menu__title{margin-bottom:4px;color:var(--color-grey-400);font-weight:400;font-size:.875rem;line-height:1.5;letter-spacing:0}
   .fluid .menu-link{display:flex;align-items:center;min-height:44px;color:var(--color-white)}
-  .fluid .menu-link:hover{color:var(--color-ember-500)}
+  .fluid .menu-link:is(:hover,[aria-current="page"]){color:var(--color-ember-500)}
+  .fluid .menu-link--plain,.fluid .menu-link--plain:hover{color:var(--color-grey-300)}
   .fluid .menu-link:focus-visible{outline-color:currentColor}
   .fluid .site-header__menu > *{flex-shrink:0}
   .menu-cta{align-self:flex-start;margin-top:28px}
