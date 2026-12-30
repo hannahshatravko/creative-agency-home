@@ -295,4 +295,6 @@
   });
   if (document.fonts) document.fonts.ready.then(refresh);
   addEventListener('load', refresh);
+  // an opened or closed question changes the section height
+  document.querySelectorAll('details').forEach(item => item.addEventListener('toggle', refresh));
 })();

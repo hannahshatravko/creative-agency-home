@@ -1,0 +1,106 @@
+/* Service pages. Shared blocks come from home.css (hero, showreel frame, logos, section heads, cases, quote, contact)
+   and about.css (awards, principles, testimonials). Only what is new on these pages is here. */
+
+.service-page > section:not(.hero,#showreel,#contact,#team){display:flex;flex-direction:column;gap:clamp(40px,5.6vw,80px)}
+.service-page .heading .t-body-xl{max-width:640px}
+.service-page .text-link{min-height:44px;align-items:center}
+.service-page .proof-card{width:auto;height:100%}
+.section-action{display:flex;justify-content:center}
+
+/* ---------- Product screen and logos ---------- */
+.service-page .showreel{padding:0}
+.service-page .showreel img{width:100%;height:100%;object-fit:cover}
+.service-page .client-logo__mark{filter:brightness(0) invert(1)}
+
+/* ---------- Problems ---------- */
+.problem-card{min-height:clamp(320px,30vw,420px);padding:32px;border-radius:var(--radius-card);background:var(--color-paper-50);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.problem-card p{color:var(--color-grey-600)}
+.problem-card strong{font-weight:500;color:var(--color-ink-900)}
+
+/* ---------- Capabilities: four direction cards and who they are for ---------- */
+.journey--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.journey--four .direction-card{height:400px}
+.journey--four .direction-card__body{padding:24px}
+.audience{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px var(--gutter)}
+.audience li{display:flex;flex-direction:column;gap:12px;padding-right:24px;color:var(--color-white)}
+.audience p{color:var(--color-grey-300)}
+
+/* ---------- Approach: photo and three cards, like Who we are on the homepage ---------- */
+.approach{display:grid;grid-template-columns:minmax(0,421fr) minmax(0,867fr);gap:var(--gutter)}
+.approach__media{border-radius:var(--radius-card);overflow:hidden;position:relative}
+.approach__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.approach__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter);align-items:start}
+.approach .stat{width:auto;height:340px}
+.approach .stat__content{gap:12px}
+.approach .stagger:nth-child(2){padding-top:48px}
+.approach .stagger:nth-child(3){padding-top:96px}
+
+/* ---------- Results without photos: the number is the cover ---------- */
+.result-cover{background:var(--color-ink-900);display:flex;align-items:flex-end;padding:clamp(24px,2.8vw,40px)}
+.result-cover__metric{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;color:var(--color-white)}
+.case-card__about{max-width:56ch;color:var(--color-grey-600)}
+
+/* ---------- Process: the About principles on a light background ---------- */
+#process .principles__beam{background:var(--color-alpha-ink-a20)}
+#process .principle{color:var(--color-ink-900)}
+#process .principle p{margin-top:auto;padding-top:12px;color:var(--color-grey-600)}
+#process .principle li + li{margin-top:4px}
+#process .principle:focus-visible{outline-color:var(--color-ray-700)}
+
+/* ---------- Three areas of expertise ---------- */
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter)} /* cards share rows, so the lists start on one line */
+.area-card{position:relative;overflow:hidden;padding:32px;border-radius:var(--radius-card);background:var(--color-white);display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:16px;align-content:start}
+.area-card p{color:var(--color-grey-600)}
+.area-card ul{display:flex;flex-direction:column;gap:8px;padding-top:24px}
+.area-card > :not(.stat__halo){position:relative}
+.area-card .stat__halo{left:auto;right:-60px;top:-120px}
+.area-card--current{background:var(--color-ink-900);color:var(--color-white)}
+.area-card--current p{color:var(--color-grey-300)}
+.area-card .is-current{color:var(--color-ember-500);font-weight:500}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(24px,6vw,88px);align-items:start}
+.faq__item{border-bottom:1px solid var(--color-alpha-ink-a20)}
+.faq__item summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;list-style:none;cursor:pointer;transition:color .3s}
+.faq__item:first-child summary{padding-top:12px}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary:hover{color:var(--color-ray-700)}
+.faq__item summary:focus-visible{outline:2px solid var(--color-ray-700);outline-offset:4px;border-radius:4px}
+.faq__item p{max-width:62ch;padding-bottom:32px;color:var(--color-grey-600)}
+.faq__icon{position:relative;flex:none;width:20px;height:20px}
+.faq__icon::before,.faq__icon::after{content:"";position:absolute;left:2px;right:2px;top:9px;height:2px;border-radius:1px;background:currentColor;transition:transform .4s var(--ease-out)}
+.faq__icon::after{transform:rotate(90deg)}
+.faq__item[open] .faq__icon::after{transform:none}
+
+/* ---------- Form: a list to choose from ---------- */
+.field--select .field__control{height:28px;padding-right:32px;appearance:none;-webkit-appearance:none;cursor:pointer;font-family:inherit;text-overflow:ellipsis}
+.field--select::after{content:"";position:absolute;right:6px;top:33px;width:9px;height:9px;border:solid var(--color-ink-900);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+
+@media (max-width:1199px){
+  .approach{grid-template-columns:minmax(0,1fr)}
+  .approach__media{aspect-ratio:2}
+  .approach .stagger:nth-child(n){padding-top:0}
+  .problem-card{min-height:0}
+  .journey--four,.audience{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey--four .direction-card{height:320px}
+}
+@media (max-width:1023px){
+  .areas,.faq{grid-template-columns:minmax(0,1fr)}
+  .area-card{display:flex;flex-direction:column}
+  .service-page .award-grid > :nth-child(3){grid-column:1/-1}
+  .service-page .proof-card{padding:24px}
+  #process .principle p{margin-top:0}
+}
+@media (min-width:1024px) and (max-width:1199px){.fluid .area-card h3{font-size:1.5rem}}
+@media (max-width:767px){
+  .approach__cards,.journey--four{grid-template-columns:minmax(0,1fr);gap:12px}
+  .approach__media{aspect-ratio:5/4}
+  .approach .stat{height:auto;min-height:200px;padding:20px}
+  .problem-card,.area-card,.service-page .proof-card{padding:24px 20px}
+  .journey--four .direction-card{height:280px}
+  .audience{grid-template-columns:minmax(0,1fr);gap:28px}
+  .areas{gap:12px}
+  .result-cover .t-heading-stat{font-size:2.75rem}
+  .faq__item summary{padding:22px 0}
+}
+@media (prefers-reduced-motion:reduce){.faq__icon::before,.faq__icon::after,.faq__item summary{transition:none}}
